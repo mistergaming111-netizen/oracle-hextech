@@ -1,25 +1,40 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Route } from '../data/modes';
 
-const ROUTES: Route[] = ['home', 'classique', 'citation', 'splash', 'competence', 'emoji', 'lore', 'survie', 'codex'];
+const ROUTES: Route[] = [
+  'home', 'classique', 'citation', 'splash', 'competence', 'emoji', 'lore', 'survie',
+  'silhouette', 'pixel', 'skin', 'chrono', 'mensonge', 'objets', 'duel', 'defi',
+  'codex', 'profil', 'album', 'archive', 'boutique', 'carte',
+];
 
-function parse(): Route {
-  const h = window.location.hash.replace(/^#\/?/, '');
-  return (ROUTES as string[]).includes(h) ? (h as Route) : 'home';
+export interface RouteState {
+  route: Route;
+  /** segment après la route : #/defi/<code> */
+  param: string | null;
+  /** paramètres de requête : #/classique?d=2026-12-01 */
+  query: URLSearchParams;
 }
 
-export function useRoute(): [Route, (r: Route) => void] {
-  const [route, setRoute] = useState<Route>(parse);
+export function parseHash(): RouteState {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [path, qs = ''] = raw.split('?');
+  const [head, ...rest] = path.split('/');
+  const route = (ROUTES as string[]).includes(head) ? (head as Route) : 'home';
+  return { route, param: rest.length ? decodeURIComponent(rest.join('/')) : null, query: new URLSearchParams(qs) };
+}
+
+export function useRoute(): [RouteState, (r: Route, extra?: string) => void] {
+  const [state, setState] = useState<RouteState>(parseHash);
   useEffect(() => {
     const on = () => {
-      setRoute(parse());
+      setState(parseHash());
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
-  const go = useCallback((r: Route) => {
-    window.location.hash = r === 'home' ? '/' : `/${r}`;
+  const go = useCallback((r: Route, extra = '') => {
+    window.location.hash = r === 'home' ? '/' : `/${r}${extra}`;
   }, []);
-  return [route, go];
+  return [state, go];
 }

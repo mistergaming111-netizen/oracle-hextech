@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { cssColor } from '../lib/theme';
 
 interface P {
   x: number;
@@ -34,7 +35,7 @@ export function Particles({ density = 1 }: { density?: number }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const sprites = [sprite('rgba(200,170,110,1)'), sprite('rgba(10,200,185,1)')];
+    const sprites = [sprite(cssColor('gold-2')), sprite(cssColor('magic'))];
     let w = 0;
     let h = 0;
     let raf = 0;

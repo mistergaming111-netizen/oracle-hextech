@@ -1,12 +1,13 @@
+import { L } from './i18n';
 import type { Champion } from '../data/types';
 
 export type Epoch = 'all' | 'old' | 'mid' | 'new';
 
 export const EPOCHS: { id: Epoch; label: string; hint: string }[] = [
-  { id: 'all', label: 'Tous', hint: 'Tous les champions' },
-  { id: 'old', label: 'Anciens', hint: 'Sortis jusqu\'en 2012' },
-  { id: 'mid', label: 'Classiques', hint: 'Sortis entre 2013 et 2017' },
-  { id: 'new', label: 'Récents', hint: 'Sortis depuis 2018' },
+  { id: 'all', label: L('Tous', 'All'), hint: L('Tous les champions', 'Every champion') },
+  { id: 'old', label: L('Anciens', 'Old'), hint: L('Sortis jusqu’en 2012', 'Released up to 2012') },
+  { id: 'mid', label: L('Classiques', 'Classic'), hint: L('Sortis entre 2013 et 2017', 'Released 2013–2017') },
+  { id: 'new', label: L('Récents', 'Recent'), hint: L('Sortis depuis 2018', 'Released since 2018') },
 ];
 
 const KEY = 'hx:epoch';

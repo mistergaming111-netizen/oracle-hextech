@@ -12,7 +12,8 @@ import type { Champion } from '../data/types';
 import { useGuessGame } from '../hooks/useGuessGame';
 import { sfx } from '../lib/audio';
 import { CLASSIC_COLUMNS, compareChampions, VERDICT_EMOJI, type CellResult, type Verdict } from '../lib/compare';
-import { formatDateFr, todayKey } from '../lib/random';
+import { L } from '../lib/i18n';
+import { formatDateFr, playKey } from '../lib/random';
 import { pointsForAttempts } from '../lib/storage';
 
 const FLIP_DELAY = 0.32;
@@ -61,8 +62,8 @@ export function ClassicMode({ meta }: { meta: ModeMeta }) {
 
   const shareText = useMemo(() => {
     const lines = [...rows].reverse().map((r) => r.cells.map((x) => VERDICT_EMOJI[x.verdict]).join(''));
-    const head = `Oracle Hextech ✦ Classique ${g.daily ? formatDateFr(todayKey()) : '∞'}${hardcore ? ' 💀 Hardcore' : ''}`;
-    const res = g.won ? `Trouvé en ${attempts} essai${attempts > 1 ? 's' : ''}` : `Abandon après ${attempts} essais`;
+    const head = `Oracle Hextech ✦ ${L('Classique', 'Classic')} ${g.daily ? formatDateFr(playKey()) : '∞'}${hardcore ? ' 💀 Hardcore' : ''}`;
+    const res = g.won ? `${L('Trouvé en', 'Found in')} ${attempts} ${L('essai', 'guess')}${attempts > 1 ? L('s', 'es') : ''}` : `${L('Abandon après', 'Gave up after')} ${attempts} ${L('essais', 'guesses')}`;
     const shown = lines.length > 8 ? [...lines.slice(0, 7), `… +${lines.length - 7}`] : lines;
     return [head, res, ...shown].join('\n');
   }, [rows, g.daily, g.won, attempts, hardcore]);
@@ -75,7 +76,7 @@ export function ClassicMode({ meta }: { meta: ModeMeta }) {
             <ChampionSearch onSelect={onGuess} exclude={g.guesses.map((c) => c.id)} shake={shake} />
             <div className="flex items-center justify-between gap-2 text-xs text-gold-2/70">
               <span>
-                Essais : <span className={`font-mono font-bold ${hardcore ? 'text-ko' : 'text-gold-1'}`}>{attempts}{hardcore && ` / ${HARDCORE_MAX}`}</span>
+                {L('Essais', 'Guesses')} : <span className={`font-mono font-bold ${hardcore ? 'text-ko' : 'text-gold-1'}`}>{attempts}{hardcore && ` / ${HARDCORE_MAX}`}</span>
               </span>
               {attempts === 0 && (
                 <button
@@ -87,12 +88,12 @@ export function ClassicMode({ meta }: { meta: ModeMeta }) {
                   }}
                   data-testid="hardcore-btn"
                 >
-                  <Skull className="h-3.5 w-3.5" /> Hardcore {hardcore ? 'activé' : ''}
+                  <Skull className="h-3.5 w-3.5" /> Hardcore {hardcore ? L('activé', 'on') : ''}
                 </button>
               )}
               {attempts > 0 && (
                 <button className="hx-btn-ghost" onClick={g.giveUp}>
-                  <Flag className="h-3.5 w-3.5" /> Abandonner
+                  <Flag className="h-3.5 w-3.5" /> {L('Abandonner', 'Give up')}
                 </button>
               )}
             </div>
@@ -101,14 +102,14 @@ export function ClassicMode({ meta }: { meta: ModeMeta }) {
         {hardcore && !g.done && (
           <div className="border border-ko/60 bg-ko/10 px-4 py-2 text-center text-xs text-gold-1/85" data-testid="hardcore-banner">
             <Skull className="mr-1.5 inline h-3.5 w-3.5 text-ko" />
-            Hardcore : {HARDCORE_MAX} essais maximum, aucun indice, points ×2.
+            {L(`Hardcore : ${HARDCORE_MAX} essais maximum, aucun indice, points ×2.`, `Hardcore: ${HARDCORE_MAX} guesses max, no hints, points ×2.`)}
           </div>
         )}
         <div className={`flex gap-3 ${hardcore && !g.done ? 'hidden' : ''}`}>
           <Hint icon={Tag} label="Titre" unlockAt={4} current={attempts} forceOpen={g.done}>
             <span className="font-display italic text-gold-1">« {g.target.title} »</span>
           </Hint>
-          <Hint icon={ScrollText} label="Extrait de lore" unlockAt={7} current={attempts} forceOpen={g.done}>
+          <Hint icon={ScrollText} label={L('Extrait de lore', 'Lore excerpt')} unlockAt={7} current={attempts} forceOpen={g.done}>
             <Masked text={g.target.loreSnippet} champion={g.target} />
           </Hint>
         </div>
@@ -128,30 +129,36 @@ export function ClassicMode({ meta }: { meta: ModeMeta }) {
         </div>
       )}
 
-      {rows.length > 0 && (
-        <p className="mt-8 text-center text-[10px] uppercase tracking-[0.25em] text-gold-2/50 md:hidden">← Fais glisser pour voir toutes les colonnes →</p>
-      )}
-      {rows.length > 0 && (
-        <div className="mt-2 overflow-x-auto pb-4 md:mt-8" data-testid="classic-grid">
-          <div className="mx-auto w-max min-w-full">
-            <div className="flex justify-center gap-1.5 sm:gap-2">
-              {CLASSIC_COLUMNS.map((c) => (
-                <div key={c} className="w-[74px] border-b-2 border-gold-3 pb-2 text-center text-[10px] font-bold uppercase tracking-[0.14em] text-gold-2 sm:w-[86px]">
-                  {c}
-                </div>
-              ))}
-            </div>
-            <div className="mt-2 space-y-1.5 sm:space-y-2">
-              {rows.map(({ c, cells }) => (
-                <GuessRow key={c.id} champion={c} cells={cells} animate={fresh.has(c.id)} correct={c.id === g.target.id} />
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      <ClassicGrid rows={rows} fresh={fresh} targetId={g.target.id} />
 
       <Legend />
     </ModeShell>
+  );
+}
+
+/** Grille du Classique (en-têtes + lignes), réutilisée par le Défi entre amis. */
+export function ClassicGrid({ rows, fresh, targetId }: { rows: { c: Champion; cells: CellResult[] }[]; fresh: Set<string>; targetId: string }) {
+  if (!rows.length) return null;
+  return (
+    <>
+      <p className="mt-8 text-center text-[10px] uppercase tracking-[0.25em] text-gold-2/50 md:hidden">← {L('Fais glisser pour voir toutes les colonnes', 'Swipe to see every column')} →</p>
+      <div className="mt-2 overflow-x-auto pb-4 md:mt-8" data-testid="classic-grid">
+        <div className="mx-auto w-max min-w-full">
+          <div className="flex justify-center gap-1.5 sm:gap-2">
+            {CLASSIC_COLUMNS().map((c) => (
+              <div key={c} className="w-[74px] border-b-2 border-gold-3 pb-2 text-center text-[10px] font-bold uppercase tracking-[0.14em] text-gold-2 sm:w-[86px]">
+                {c}
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 space-y-1.5 sm:space-y-2">
+            {rows.map(({ c, cells }) => (
+              <GuessRow key={c.id} champion={c} cells={cells} animate={fresh.has(c.id)} correct={c.id === targetId} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -198,11 +205,11 @@ function GuessRow({ champion, cells, animate, correct }: { champion: Champion; c
   );
 }
 
-function Legend() {
+export function Legend() {
   const items: [string, string][] = [
-    ['bg-ok', 'Correct'],
-    ['bg-mid', 'Partiel'],
-    ['bg-ko', 'Incorrect'],
+    ['bg-ok', L('Correct', 'Correct')],
+    ['bg-mid', L('Partiel', 'Partial')],
+    ['bg-ko', L('Incorrect', 'Wrong')],
   ];
   return (
     <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-xs text-gold-2/70">
@@ -212,10 +219,10 @@ function Legend() {
         </span>
       ))}
       <span className="flex items-center gap-1">
-        <ArrowUp className="h-3.5 w-3.5" /> Plus récent
+        <ArrowUp className="h-3.5 w-3.5" /> {L('Plus récent', 'Newer')}
       </span>
       <span className="flex items-center gap-1">
-        <ArrowDown className="h-3.5 w-3.5" /> Plus ancien
+        <ArrowDown className="h-3.5 w-3.5" /> {L('Plus ancien', 'Older')}
       </span>
     </div>
   );

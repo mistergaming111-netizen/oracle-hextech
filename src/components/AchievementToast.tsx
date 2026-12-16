@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Award } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -37,7 +38,7 @@ export function AchievementToast() {
             </span>
             <span className="relative">
               <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-magic">
-                <Award className="h-3.5 w-3.5" /> Succès débloqué
+                <Award className="h-3.5 w-3.5" /> {L('Succès débloqué', 'Achievement unlocked')}
               </span>
               <span className="block font-display text-lg font-bold uppercase tracking-[0.1em] text-gold-1">{current.name}</span>
               <span className="block text-xs text-gold-1/65">{current.description}</span>

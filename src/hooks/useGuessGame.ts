@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CHAMPIONS, CHAMPION_BY_ID } from '../data/champions';
 import type { Champion } from '../data/types';
 import { sfx } from '../lib/audio';
-import { hashString, mulberry32, pick, todayKey, yesterdayKey } from '../lib/random';
+import { hashString, mulberry32, pick, playKey, yesterdayKey } from '../lib/random';
 import { loadDaily, pointsForAttempts, recordResult, saveDaily, type ModeKey } from '../lib/storage';
 import { usePool } from './useEpoch';
 
@@ -19,7 +19,7 @@ function freshState(seed: number): GuessState {
 }
 
 function dailySeed(mode: ModeKey) {
-  return hashString(`hextech-${mode}-${todayKey()}`);
+  return hashString(`hextech-${mode}-${playKey()}`);
 }
 
 /**

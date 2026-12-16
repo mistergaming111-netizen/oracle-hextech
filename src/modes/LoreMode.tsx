@@ -1,3 +1,5 @@
+import { tv } from '../lib/labels';
+import { L } from '../lib/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronRight, Clock, Coffee, Copy, RotateCcw, Trophy, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,7 +9,7 @@ import { LORE_QUESTIONS, type LoreQuestion } from '../data/lore';
 import type { ModeMeta } from '../data/modes';
 import { useCountdown } from '../hooks/useCountdown';
 import { sfx } from '../lib/audio';
-import { dailyRng, formatDateFr, shuffle, todayKey } from '../lib/random';
+import { dailyRng, formatDateFr, shuffle, playKey } from '../lib/random';
 import { copyText } from '../lib/share';
 import { loadDaily, recordResult, saveDaily } from '../lib/storage';
 
@@ -134,20 +136,20 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
         {phase === 'intro' && (
           <motion.div key="intro" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} className="hx-panel relative mx-auto max-w-2xl p-8 text-center">
             <Corners />
-            <h2 className="hx-title text-xl font-bold">Les archives de Runeterra</h2>
+            <h2 className="hx-title text-xl font-bold">{L('Les archives de Runeterra', 'The archives of Runeterra')}</h2>
             <p className="mx-auto mt-3 max-w-md text-sm text-gold-1/75">
-              {COUNT} questions sur l'histoire, les rivalités légendaires, les factions et les grands événements. Une explication détaillée suit chaque réponse.
+              {L(`${COUNT} questions sur l'histoire, les rivalités légendaires, les factions et les grands événements. Une explication détaillée suit chaque réponse.`, `${COUNT} questions about history, legendary rivalries, factions and major events. A detailed explanation follows each answer.`)}
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               <button className="hx-btn hx-btn-magic flex-col !py-5" onClick={() => start(true)} data-testid="lore-timed">
                 <Clock className="h-6 w-6" />
                 Chrono
-                <span className="font-sans text-[10px] font-medium normal-case tracking-normal text-gold-1/60">{TIME} s par question · bonus de vitesse</span>
+                <span className="font-sans text-[10px] font-medium normal-case tracking-normal text-gold-1/60">{TIME} s {L('par question · bonus de vitesse', 'per question · speed bonus')}</span>
               </button>
               <button className="hx-btn flex-col !py-5" onClick={() => start(false)} data-testid="lore-relax">
                 <Coffee className="h-6 w-6" />
-                Détente
-                <span className="font-sans text-[10px] font-medium normal-case tracking-normal text-gold-1/60">Prends ton temps, lis le lore</span>
+                {L('Détente', 'Relaxed')}
+                <span className="font-sans text-[10px] font-medium normal-case tracking-normal text-gold-1/60">{L('Prends ton temps, lis le lore', 'Take your time, read the lore')}</span>
               </button>
             </div>
           </motion.div>
@@ -174,7 +176,7 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
             <div className="hx-panel relative p-6 sm:p-8" data-testid="lore-question">
               <Corners />
               <div className="flex items-start justify-between gap-4">
-                <span className="hx-chip">{round.q.theme}</span>
+                <span className="hx-chip">{tv(round.q.theme)}</span>
                 {timed && (
                   <span className={`flex items-center gap-1 font-mono text-lg font-bold ${left <= 5 ? 'text-ko' : 'text-magic'}`}>
                     <Clock className="h-4 w-4" /> {String(left).padStart(2, '0')}
@@ -221,7 +223,7 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
                   <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="overflow-hidden">
                     <div className="mt-6 border-l-2 border-magic bg-magic-deep/15 p-4">
                       <p className={`mb-1 font-display text-sm font-bold uppercase tracking-[0.18em] ${selected === round.q.answer ? 'text-ok' : 'text-ko'}`}>
-                        {selected === round.q.answer ? 'Exact !' : selected === null ? 'Temps écoulé' : 'Raté'}
+                        {selected === round.q.answer ? L('Exact !', 'Correct!') : selected === null ? L('Temps écoulé', 'Time’s up') : L('Raté', 'Missed')}
                       </p>
                       <p className="text-sm leading-relaxed text-gold-1/85" data-testid="lore-explanation">
                         {round.q.explanation}
@@ -229,7 +231,7 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
                     </div>
                     <div className="mt-5 flex justify-end">
                       <button className="hx-btn hx-btn-magic" onClick={next} data-testid="lore-next">
-                        {idx + 1 >= COUNT ? 'Voir le bilan' : 'Question suivante'} <ChevronRight className="h-4 w-4" />
+                        {idx + 1 >= COUNT ? L('Voir le bilan', 'See results') : L('Question suivante', 'Next question')} <ChevronRight className="h-4 w-4" />
                       </button>
                     </div>
                   </motion.div>
@@ -264,8 +266,8 @@ function LoreResults({ rounds, answers, points, daily, onReplay }: { rounds: Rou
   const countdown = useCountdown();
   const [copied, setCopied] = useState(false);
   const correct = answers.filter((a, i) => a === rounds[i]?.q.answer).length;
-  const rank = correct === 10 ? 'Archiviste suprême' : correct >= 8 ? 'Érudit de Piltover' : correct >= 6 ? 'Lettré de Demacia' : correct >= 4 ? 'Apprenti de Zaun' : 'Recrue de la Brume';
-  const share = [`Oracle Hextech ✦ Lore ${daily ? formatDateFr(todayKey()) : '∞'}`, `${correct}/10 · ${points} pts · ${rank}`, answers.map((a, i) => (a === rounds[i]?.q.answer ? '🟩' : '🟥')).join('')].join('\n');
+  const rank = correct === 10 ? L('Archiviste suprême', 'Supreme archivist') : correct >= 8 ? L('Érudit de Piltover', 'Piltover scholar') : correct >= 6 ? L('Lettré de Demacia', 'Demacian scribe') : correct >= 4 ? L('Apprenti de Zaun', 'Zaunite apprentice') : L('Recrue de la Brume', 'Mist recruit');
+  const share = [`Oracle Hextech ✦ Lore ${daily ? formatDateFr(playKey()) : '∞'}`, `${correct}/10 · ${points} pts · ${rank}`, answers.map((a, i) => (a === rounds[i]?.q.answer ? '🟩' : '🟥')).join('')].join('\n');
 
   return (
     <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="hx-panel relative mx-auto max-w-2xl p-8 text-center" data-testid="lore-results">
@@ -284,7 +286,7 @@ function LoreResults({ rounds, answers, points, daily, onReplay }: { rounds: Rou
           </span>
         ))}
       </div>
-      {daily && <p className="mt-6 text-xs text-gold-2/60">Nouveau quiz dans <span className="font-mono text-magic">{countdown}</span></p>}
+      {daily && <p className="mt-6 text-xs text-gold-2/60">{L('Nouveau quiz dans', 'New quiz in')} <span className="font-mono text-magic">{countdown}</span></p>}
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
         <button
           className="hx-btn"
@@ -296,10 +298,10 @@ function LoreResults({ rounds, answers, points, daily, onReplay }: { rounds: Rou
             }
           }}
         >
-          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? 'Copié !' : 'Partager'}
+          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? L('Copié !', 'Copied!') : L('Partager', 'Share')}
         </button>
         <button className="hx-btn hx-btn-magic" onClick={onReplay} data-testid="lore-replay">
-          <RotateCcw className="h-4 w-4" /> {daily ? 'Jouer en Infini' : 'Nouveau quiz'}
+          <RotateCcw className="h-4 w-4" /> {daily ? L('Jouer en Infini', 'Play Endless') : L('Nouveau quiz', 'New quiz')}
         </button>
       </div>
     </motion.div>

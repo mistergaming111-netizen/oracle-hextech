@@ -1,25 +1,54 @@
 # Oracle Hextech — Archives de Runeterra
 
-Suite de jeux de devinettes quotidiens autour de *League of Legends*, entièrement en français, avec une direction artistique **Hextech** (or, cyan arcanique, ornements art déco).
+Suite de 15 jeux de devinettes autour de *League of Legends*, en français et en anglais, avec une direction artistique **Hextech** (or, cyan arcanique, ornements art déco).
 
 > Projet fan non officiel, non affilié à Riot Games.
 
 ## Les modes de jeu
 
+**Devinettes**
+
 | Mode | Principe |
 | --- | --- |
-| **Classique** | Devine le champion grâce à ses attributs (genre, postes, espèce, ressource, portée, régions, année). Les tuiles se retournent en vert / orange / rouge. Option **Hardcore** : 6 essais, sans indice, points ×2. |
+| **Classique** | Devine le champion grâce à ses attributs (genre, postes, espèce, ressource, portée, régions, année). Tuiles vert / orange / rouge. Option **Hardcore** : 6 essais, sans indice, points ×2. |
 | **Citation** | Retrouve le champion à partir d'une réplique. Indice région ou rôle après 3 échecs. |
 | **Splash Art** | Zoom à 350 % sur un splash (tous les skins possibles), qui se dézoome à chaque erreur. Option Noir & Blanc. |
 | **Compétence** | Description d'un sort au nom scellé, icône floutée qui se précise. Bonus : trouver la touche. |
 | **Émoji** | Cinq émojis révélés un à un. |
-| **Lore & Régions** | Quiz de 10 questions sur l'histoire de Runeterra, en mode chrono ou détente. |
-| **Survie** | 60 secondes pour enchaîner les champions à partir d'indices flash, combo jusqu'à ×4. |
-| **Codex** | Les 169 champions, filtrables par région et par rôle, avec fiches détaillées. |
+| **Silhouette** | Une ombre qui s'éclaire à chaque erreur. |
+| **Pixel** | Une illustration très pixelisée qui gagne en netteté. |
+| **Objets** | Retrouve un objet de la boutique à partir de son prix et de ses statistiques. |
 
-Chaque mode propose un **Mode Jour** (même défi pour tous, renouvelé à minuit, partageable en grille d'émojis 🟩🟧🟥) et un **Mode Infini** (avec filtre par époque).
+**Quiz**
 
-**Et aussi :** Score Hextech, séries de victoires, 22 succès à débloquer, historique des parties, sons et musique d'ambiance synthétisés en Web Audio. Toute la progression reste dans le `localStorage` du navigateur : aucun compte, aucun serveur.
+| Mode | Principe |
+| --- | --- |
+| **Lore & Régions** | 10 questions sur l'histoire de Runeterra, en mode chrono ou détente. |
+| **Skin** | À quel champion appartient ce skin ? Attention aux leurres. |
+| **Qui ment ?** | Trois affirmations sur un champion : trouve la fausse. |
+| **Chrono-tri** | Range cinq champions par année de sortie, par glisser-déposer. |
+
+**Arcade**
+
+| Mode | Principe |
+| --- | --- |
+| **Survie** | 60 secondes pour enchaîner les champions, combo jusqu'à ×4. |
+| **Duel canapé** | Deux joueurs sur le même écran, tour par tour. |
+| **Défi entre amis** | Choisis un champion et envoie un lien secret (le nom est chiffré dans le lien). |
+
+Les modes de devinette et de quiz ont un **Mode Jour** (même défi pour tous, renouvelé à minuit, partageable en grille d'émojis 🟩🟧🟥) et un **Mode Infini**. Les **Archives** permettent de rejouer les défis des 30 derniers jours.
+
+## Et aussi
+
+- **Profil d'invocateur** : pseudo, icône choisie parmi les champions trouvés, niveau, bordure et titre.
+- **Coffres Hextech** : un coffre gratuit par jour, d'autres en bonus (essence bleue ou cosmétiques).
+- **Boutique** : thèmes visuels (Chemtech, Îles Obscures, Gardiennes des étoiles, Noxus), bordures et titres, achetés avec l'essence gagnée en jouant.
+- **Défi de la semaine** : une région à l'honneur chaque semaine.
+- **Album** de collection, **Codex** des 169 champions et **Carte de Runeterra** interactive.
+- **Statistiques** avec graphiques, 50 succès (dont quelques secrets), historique, tutoriel interactif.
+- Sons et musique d'ambiance synthétisés en Web Audio.
+
+Toute la progression reste dans le `localStorage` du navigateur : aucun compte, aucun serveur.
 
 ## Stack
 
@@ -35,12 +64,12 @@ npm run build    # vérification TypeScript + build de production dans dist/
 
 ## Données
 
-- `src/data/ddragon.ts` est **généré** depuis [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) (version FR) : titres, sorts, icônes, skins et lore officiels. Pour le régénérer :
+- `src/data/ddragon.ts`, `ddragon_en.ts` et `items.ts` sont **générés** depuis [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) (FR et EN) : titres, sorts, icônes, skins, lore et objets officiels. Pour les régénérer :
   ```bash
   node scripts/fetch-ddragon.mjs
   ```
 - `src/data/meta.ts` contient les attributs propres au jeu (genre, postes, espèce, régions, année, réplique, émojis), écrits à la main.
-- `src/data/lore.ts` contient les questions du quiz.
+- `src/data/lore.ts` contient les questions du quiz ; `lore_en.ts` et `quotes_en.ts` leurs versions anglaises (chargées seulement en anglais).
 
 Les images (portraits, splash arts, icônes) sont chargées directement depuis le CDN Data Dragon : aucune illustration n'est hébergée dans ce dépôt.
 
@@ -51,7 +80,7 @@ src/
   components/   UI partagée (navbar, recherche, modales, particules…)
   modes/        un fichier par mode de jeu + Accueil et Codex
   hooks/        logique de partie, routes, stats, époque…
-  lib/          aléatoire déterministe, stockage, sons, musique, succès
+  lib/          aléatoire, stockage, sons, succès, profil, coffres, thèmes, langues
   data/         champions, métadonnées, quiz
 ```
 

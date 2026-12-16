@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Flag, Lock } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -10,7 +11,7 @@ import type { ModeMeta } from '../data/modes';
 import type { Champion } from '../data/types';
 import { useGuessGame } from '../hooks/useGuessGame';
 import { sfx } from '../lib/audio';
-import { formatDateFr, todayKey } from '../lib/random';
+import { formatDateFr, playKey } from '../lib/random';
 import { pointsForAttempts } from '../lib/storage';
 import { compactTrail } from '../lib/trail';
 
@@ -32,8 +33,8 @@ export function EmojiMode({ meta }: { meta: ModeMeta }) {
   const shareText = useMemo(() => {
     const trail = compactTrail([...g.guesses].reverse().map((c) => c.id === g.target.id));
     return [
-      `Oracle Hextech ✦ Émoji ${g.daily ? formatDateFr(todayKey()) : '∞'}`,
-      g.won ? `Trouvé avec ${Math.min(emojis.length, g.guesses.length)} émoji(s) : ${emojis.slice(0, Math.min(emojis.length, g.guesses.length)).map(() => '❔').join('')}` : 'Champion révélé',
+      `Oracle Hextech ✦ ${L('Émoji', 'Emoji')} ${g.daily ? formatDateFr(playKey()) : '∞'}`,
+      g.won ? `${L('Trouvé avec', 'Found with')} ${Math.min(emojis.length, g.guesses.length)} ${L('émoji(s)', 'emoji(s)')} : ${emojis.slice(0, Math.min(emojis.length, g.guesses.length)).map(() => '❔').join('')}` : L('Champion révélé', 'Champion revealed'),
       trail,
     ].join('\n');
   }, [g.guesses, g.target.id, g.daily, g.won, emojis]);
@@ -43,7 +44,7 @@ export function EmojiMode({ meta }: { meta: ModeMeta }) {
       <div className="hx-panel relative mx-auto max-w-2xl px-4 py-10 sm:px-10" data-testid="emoji-board">
         <Corners size={22} />
         <p className="mb-6 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">
-          {shown} / {emojis.length} émojis révélés
+          {shown} / {emojis.length} {L('émojis révélés', 'emojis revealed')}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           {emojis.map((e, i) => (
@@ -76,7 +77,7 @@ export function EmojiMode({ meta }: { meta: ModeMeta }) {
             </div>
           ))}
         </div>
-        {!g.done && <p className="mt-6 text-center text-xs text-gold-2/60">Chaque erreur révèle un émoji supplémentaire.</p>}
+        {!g.done && <p className="mt-6 text-center text-xs text-gold-2/60">{L('Chaque erreur révèle un émoji supplémentaire.', 'Each miss reveals one more emoji.')}</p>}
       </div>
 
       <div className="mx-auto mt-8 max-w-xl space-y-4">
@@ -86,7 +87,7 @@ export function EmojiMode({ meta }: { meta: ModeMeta }) {
             {g.guesses.length > 0 && (
               <div className="flex justify-center">
                 <button className="hx-btn-ghost" onClick={g.giveUp}>
-                  <Flag className="h-3.5 w-3.5" /> Abandonner
+                  <Flag className="h-3.5 w-3.5" /> {L('Abandonner', 'Give up')}
                 </button>
               </div>
             )}

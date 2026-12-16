@@ -1,8 +1,10 @@
 import { unlock } from './achievements';
+import { giveBonusChest } from './bonus';
 import { getEpoch } from './epoch';
-import { todayKey, yesterdayKey } from './random';
+import { trackWeekly } from './weekly';
+import { isArchive, playKey, todayKey, yesterdayKey } from './random';
 
-export type ModeKey = 'classic' | 'quote' | 'splash' | 'ability' | 'emoji' | 'lore' | 'rush';
+export type ModeKey = 'classic' | 'quote' | 'splash' | 'ability' | 'emoji' | 'silhouette' | 'pixel' | 'item' | 'lore' | 'skin' | 'liar' | 'chrono' | 'rush';
 
 export interface ModeStats {
   played: number;
@@ -21,7 +23,7 @@ export interface GlobalStats {
 }
 
 const KEY = 'hx:stats:v1';
-export const MODE_KEYS: ModeKey[] = ['classic', 'quote', 'splash', 'ability', 'emoji', 'lore', 'rush'];
+export const MODE_KEYS: ModeKey[] = ['classic', 'quote', 'splash', 'ability', 'emoji', 'silhouette', 'pixel', 'item', 'lore', 'skin', 'liar', 'chrono', 'rush'];
 const MODES = MODE_KEYS;
 
 function emptyMode(): ModeStats {
@@ -100,7 +102,9 @@ export function pointsForAttempts(attempts: number, base = 120): number {
   return Math.max(20, base - (attempts - 1) * 15);
 }
 
-export function recordResult(r: ResultInput) {
+export function recordResult(input: ResultInput) {
+  // Une partie d'archive compte comme une partie libre : pas d'impact sur les séries quotidiennes.
+  const r: ResultInput = isArchive() ? { ...input, daily: false, flags: [...(input.flags ?? []), 'archive'] } : input;
   const s = loadStats();
   const m = s.modes[r.mode];
   m.played += 1;
@@ -152,6 +156,10 @@ function checkAchievements(r: ResultInput, s: GlobalStats) {
   const flags = new Set(r.flags ?? []);
   const found = [...(r.won && r.championId ? [r.championId] : []), ...(r.foundIds ?? [])];
   const champs = addToSet('hx:found:v1', found);
+  if (trackWeekly(found)) {
+    unlock('weekly_done');
+    giveBonusChest();
+  }
   if (champs >= 25) unlock('champs_25');
   if (champs >= 100) unlock('champs_100');
   if (r.daily) {
@@ -193,7 +201,15 @@ function checkAchievements(r: ResultInput, s: GlobalStats) {
   if (played >= 50) unlock('played_50');
   if (played >= 200) unlock('played_200');
   window.setTimeout(() => {
-    if (MODES.every((k) => isDailyDone(k))) unlock('daily_all');
+    const today = todayKey();
+    const doneToday = MODES.filter((k) => isDailyDone(k, today)).length;
+    if (doneToday === MODES.length) unlock('daily_all');
+    // Coffre bonus pour 5 défis du jour terminés (une fois par jour).
+    const flag = `hx:chest:daily5:${today}`;
+    if (doneToday >= 5 && !localStorage.getItem(flag)) {
+      localStorage.setItem(flag, '1');
+      giveBonusChest();
+    }
   }, 300);
 }
 
@@ -212,9 +228,9 @@ export function bestStreak(s: GlobalStats): number {
 
 /* --- Sauvegarde des parties du jour --- */
 
-export function loadDaily<T>(mode: ModeKey): T | null {
+export function loadDaily<T>(mode: ModeKey, date = playKey()): T | null {
   try {
-    const raw = localStorage.getItem(`hx:daily:${mode}:${todayKey()}`);
+    const raw = localStorage.getItem(`hx:daily:${mode}:${date}`);
     return raw ? (JSON.parse(raw) as T) : null;
   } catch {
     return null;
@@ -222,11 +238,11 @@ export function loadDaily<T>(mode: ModeKey): T | null {
 }
 
 export function saveDaily<T>(mode: ModeKey, state: T) {
-  localStorage.setItem(`hx:daily:${mode}:${todayKey()}`, JSON.stringify(state));
+  localStorage.setItem(`hx:daily:${mode}:${playKey()}`, JSON.stringify(state));
   listeners.forEach((l) => l());
 }
 
-export function isDailyDone(mode: ModeKey): boolean {
-  const d = loadDaily<{ done?: boolean }>(mode);
+export function isDailyDone(mode: ModeKey, date = playKey()): boolean {
+  const d = loadDaily<{ done?: boolean }>(mode, date);
   return !!d?.done;
 }

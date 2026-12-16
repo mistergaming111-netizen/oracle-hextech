@@ -1,3 +1,5 @@
+import { tv } from '../lib/labels';
+import { L } from '../lib/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpenText, Calendar, Droplet, Search, Shield, Swords, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -37,7 +39,7 @@ export function Codex() {
       <header className="text-center">
         <BookOpenText className="mx-auto h-8 w-8 text-magic" />
         <h1 className="hx-title hx-gold-text mt-3 text-4xl font-black sm:text-5xl">Codex</h1>
-        <p className="mt-2 text-sm text-gold-1/70">Les archives Hextech de {CHAMPIONS.length} champions de Runeterra</p>
+        <p className="mt-2 text-sm text-gold-1/70">{L(`Les archives Hextech de ${CHAMPIONS.length} champions de Runeterra`, `The Hextech archives of ${CHAMPIONS.length} Runeterra champions`)}</p>
         <Ornament className="my-6" />
       </header>
 
@@ -45,20 +47,20 @@ export function Codex() {
         <div className="relative flex items-center gap-3">
           <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-3" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un champion ou un titre…" className="hx-input !py-2.5 pl-10" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={L('Rechercher un champion ou un titre…', 'Search a champion or a title…')} className="hx-input !py-2.5 pl-10" />
           </div>
-          <span className="shrink-0 font-mono text-xs text-gold-2/60" data-testid="codex-count">{list.length} résultat{list.length > 1 ? 's' : ''}</span>
+          <span className="shrink-0 font-mono text-xs text-gold-2/60" data-testid="codex-count">{list.length} {L('résultat', 'result')}{list.length > 1 ? 's' : ''}</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <Chip active={!region} onClick={() => setRegion(null)}>Toutes régions</Chip>
+          <Chip active={!region} onClick={() => setRegion(null)}>{L('Toutes régions', 'All regions')}</Chip>
           {regions.map((r) => (
             <Chip key={r} active={region === r} onClick={() => setRegion(region === r ? null : r)}>
-              {r}
+              {tv(r)}
             </Chip>
           ))}
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <Chip active={!role} onClick={() => setRole(null)} magic>Tous rôles</Chip>
+          <Chip active={!role} onClick={() => setRole(null)} magic>{L('Tous rôles', 'All roles')}</Chip>
           {ALL_POSITIONS.map((p) => (
             <Chip key={p} active={role === p} onClick={() => setRole(role === p ? null : p)} magic>
               {p}
@@ -94,7 +96,7 @@ export function Codex() {
                   className="absolute inset-0"
                   imgClassName="object-cover object-[50%_18%] transition duration-700 group-hover:scale-105"
                 />
-                <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgba(1,10,19,.9),inset_0_-60px_50px_-20px_rgba(1,10,19,.95)]" />
+                <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(var(--void)/.9),inset_0_-60px_50px_-20px_rgb(var(--void)/.95)]" />
                 <span className="absolute left-2 top-2 border border-gold-4/70 bg-void/80 px-1.5 py-0.5 font-mono text-[10px] text-gold-2">{c.releaseYear}</span>
                 <div className="absolute right-2 top-2 flex flex-col gap-1">
                   {c.positions.slice(0, 2).map((p) => (
@@ -108,13 +110,13 @@ export function Codex() {
                 <span className="absolute -top-[5px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border border-gold-3 bg-void" />
                 <p className="truncate font-display text-sm font-bold uppercase tracking-[0.12em] text-gold-1">{c.name}</p>
                 <p className="truncate text-[11px] italic text-gold-2/70">{c.title}</p>
-                <p className="mt-1 truncate text-[10px] uppercase tracking-wider text-gold-4">{c.regions.join(' · ')}</p>
+                <p className="mt-1 truncate text-[10px] uppercase tracking-wider text-gold-4">{c.regions.map(tv).join(' · ')}</p>
               </div>
             </motion.button>
           ))}
         </AnimatePresence>
       </motion.div>
-      {list.length === 0 && <p className="mt-10 text-center text-gold-2/60">Aucun champion ne correspond à ces filtres.</p>}
+      {list.length === 0 && <p className="mt-10 text-center text-gold-2/60">{L('Aucun champion ne correspond à ces filtres.', 'No champion matches these filters.')}</p>}
 
       <Modal open={!!sel} onClose={() => setSel(null)} wide>
         {shown && <ChampionSheet key={shown.id} c={shown} />}
@@ -141,12 +143,12 @@ function Chip({ active, onClick, children, magic }: { active: boolean; onClick: 
 
 export function ChampionSheet({ c }: { c: Champion }) {
   const attrs = [
-    { icon: Users, label: 'Genre', value: c.gender },
-    { icon: Swords, label: 'Postes', value: c.positions.join(', ') },
-    { icon: Shield, label: 'Espèce', value: c.species.join(', ') },
-    { icon: Droplet, label: 'Ressource', value: c.resource },
-    { icon: Swords, label: 'Portée', value: c.rangeType },
-    { icon: Calendar, label: 'Sortie', value: String(c.releaseYear) },
+    { icon: Users, label: L('Genre', 'Gender'), value: tv(c.gender) },
+    { icon: Swords, label: L('Postes', 'Positions'), value: c.positions.join(', ') },
+    { icon: Shield, label: L('Espèce', 'Species'), value: c.species.map(tv).join(', ') },
+    { icon: Droplet, label: L('Ressource', 'Resource'), value: tv(c.resource) },
+    { icon: Swords, label: L('Portée', 'Range'), value: tv(c.rangeType) },
+    { icon: Calendar, label: L('Sortie', 'Release'), value: String(c.releaseYear), mono: true },
   ];
   return (
     <div data-testid="champion-sheet">
@@ -156,7 +158,7 @@ export function ChampionSheet({ c }: { c: Champion }) {
         <div className="absolute bottom-0 left-0 p-6">
           <div className="mb-2 flex flex-wrap gap-1.5">
             {c.regions.map((r) => (
-              <span key={r} className="hx-chip">{r}</span>
+              <span key={r} className="hx-chip">{tv(r)}</span>
             ))}
           </div>
           <h2 className="hx-title hx-gold-text text-4xl font-black sm:text-5xl">{c.name}</h2>
@@ -177,12 +179,12 @@ export function ChampionSheet({ c }: { c: Champion }) {
               <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-3">
                 <a.icon className="h-3 w-3 text-magic" /> {a.label}
               </p>
-              <p className={`mt-1 text-sm font-semibold ${a.label === 'Sortie' ? 'font-mono' : ''}`}>{a.value}</p>
+              <p className={`mt-1 text-sm font-semibold ${'mono' in a ? 'font-mono' : ''}`}>{a.value}</p>
             </div>
           ))}
         </div>
         <div>
-          <h3 className="hx-title mb-3 text-sm font-bold">Compétences</h3>
+          <h3 className="hx-title mb-3 text-sm font-bold">{L('Compétences', 'Abilities')}</h3>
           <div className="space-y-2">
             {KEYS.map((k) => (
               <div key={k} className="flex gap-3 border border-gold-4/40 bg-void/40 p-3">

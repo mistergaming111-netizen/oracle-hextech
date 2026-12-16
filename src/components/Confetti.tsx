@@ -1,5 +1,6 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useRef } from 'react';
+import { cssColor } from '../lib/theme';
 
 /** Explosion d'éclats Hextech (losanges or et cyan) au moment de la victoire. */
 export function Confetti({ fire }: { fire: boolean }) {
@@ -16,7 +17,7 @@ export function Confetti({ fire }: { fire: boolean }) {
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const colors = ['#f0e6d2', '#c8aa6e', '#c89b3c', '#0ac8b9', '#a6fff6', '#005a82'];
+    const colors = ['gold-1', 'gold-2', 'gold-3', 'magic', 'magic-light', 'magic-deep'].map((c) => cssColor(c));
     const parts = Array.from({ length: 160 }, (_, i) => {
       const side = i % 2 === 0 ? -1 : 1;
       const a = -Math.PI / 2 + side * (0.25 + Math.random() * 0.7);

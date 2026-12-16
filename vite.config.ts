@@ -10,6 +10,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
+          if (id.includes('/src/data/ddragon_en')) return 'champions-en';
           if (id.includes('/src/data/ddragon')) return 'champions-data';
           if (id.includes('node_modules')) return 'vendor';
           return undefined;

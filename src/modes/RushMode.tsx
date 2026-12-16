@@ -1,3 +1,5 @@
+import { tv } from '../lib/labels';
+import { L } from '../lib/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, FastForward, Flame, MapPin, Play, RotateCcw, Swords, Tag, Timer, Zap } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -10,7 +12,7 @@ import type { Champion } from '../data/types';
 import { useCountdown } from '../hooks/useCountdown';
 import { usePool } from '../hooks/useEpoch';
 import { sfx } from '../lib/audio';
-import { dailyRng, formatDateFr, shuffle, todayKey } from '../lib/random';
+import { dailyRng, formatDateFr, shuffle, playKey } from '../lib/random';
 import { copyText } from '../lib/share';
 import { loadDaily, recordResult, saveDaily } from '../lib/storage';
 
@@ -130,7 +132,7 @@ export function RushMode({ meta }: { meta: ModeMeta }) {
       sfx.wrong();
       setCombo(0);
       setShake((s) => s + 1);
-      showFlash('Combo brisé', false);
+      showFlash(L('Combo brisé', 'Combo broken'), false);
     }
   };
 
@@ -167,15 +169,15 @@ export function RushMode({ meta }: { meta: ModeMeta }) {
             <Timer className="mx-auto h-12 w-12 text-magic" />
             <h2 className="hx-title mt-3 text-2xl font-bold">60 secondes</h2>
             <ul className="mx-auto mt-5 max-w-sm space-y-2 text-left text-sm text-gold-1/80">
-              <li className="flex gap-2"><Zap className="h-4 w-4 shrink-0 text-magic" /> Trouve le champion à partir de son titre, sa région et son rôle.</li>
-              <li className="flex gap-2"><Timer className="h-4 w-4 shrink-0 text-magic" /> Chaque bonne réponse ajoute <strong className="text-gold-1">+4 s</strong>.</li>
-              <li className="flex gap-2"><Flame className="h-4 w-4 shrink-0 text-mid" /> Enchaîne pour faire grimper le multiplicateur jusqu'à <strong className="text-gold-1">×4</strong>.</li>
-              <li className="flex gap-2"><FastForward className="h-4 w-4 shrink-0 text-gold-3" /> Passer coûte 3 s et brise le combo.</li>
+              <li className="flex gap-2"><Zap className="h-4 w-4 shrink-0 text-magic" /> {L('Trouve le champion à partir de son titre, sa région et son rôle.', 'Find the champion from their title, region and role.')}</li>
+              <li className="flex gap-2"><Timer className="h-4 w-4 shrink-0 text-magic" /> {L('Chaque bonne réponse ajoute', 'Each correct answer adds')} <strong className="text-gold-1">+4 s</strong>.</li>
+              <li className="flex gap-2"><Flame className="h-4 w-4 shrink-0 text-mid" /> {L('Enchaîne pour faire grimper le multiplicateur jusqu’à', 'Chain answers to raise the multiplier up to')} <strong className="text-gold-1">×4</strong>.</li>
+              <li className="flex gap-2"><FastForward className="h-4 w-4 shrink-0 text-gold-3" /> {L('Passer coûte 3 s et brise le combo.', 'Skipping costs 3 s and breaks the combo.')}</li>
             </ul>
             <button className="hx-btn hx-btn-magic mt-8 !px-10 !py-4 text-base" onClick={start} data-testid="rush-start">
-              <Play className="h-5 w-5" /> Lancer la survie
+              <Play className="h-5 w-5" /> {L('Lancer la survie', 'Start survival')}
             </button>
-            {daily && <p className="mt-4 text-xs text-gold-2/60">Mode Jour : une seule tentative, même ordre de champions pour tous.</p>}
+            {daily && <p className="mt-4 text-xs text-gold-2/60">{L('Mode Jour : une seule tentative, même ordre de champions pour tous.', 'Daily: a single attempt, same champion order for everyone.')}</p>}
           </motion.div>
         )}
 
@@ -217,8 +219,8 @@ export function RushMode({ meta }: { meta: ModeMeta }) {
                   <Corners />
                   <div className="grid gap-3 sm:grid-cols-3">
                     <Clue icon={Tag} label="Titre" value={current.title} />
-                    <Clue icon={MapPin} label="Région" value={current.regions.join(' · ')} />
-                    <Clue icon={Swords} label="Rôle" value={current.positions.join(' · ')} />
+                    <Clue icon={MapPin} label={L('Région', 'Region')} value={current.regions.map(tv).join(' · ')} />
+                    <Clue icon={Swords} label={L('Rôle', 'Role')} value={current.positions.join(' · ')} />
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -241,10 +243,10 @@ export function RushMode({ meta }: { meta: ModeMeta }) {
 
             <div className="mt-5 flex gap-2">
               <div className="flex-1">
-                <ChampionSearch onSelect={onGuess} shake={shake} placeholder="Vite ! Quel champion ?" />
+                <ChampionSearch onSelect={onGuess} shake={shake} placeholder={L('Vite ! Quel champion ?', 'Quick! Which champion?')} />
               </div>
               <button className="hx-btn-ghost shrink-0" onClick={skip} title="Passer (−3 s)" data-testid="rush-skip">
-                <FastForward className="h-4 w-4" /> <span className="hidden sm:inline">Passer</span>
+                <FastForward className="h-4 w-4" /> <span className="hidden sm:inline">{L('Passer', 'Skip')}</span>
               </button>
             </div>
 
@@ -280,11 +282,11 @@ function Clue({ icon: Icon, label, value }: { icon: typeof Tag; label: string; v
 function RushOver({ score, found, maxCombo, daily, onReplay }: { score: number; found: string[]; maxCombo: number; daily: boolean; onReplay: () => void }) {
   const countdown = useCountdown();
   const [copied, setCopied] = useState(false);
-  const share = [`Oracle Hextech ✦ Survie ${daily ? formatDateFr(todayKey()) : '∞'}`, `⚡ ${score} pts · ${found.length} champions · combo max ${maxCombo}`, '🟩'.repeat(Math.min(found.length, 20))].join('\n');
+  const share = [`Oracle Hextech ✦ ${L('Survie', 'Survival')} ${daily ? formatDateFr(playKey()) : '∞'}`, `⚡ ${score} pts · ${found.length} champions · ${L('combo max', 'max combo')} ${maxCombo}`, '🟩'.repeat(Math.min(found.length, 20))].join('\n');
   return (
     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="hx-panel relative mx-auto max-w-2xl p-8 text-center" data-testid="rush-over">
       <Corners />
-      <p className="hx-title text-sm font-bold text-magic">Temps écoulé</p>
+      <p className="hx-title text-sm font-bold text-magic">{L('Temps écoulé', 'Time’s up')}</p>
       <p className="mt-2 font-mono text-6xl font-bold text-gold-1">{score}</p>
       <p className="mt-1 text-sm text-gold-2">
         {found.length} champion{found.length > 1 ? 's' : ''} · combo max <span className="font-mono text-mid">{maxCombo}</span>
@@ -294,7 +296,7 @@ function RushOver({ score, found, maxCombo, daily, onReplay }: { score: number; 
           <ChampionImage key={id} id={id} alt={id} className="h-10 w-10 border border-gold-3" />
         ))}
       </div>
-      {daily && <p className="mt-6 text-xs text-gold-2/60">Nouvelle survie dans <span className="font-mono text-magic">{countdown}</span></p>}
+      {daily && <p className="mt-6 text-xs text-gold-2/60">{L('Nouvelle survie dans', 'New survival in')} <span className="font-mono text-magic">{countdown}</span></p>}
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
         <button
           className="hx-btn"
@@ -306,10 +308,10 @@ function RushOver({ score, found, maxCombo, daily, onReplay }: { score: number; 
             }
           }}
         >
-          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? 'Copié !' : 'Partager'}
+          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? L('Copié !', 'Copied!') : L('Partager', 'Share')}
         </button>
         <button className="hx-btn hx-btn-magic" onClick={onReplay} data-testid="rush-replay">
-          <RotateCcw className="h-4 w-4" /> {daily ? 'Jouer en Infini' : 'Rejouer'}
+          <RotateCcw className="h-4 w-4" /> {daily ? L('Jouer en Infini', 'Play Endless') : L('Rejouer', 'Play again')}
         </button>
       </div>
     </motion.div>

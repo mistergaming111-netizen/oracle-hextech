@@ -1,12 +1,14 @@
 import { Award, Flame, Gem, History, Lock, Trophy, BarChart3 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { CHAMPION_BY_ID } from '../data/champions';
-import { MODES } from '../data/modes';
+import { DAILY_MODES as MODES } from '../data/modes';
 import { useStats } from '../hooks/useStats';
 import { ACHIEVEMENTS, onAchievementsChange, unlockedMap } from '../lib/achievements';
 import { sfx } from '../lib/audio';
 import { loadHistory, type HistoryEntry } from '../lib/storage';
+import { L, locale } from '../lib/i18n';
 import { ChampionImage } from './ChampionImage';
+import { ActivityChart, WinRateChart } from './StatsCharts';
 import { Modal } from './Modal';
 
 type Tab = 'stats' | 'achievements' | 'history';
@@ -15,11 +17,11 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
   const [tab, setTab] = useState<Tab>('stats');
   const tabs: { id: Tab; label: string; icon: typeof Gem }[] = [
     { id: 'stats', label: 'Stats', icon: BarChart3 },
-    { id: 'achievements', label: 'Succès', icon: Award },
-    { id: 'history', label: 'Historique', icon: History },
+    { id: 'achievements', label: L('Succès', 'Achievements'), icon: Award },
+    { id: 'history', label: L('Historique', 'History'), icon: History },
   ];
   return (
-    <Modal open={open} onClose={onClose} title="Archives du joueur">
+    <Modal open={open} onClose={onClose} title={L('Archives du joueur', 'Player records')}>
       <div className="sticky top-[61px] z-10 flex border-b border-gold-4/40 bg-void-3/95 backdrop-blur" role="tablist">
         {tabs.map((t) => (
           <button
@@ -57,6 +59,7 @@ function StatsTab() {
     },
     { played: 0, wins: 0, maxStreak: 0 },
   );
+  const [history] = useState<HistoryEntry[]>(loadHistory);
   const dist = s.modes.classic.distribution;
   const maxD = Math.max(1, ...dist);
 
@@ -64,16 +67,18 @@ function StatsTab() {
     <div className="space-y-6 p-5 sm:p-6">
       <div className="relative overflow-hidden border border-magic/40 bg-gradient-to-br from-magic-deep/40 to-void p-5 text-center">
         <Gem className="mx-auto mb-1 h-6 w-6 text-magic" />
-        <div className="font-mono text-4xl font-bold text-magic text-shadow-magic">{s.score.toLocaleString('fr-FR')}</div>
-        <div className="mt-1 text-xs font-semibold uppercase tracking-[0.25em] text-gold-2">Score Hextech</div>
+        <div className="font-mono text-4xl font-bold text-magic text-shadow-magic">{s.score.toLocaleString(locale())}</div>
+        <div className="mt-1 text-xs font-semibold uppercase tracking-[0.25em] text-gold-2">{L('Score Hextech', 'Hextech score')}</div>
       </div>
       <div className="grid grid-cols-3 gap-2 text-center">
-        <Big label="Parties" value={totals.played} />
-        <Big label="Victoires" value={totals.played ? `${Math.round((totals.wins / totals.played) * 100)}%` : '—'} />
-        <Big label="Série max" value={totals.maxStreak} />
+        <Big label={L('Parties', 'Games')} value={totals.played} />
+        <Big label={L('Victoires', 'Wins')} value={totals.played ? `${Math.round((totals.wins / totals.played) * 100)}%` : '—'} />
+        <Big label={L('Série max', 'Best streak')} value={totals.maxStreak} />
       </div>
+      <ActivityChart history={history} />
+      <WinRateChart stats={s} />
       <div>
-        <h3 className="hx-title mb-3 text-xs font-bold">Par mode</h3>
+        <h3 className="hx-title mb-3 text-xs font-bold">{L('Par mode', 'By mode')}</h3>
         <div className="divide-y divide-gold-4/30 border border-gold-4/40">
           {MODES.map((m) => {
             const st = s.modes[m.key];
@@ -83,11 +88,11 @@ function StatsTab() {
                 <Icon className="h-4 w-4 shrink-0 text-magic" />
                 <span className="flex-1 font-semibold">{m.name}</span>
                 {m.key === 'lore' || m.key === 'rush' ? (
-                  <span className="flex items-center gap-1 font-mono text-xs text-gold-2" title="Meilleur score">
+                  <span className="flex items-center gap-1 font-mono text-xs text-gold-2" title={L('Meilleur score', 'Best score')}>
                     <Trophy className="h-3.5 w-3.5" /> {st.best}
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 font-mono text-xs text-gold-2" title="Série en cours">
+                  <span className="flex items-center gap-1 font-mono text-xs text-gold-2" title={L('Série en cours', 'Current streak')}>
                     <Flame className="h-3.5 w-3.5 text-mid" /> {st.streak}
                   </span>
                 )}
@@ -100,7 +105,7 @@ function StatsTab() {
         </div>
       </div>
       <div>
-        <h3 className="hx-title mb-3 text-xs font-bold">Classique · répartition des essais</h3>
+        <h3 className="hx-title mb-3 text-xs font-bold">{L('Classique · répartition des essais', 'Classic · guess distribution')}</h3>
         <div className="space-y-1.5">
           {dist.map((n, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -129,7 +134,7 @@ function AchievementsTab() {
     <div className="p-5 sm:p-6" data-testid="achievements-list">
       <div className="mb-4 flex items-center justify-between">
         <span className="font-mono text-sm text-gold-2">
-          <span className="text-gold-1">{count}</span> / {ACHIEVEMENTS.length} débloqués
+          <span className="text-gold-1">{count}</span> / {ACHIEVEMENTS.length} {L('débloqués', 'unlocked')}
         </span>
         <div className="h-1.5 w-40 bg-void">
           <div className="h-full bg-gradient-to-r from-gold-4 via-gold-2 to-magic" style={{ width: `${(count / ACHIEVEMENTS.length) * 100}%` }} />
@@ -144,9 +149,9 @@ function AchievementsTab() {
                 <span className={`hx-hex flex h-[38px] w-[42px] items-center justify-center bg-void ${on ? '' : 'grayscale opacity-40'}`}>{on ? a.icon : <Lock className="h-4 w-4 text-gold-4" />}</span>
               </span>
               <span className="min-w-0">
-                <span className={`block text-sm font-bold ${on ? 'text-gold-1' : 'text-gold-2/60'}`}>{a.name}</span>
-                <span className="block text-[11px] leading-snug text-gold-1/55">{a.description}</span>
-                {on && <span className="font-mono text-[10px] text-magic">{new Date(map[a.id]).toLocaleDateString('fr-FR')}</span>}
+                <span className={`block text-sm font-bold ${on ? 'text-gold-1' : 'text-gold-2/60'}`}>{a.secret && !on ? L('Succès secret', 'Secret achievement') : a.name}</span>
+                <span className="block text-[11px] leading-snug text-gold-1/55">{a.secret && !on ? '???' : a.description}</span>
+                {on && <span className="font-mono text-[10px] text-magic">{new Date(map[a.id]).toLocaleDateString(locale())}</span>}
               </span>
             </div>
           );
@@ -158,7 +163,7 @@ function AchievementsTab() {
 
 function HistoryTab() {
   const [list] = useState<HistoryEntry[]>(loadHistory);
-  if (!list.length) return <p className="p-8 text-center text-sm text-gold-2/60">Aucune partie pour l'instant. Lance un défi !</p>;
+  if (!list.length) return <p className="p-8 text-center text-sm text-gold-2/60">{L('Aucune partie pour l’instant. Lance un défi !', 'No games yet. Start a challenge!')}</p>;
   return (
     <ul className="divide-y divide-gold-4/25 p-3 sm:p-4" data-testid="history-list">
       {list.slice(0, 30).map((h, i) => {
@@ -181,8 +186,8 @@ function HistoryTab() {
                 {champ && <span className="truncate text-gold-2/70">· {champ.name}</span>}
               </span>
               <span className="block font-mono text-[10px] text-gold-2/55">
-                {d.toLocaleDateString('fr-FR')} {d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} · {h.daily ? 'Jour' : 'Infini'}
-                {h.attempts ? ` · ${h.attempts} essai${h.attempts > 1 ? 's' : ''}` : ''}
+                {d.toLocaleDateString(locale())} {d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' })} · {h.daily ? L('Jour', 'Daily') : L('Infini', 'Endless')}
+                {h.attempts ? ` · ${h.attempts} ${L('essai', 'guess')}${h.attempts > 1 ? (L('s', 'es')) : ''}` : ''}
                 {h.value !== undefined ? ` · ${h.mode === 'lore' ? `${h.value}/10` : `${h.value} pts`}` : ''}
               </span>
             </span>

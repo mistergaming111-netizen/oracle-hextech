@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Lock, type LucideIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -41,7 +42,7 @@ export function Hint({ icon: Icon, label, unlockAt, current, forceOpen, children
           {unlocked ? <Icon className="h-5 w-5" /> : <Lock className="h-4 w-4" />}
         </span>
         <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-2">{label}</span>
-        <span className="font-mono text-[10px] text-gold-1/50">{unlocked ? (open ? 'Masquer' : 'Révéler') : `dans ${remaining} essai${remaining > 1 ? 's' : ''}`}</span>
+        <span className="font-mono text-[10px] text-gold-1/50">{unlocked ? (open ? L('Masquer', 'Hide') : L('Révéler', 'Reveal')) : `${L('dans', 'in')} ${remaining} ${L('essai', 'guess')}${remaining > 1 ? L('s', 'es') : ''}`}</span>
       </button>
       <AnimatePresence>
         {open && (

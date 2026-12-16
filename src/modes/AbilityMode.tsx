@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 import { motion } from 'framer-motion';
 import { Check, Flag, KeyRound, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -10,7 +11,7 @@ import type { ModeMeta } from '../data/modes';
 import { ABILITY_LABELS, type AbilityKey, type Champion } from '../data/types';
 import { useGuessGame } from '../hooks/useGuessGame';
 import { sfx } from '../lib/audio';
-import { formatDateFr, pick, todayKey } from '../lib/random';
+import { formatDateFr, pick, playKey } from '../lib/random';
 import { compactTrail } from '../lib/trail';
 import { addBonusPoints, pointsForAttempts } from '../lib/storage';
 import { unlock } from '../lib/achievements';
@@ -48,8 +49,8 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
   const shareText = useMemo(() => {
     const trail = compactTrail([...g.guesses].reverse().map((c) => c.id === g.target.id));
     return [
-      `Oracle Hextech ✦ Compétence ${g.daily ? formatDateFr(todayKey()) : '∞'}`,
-      g.won ? `Trouvé en ${g.guesses.length} essai(s)` : 'Champion révélé',
+      `Oracle Hextech ✦ ${L('Compétence', 'Ability')} ${g.daily ? formatDateFr(playKey()) : '∞'}`,
+      g.won ? `${L('Trouvé en', 'Found in')} ${g.guesses.length} ${L('essai(s)', 'guess(es)')}` : L('Champion révélé', 'Champion revealed'),
       trail,
       bonus ? `Touche : ${bonus === key ? '✅' : '❌'}` : '',
     ].filter(Boolean).join('\n');
@@ -94,12 +95,12 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
             <div className="hx-hex hx-pulse-ring absolute inset-0 border border-magic/60" />
           </div>
           <div className="text-center sm:text-left">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">Compétence scellée</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">{L('Compétence scellée', 'Sealed ability')}</p>
             <h2 className="mt-1 font-display text-2xl font-bold tracking-wider text-gold-1">
               {revealed ? (
                 ability.name
               ) : (
-                <span className="inline-flex flex-wrap items-end justify-center gap-1 sm:justify-start" aria-label="Nom du sort masqué" data-testid="sealed-name">
+                <span className="inline-flex flex-wrap items-end justify-center gap-1 sm:justify-start" aria-label={L('Nom du sort masqué', 'Hidden spell name')} data-testid="sealed-name">
                   {[...ability.name].map((ch, i) =>
                     ch === ' ' ? (
                       <span key={i} className="w-2" />
@@ -124,7 +125,7 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
             {g.guesses.length > 0 && (
               <div className="flex justify-center">
                 <button className="hx-btn-ghost" onClick={g.giveUp}>
-                  <Flag className="h-3.5 w-3.5" /> Abandonner
+                  <Flag className="h-3.5 w-3.5" /> {L('Abandonner', 'Give up')}
                 </button>
               </div>
             )}
@@ -147,14 +148,14 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
           >
             {!g.won ? (
               <p className="text-center text-sm text-gold-1/80">
-                C'était <strong className="text-magic">{ABILITY_LABELS[key]}</strong> — « {ability.name} ».
+                {L('C’était', 'It was')} <strong className="text-magic">{ABILITY_LABELS[key]}</strong> — « {ability.name} ».
               </p>
             ) : (
             <div className="border border-magic/40 bg-magic-deep/15 p-4 text-center" data-testid="bonus-quiz">
               <p className="flex items-center justify-center gap-2 font-display text-sm font-bold uppercase tracking-[0.18em] text-gold-1">
-                <KeyRound className="h-4 w-4 text-magic" /> Bonus : quelle est la touche ?
+                <KeyRound className="h-4 w-4 text-magic" /> {L('Bonus : quelle est la touche ?', 'Bonus: which key is it?')}
               </p>
-              <p className="mt-1 text-xs text-gold-2/60">+{g.daily ? BONUS * 1.5 : BONUS} points Hextech si tu trouves</p>
+              <p className="mt-1 text-xs text-gold-2/60">+{g.daily ? BONUS * 1.5 : BONUS} {L('points Hextech si tu trouves', 'Hextech points if you get it')}</p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
                 {KEYS.map((k) => {
                   const chosen = bonus === k;
@@ -185,7 +186,7 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
               </div>
               {bonus && (
                 <p className="mt-3 text-sm text-gold-1/80">
-                  C'était <strong className="text-magic">{ABILITY_LABELS[key]}</strong> — « {ability.name} ».
+                  {L('C’était', 'It was')} <strong className="text-magic">{ABILITY_LABELS[key]}</strong> — « {ability.name} ».
                 </p>
               )}
             </div>

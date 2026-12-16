@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 import { motion } from 'framer-motion';
 import { Contrast, Flag, Palette, ZoomIn } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -11,7 +12,7 @@ import type { ModeMeta } from '../data/modes';
 import type { Champion } from '../data/types';
 import { useGuessGame } from '../hooks/useGuessGame';
 import { sfx } from '../lib/audio';
-import { formatDateFr, pick, todayKey } from '../lib/random';
+import { formatDateFr, pick, playKey } from '../lib/random';
 import { compactTrail } from '../lib/trail';
 import { pointsForAttempts } from '../lib/storage';
 
@@ -43,8 +44,8 @@ export function SplashMode({ meta }: { meta: ModeMeta }) {
   const shareText = useMemo(() => {
     const trail = compactTrail([...g.guesses].reverse().map((c) => c.id === g.target.id));
     return [
-      `Oracle Hextech ✦ Splash Art ${g.daily ? formatDateFr(todayKey()) : '∞'}`,
-      g.won ? `Trouvé en ${g.guesses.length} essai(s)${bw ? ' · Noir & Blanc 🖤' : ''}` : 'Champion révélé',
+      `Oracle Hextech ✦ Splash Art ${g.daily ? formatDateFr(playKey()) : '∞'}`,
+      g.won ? `${L('Trouvé en', 'Found in')} ${g.guesses.length} ${L('essai(s)', 'guess(es)')}${bw ? L(' · Noir & Blanc 🖤', ' · Black & White 🖤') : ''}` : L('Champion révélé', 'Champion revealed'),
       trail,
     ].join('\n');
   }, [g.guesses, g.target.id, g.daily, g.won, bw]);
@@ -65,7 +66,7 @@ export function SplashMode({ meta }: { meta: ModeMeta }) {
               imgClassName={`transition-[transform,filter] duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] ${bw && !g.done ? 'grayscale-full' : ''}`}
               imgStyle={{ transform: `scale(${zoom})`, transformOrigin: `${origin.x}% ${origin.y}%` }}
             />
-            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_rgba(1,10,19,.9)]" />
+            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_rgb(var(--void)/.9)]" />
             <div className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: 'repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px)' }} />
             <motion.div
               key={zoom}
@@ -99,11 +100,11 @@ export function SplashMode({ meta }: { meta: ModeMeta }) {
                 }}
                 data-testid="bw-btn"
               >
-                <Contrast className="h-3.5 w-3.5" /> Noir & Blanc {bw ? 'activé' : ''}
+                <Contrast className="h-3.5 w-3.5" /> {L('Noir & Blanc', 'Black & White')} {bw ? L('activé', 'on') : ''}
               </button>
               {g.guesses.length > 0 && (
                 <button className="hx-btn-ghost" onClick={g.giveUp}>
-                  <Flag className="h-3.5 w-3.5" /> Abandonner
+                  <Flag className="h-3.5 w-3.5" /> {L('Abandonner', 'Give up')}
                 </button>
               )}
             </div>

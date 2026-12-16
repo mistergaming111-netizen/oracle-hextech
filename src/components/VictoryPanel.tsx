@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 import { motion } from 'framer-motion';
 import { Check, ChevronRight, Copy, Flag, Share2, Trophy } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -56,7 +57,7 @@ export function VictoryPanel({ champion, won, attempts, daily, shareText, onNext
             initial={{ opacity: 0.9 }}
             animate={{ opacity: 0 }}
             transition={{ duration: 1.4 }}
-            style={{ background: 'radial-gradient(circle at 50% 60%, rgba(10,200,185,.55), transparent 60%)' }}
+            style={{ background: 'radial-gradient(circle at 50% 60%, rgb(var(--magic)/.55), transparent 60%)' }}
           />
         )}
         <div className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-4 sm:gap-4 sm:p-7">
@@ -64,7 +65,7 @@ export function VictoryPanel({ champion, won, attempts, daily, shareText, onNext
           <div className="min-w-0">
             <p className={`flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.3em] ${won ? 'text-magic text-shadow-magic' : 'text-ko'}`}>
               {won ? <Trophy className="h-4 w-4" /> : <Flag className="h-4 w-4" />}
-              {won ? 'Victoire' : 'Champion révélé'}
+              {won ? L('Victoire', 'Victory') : L('Champion révélé', 'Champion revealed')}
             </p>
             <h2 className="hx-title hx-gold-text break-words text-2xl font-black leading-tight tracking-[0.1em] sm:text-4xl sm:tracking-hex">{champion.name}</h2>
             <p className="text-sm italic leading-snug text-gold-1/70">{champion.title}</p>
@@ -74,23 +75,23 @@ export function VictoryPanel({ champion, won, attempts, daily, shareText, onNext
 
       <div className="space-y-5 p-5 sm:p-7">
         <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-3">
-          <Stat label="Essais" value={String(attempts)} />
-          <Stat label="Score Hextech" value={points !== undefined ? `+${points}` : '—'} accent />
-          <Stat label={daily ? 'Prochain défi' : 'Mode'} value={daily ? countdown : 'Infini'} className="col-span-2 sm:col-span-1" />
+          <Stat label={L('Essais', 'Guesses')} value={String(attempts)} />
+          <Stat label={L('Score Hextech', 'Hextech score')} value={points !== undefined ? `+${points}` : '—'} accent />
+          <Stat label={daily ? L('Prochain défi', 'Next challenge') : 'Mode'} value={daily ? countdown : L('Infini', 'Endless')} className="col-span-2 sm:col-span-1" />
         </div>
         {children}
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
           <button className="hx-btn" onClick={share} data-testid="share-btn">
             {copied ? <Check className="h-4 w-4" /> : 'share' in navigator ? <Share2 className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copied ? 'Copié !' : 'Partager'}
+            {copied ? L('Copié !', 'Copied!') : L('Partager', 'Share')}
           </button>
           {!daily ? (
             <button className="hx-btn hx-btn-magic" onClick={onNext} data-testid="next-btn">
-              Champion Suivant <ChevronRight className="h-4 w-4" />
+              {L('Champion suivant', 'Next champion')} <ChevronRight className="h-4 w-4" />
             </button>
           ) : (
             <button className="hx-btn hx-btn-magic" onClick={onNext} data-testid="next-btn">
-              Continuer en Infini <ChevronRight className="h-4 w-4" />
+              {L('Continuer en Infini', 'Continue in Endless')} <ChevronRight className="h-4 w-4" />
             </button>
           )}
         </div>

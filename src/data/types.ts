@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 export type Gender = 'Homme' | 'Femme' | 'Autre';
 export type Position = 'Top' | 'Jungle' | 'Mid' | 'ADC' | 'Support';
 export type RangeType = 'Mêlée' | 'Distance';
@@ -51,9 +52,9 @@ export interface Champion {
 }
 
 export const ABILITY_LABELS: Record<AbilityKey, string> = {
-  P: 'Passif',
-  Q: 'A / Q',
-  W: 'Z / W',
+  P: L('Passif', 'Passive'),
+  Q: L('A / Q', 'Q'),
+  W: L('Z / W', 'W'),
   E: 'E',
   R: 'R',
 };

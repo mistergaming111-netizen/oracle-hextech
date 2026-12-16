@@ -1,8 +1,11 @@
+import { getLang } from './i18n';
 export interface Achievement {
   id: string;
   name: string;
   description: string;
   icon: string;
+  /** succès secret : caché tant qu'il n'est pas débloqué */
+  secret?: boolean;
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
@@ -22,7 +25,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'rush_10', name: 'Sprinter', description: 'Trouver 10 champions en une Survie.', icon: '⚡' },
   { id: 'rush_combo', name: 'Surcharge', description: 'Atteindre le multiplicateur ×4 en Survie.', icon: '✖️' },
   { id: 'rush_3000', name: 'Tempête hextech', description: 'Marquer 3 000 points en une Survie.', icon: '🌩️' },
-  { id: 'daily_all', name: 'Rituel quotidien', description: 'Terminer les 7 défis du jour.', icon: '📅' },
+  { id: 'daily_all', name: 'Rituel quotidien', description: 'Terminer tous les défis du jour.', icon: '📅' },
   { id: 'score_1k', name: 'Riche en hextech', description: 'Cumuler 1 000 points Hextech.', icon: '💎' },
   { id: 'score_10k', name: 'Magnat de Piltover', description: 'Cumuler 10 000 points Hextech.', icon: '🏦' },
   { id: 'played_50', name: 'Vétéran de la Faille', description: 'Jouer 50 parties.', icon: '🎖️' },
@@ -37,7 +40,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'score_50k', name: 'Trésor de Shurima', description: 'Cumuler 50 000 points Hextech.', icon: '🏆' },
   { id: 'rush_20', name: 'Ruée de Noxus', description: 'Trouver 20 champions en une Survie.', icon: '🐺' },
   { id: 'rush_6000', name: 'Ouragan', description: 'Marquer 6 000 points en une Survie.', icon: '🌀' },
-  { id: 'all_modes', name: 'Polyvalent', description: 'Gagner au moins une fois dans chacun des 7 modes.', icon: '🎯' },
+  { id: 'all_modes', name: 'Polyvalent', description: 'Gagner au moins une fois dans chaque mode quotidien.', icon: '🎯' },
   { id: 'daily_3days', name: 'Assidu', description: 'Terminer un défi du jour 3 jours différents.', icon: '🗓️' },
   { id: 'champs_25', name: 'Collectionneur', description: 'Trouver 25 champions différents.', icon: '🃏' },
   { id: 'champs_100', name: 'Maître du roster', description: 'Trouver 100 champions différents.', icon: '🎴' },
@@ -45,8 +48,73 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'codex_all', name: 'Omniscient', description: 'Consulter les fiches de tous les champions.', icon: '🧿' },
   { id: 'epoch_old', name: 'Archéologue', description: 'Gagner en Infini avec le filtre « Anciens ».', icon: '🦴' },
   { id: 'night_owl', name: 'Oiseau de nuit', description: 'Terminer une partie entre minuit et 5 h.', icon: '🦉' },
+  { id: 'weekly_done', name: 'Champion de la semaine', description: 'Terminer un défi de la semaine.', icon: '🏅' },
+  { id: 'chest_first', name: 'Première fortune', description: 'Ouvrir un coffre Hextech.', icon: '🧰' },
+  { id: 'shop_first', name: 'Client fidèle', description: 'Acheter un objet dans la boutique.', icon: '🛍️' },
+  { id: 'theme', name: 'Décorateur', description: 'Changer le thème visuel du site.', icon: '🎨' },
+  { id: 'duel_play', name: 'Rivalité amicale', description: 'Terminer un Duel canapé.', icon: '🤝' },
+  { id: 'friend_challenge', name: 'Maître du piège', description: 'Créer un défi entre amis.', icon: '🪤' },
+  { id: 'tutorial', name: 'Apprenti invocateur', description: 'Terminer le tutoriel.', icon: '🎓' },
+  { id: 'egg_konami', name: 'Code ancestral', description: 'Taper un code légendaire au clavier.', icon: '🕹️', secret: true },
+  { id: 'egg_poro', name: 'Ami des poros', description: 'Appeler un poro.', icon: '🐾', secret: true },
+  { id: 'egg_logo', name: 'Surcharge hextech', description: 'Cliquer 7 fois sur le logo.', icon: '💠', secret: true },
   { id: 'giveup', name: 'Repli stratégique', description: 'Abandonner une partie. Ça arrive aux meilleurs.', icon: '🚩' },
 ];
+
+/** Textes anglais des succès. */
+const EN: Record<string, [string, string]> = {
+  premiere: ['First Blood', 'Win your first game.'],
+  one_shot: ['Clairvoyance', 'Find a champion on the first try.'],
+  classic_3: ['Deductive Mind', 'Beat Classic in 3 guesses or fewer.'],
+  streak_3: ['On a Roll', 'Reach a 3-win streak.'],
+  streak_7: ['Unstoppable', 'Reach a 7-win streak.'],
+  hardcore: ['No Safety Net', 'Win a Classic game in Hardcore.'],
+  splash_bw: ['Night Vision', 'Find a splash art in Black & White.'],
+  splash_350: ['Eagle Eye', 'Find a splash art zoomed at 350%.'],
+  ability_key: ['Nimble Fingers', 'Find the right key of an ability.'],
+  quote_clean: ['Perfect Pitch', 'Find a quote in 2 guesses max without a hint.'],
+  emoji_1: ['Hieroglyphs', 'Solve Emoji mode with a single emoji.'],
+  lore_8: ['Scholar', 'Score at least 8/10 in the Lore quiz.'],
+  lore_10: ['Supreme Archivist', 'Score a perfect 10/10 in the Lore quiz.'],
+  rush_10: ['Sprinter', 'Find 10 champions in one Survival.'],
+  rush_combo: ['Overload', 'Reach the ×4 multiplier in Survival.'],
+  rush_3000: ['Hextech Storm', 'Score 3,000 points in one Survival.'],
+  daily_all: ['Daily Ritual', 'Finish every daily challenge.'],
+  score_1k: ['Hextech Rich', 'Earn 1,000 Hextech points.'],
+  score_10k: ['Piltover Tycoon', 'Earn 10,000 Hextech points.'],
+  played_50: ['Rift Veteran', 'Play 50 games.'],
+  codex_10: ['Librarian', 'View 10 Codex entries.'],
+  music: ['Music Lover', 'Turn on the ambient music.'],
+  classic_1: ['Prophet', 'Beat Classic on the first try.'],
+  quote_1: ['Echo of the Past', 'Find a quote on the first try.'],
+  ability_1: ['Rune Reader', 'Find an ability while its icon is still blurred.'],
+  hardcore_3: ['Executioner', 'Win in Hardcore in 3 guesses or fewer.'],
+  streak_15: ['Living Legend', 'Reach a 15-win streak.'],
+  played_200: ['Keeper of the Archives', 'Play 200 games.'],
+  score_50k: ['Treasure of Shurima', 'Earn 50,000 Hextech points.'],
+  rush_20: ['Noxian Rush', 'Find 20 champions in one Survival.'],
+  rush_6000: ['Hurricane', 'Score 6,000 points in one Survival.'],
+  all_modes: ['Versatile', 'Win at least once in every daily mode.'],
+  daily_3days: ['Dedicated', 'Finish a daily challenge on 3 different days.'],
+  champs_25: ['Collector', 'Find 25 different champions.'],
+  champs_100: ['Roster Master', 'Find 100 different champions.'],
+  codex_50: ['Encyclopedist', 'View 50 Codex entries.'],
+  codex_all: ['Omniscient', 'View every champion’s entry.'],
+  epoch_old: ['Archaeologist', 'Win in Endless with the “Old” filter.'],
+  night_owl: ['Night Owl', 'Finish a game between midnight and 5 a.m.'],
+  weekly_done: ['Champion of the Week', 'Finish a weekly challenge.'],
+  chest_first: ['First Fortune', 'Open a Hextech chest.'],
+  shop_first: ['Loyal Customer', 'Buy an item in the shop.'],
+  theme: ['Decorator', 'Change the site’s visual theme.'],
+  duel_play: ['Friendly Rivalry', 'Finish a Couch Duel.'],
+  friend_challenge: ['Trap Master', 'Create a friend challenge.'],
+  tutorial: ['Apprentice Summoner', 'Finish the tutorial.'],
+  egg_konami: ['Ancestral Code', 'Type a legendary code on the keyboard.'],
+  egg_poro: ['Poro Pal', 'Summon a poro.'],
+  egg_logo: ['Hextech Overload', 'Click the logo 7 times.'],
+  giveup: ['Strategic Retreat', 'Give up a game. It happens to the best.'],
+};
+if (getLang() === 'en') for (const a of ACHIEVEMENTS) if (EN[a.id]) [a.name, a.description] = EN[a.id];
 
 const KEY = 'hx:achievements:v1';
 type Listener = (a: Achievement) => void;

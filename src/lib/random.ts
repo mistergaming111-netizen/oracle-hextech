@@ -35,11 +35,44 @@ export function yesterdayKey(): string {
 
 export function formatDateFr(key: string): string {
   const [y, m, d] = key.split('-');
-  return `${d}/${m}/${y}`;
+  return localStorage.getItem('hx:lang') === 'en' ? `${m}/${d}/${y}` : `${d}/${m}/${y}`;
+}
+
+/* --- Archives : rejouer le défi d'un jour passé --- */
+let playDate: string | null = null;
+
+/** Définit la date jouée (null = aujourd'hui). Refuse le futur et au-delà de 30 jours. */
+export function setPlayDate(d: string | null) {
+  playDate = d && isArchiveDate(d) ? d : null;
+}
+
+export function isArchiveDate(d: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  return archiveDays().includes(d);
+}
+
+/** Les 30 jours précédant aujourd'hui, du plus récent au plus ancien. */
+export function archiveDays(n = 30): string[] {
+  const out: string[] = [];
+  for (let i = 1; i <= n; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    out.push(todayKey(d));
+  }
+  return out;
+}
+
+/** Date du défi en cours : aujourd'hui, ou le jour d'archive rejoué. */
+export function playKey(): string {
+  return playDate ?? todayKey();
+}
+
+export function isArchive(): boolean {
+  return playDate !== null;
 }
 
 /** Graine du jour pour un mode donné : identique pour tous les joueurs. */
-export function dailyRng(mode: string, date = todayKey()): () => number {
+export function dailyRng(mode: string, date = playKey()): () => number {
   return mulberry32(hashString(`hextech-${mode}-${date}`));
 }
 

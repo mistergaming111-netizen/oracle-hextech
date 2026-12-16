@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion';
 import { Search, CornerDownLeft } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -17,7 +18,7 @@ interface Props {
   shake?: number;
 }
 
-export function ChampionSearch({ onSelect, exclude, disabled, placeholder = 'Tape le nom d\'un champion…', pool = CHAMPIONS, autoFocus = true, shake = 0 }: Props) {
+export function ChampionSearch({ onSelect, exclude, disabled, placeholder = L('Tape le nom d’un champion…', 'Type a champion name…'), pool = CHAMPIONS, autoFocus = true, shake = 0 }: Props) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -90,11 +91,11 @@ export function ChampionSearch({ onSelect, exclude, disabled, placeholder = 'Tap
           onFocus={() => setOpen(true)}
           onBlur={() => window.setTimeout(() => setOpen(false), 150)}
           onKeyDown={onKey}
-          placeholder={disabled ? 'Partie terminée' : placeholder}
+          placeholder={disabled ? L('Partie terminée', 'Game over') : placeholder}
           className="hx-input hx-clip pl-12 pr-12"
           autoComplete="off"
           spellCheck={false}
-          aria-label="Rechercher un champion"
+          aria-label={L('Rechercher un champion', 'Search a champion')}
           aria-autocomplete="list"
           aria-expanded={open && results.length > 0}
           role="combobox"

@@ -1,12 +1,15 @@
+/** Couleurs pilotées par des variables CSS (thèmes visuels). */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        void: { DEFAULT: '#010a13', 2: '#091428', 3: '#0a1428', teal: '#0a323c' },
-        gold: { 1: '#f0e6d2', 2: '#c8aa6e', 3: '#c89b3c', 4: '#785a28', 5: '#463714' },
-        magic: { DEFAULT: '#0ac8b9', 2: '#0397ab', deep: '#005a82' },
+        void: { DEFAULT: v('void'), 2: v('void-2'), 3: v('void-3'), teal: v('void-teal') },
+        gold: { 1: v('gold-1'), 2: v('gold-2'), 3: v('gold-3'), 4: v('gold-4'), 5: v('gold-5') },
+        magic: { DEFAULT: v('magic'), 2: v('magic-2'), deep: v('magic-deep'), light: v('magic-light') },
         ok: '#16a34a',
         mid: '#d97706',
         ko: '#dc2626',
@@ -18,8 +21,8 @@ export default {
       },
       letterSpacing: { hex: '0.22em' },
       boxShadow: {
-        gold: '0 0 0 1px #785a28, 0 0 24px -6px rgba(200,155,60,.45)',
-        magic: '0 0 28px -4px rgba(10,200,185,.55)',
+        gold: '0 0 0 1px rgb(var(--gold-4)), 0 0 24px -6px rgb(var(--gold-3) / .45)',
+        magic: '0 0 28px -4px rgb(var(--magic) / .55)',
       },
     },
   },

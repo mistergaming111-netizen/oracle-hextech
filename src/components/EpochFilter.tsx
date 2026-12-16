@@ -1,3 +1,4 @@
+import { L } from '../lib/i18n';
 import { Hourglass } from 'lucide-react';
 import { useEpoch } from '../hooks/useEpoch';
 import { sfx } from '../lib/audio';
@@ -7,9 +8,9 @@ import { EPOCHS } from '../lib/epoch';
 export function EpochFilter() {
   const [epoch, setEpoch] = useEpoch();
   return (
-    <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5" role="radiogroup" aria-label="Époque des champions" data-testid="epoch-filter">
+    <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5" role="radiogroup" aria-label={L('Époque des champions', 'Champion era')} data-testid="epoch-filter">
       <span className="mr-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-gold-3">
-        <Hourglass className="h-3.5 w-3.5 text-magic" /> Époque
+        <Hourglass className="h-3.5 w-3.5 text-magic" /> {L('Époque', 'Era')}
       </span>
       {EPOCHS.map((e) => (
         <button

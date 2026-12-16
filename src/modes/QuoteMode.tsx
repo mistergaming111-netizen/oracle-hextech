@@ -1,3 +1,5 @@
+import { tv } from '../lib/labels';
+import { L } from '../lib/i18n';
 import { motion } from 'framer-motion';
 import { Compass, Flag, Swords } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -10,7 +12,7 @@ import type { ModeMeta } from '../data/modes';
 import type { Champion } from '../data/types';
 import { useGuessGame } from '../hooks/useGuessGame';
 import { sfx } from '../lib/audio';
-import { formatDateFr, todayKey } from '../lib/random';
+import { formatDateFr, playKey } from '../lib/random';
 import { compactTrail } from '../lib/trail';
 import { pointsForAttempts } from '../lib/storage';
 
@@ -33,7 +35,7 @@ export function QuoteMode({ meta }: { meta: ModeMeta }) {
 
   const shareText = useMemo(() => {
     const trail = compactTrail([...g.guesses].reverse().map((c) => c.id === g.target.id));
-    return [`Oracle Hextech ✦ Citation ${g.daily ? formatDateFr(todayKey()) : '∞'}`, g.won ? `Trouvé en ${g.guesses.length} essai(s)` : 'Champion révélé', trail, g.extra.hint ? '💡 indice utilisé' : ''].filter(Boolean).join('\n');
+    return [`Oracle Hextech ✦ ${L('Citation', 'Quote')} ${g.daily ? formatDateFr(playKey()) : '∞'}`, g.won ? `${L('Trouvé en', 'Found in')} ${g.guesses.length} ${L('essai(s)', 'guess(es)')}` : L('Champion révélé', 'Champion revealed'), trail, g.extra.hint ? L('💡 indice ', '💡 hint ') + 'utilisé' : ''].filter(Boolean).join('\n');
   }, [g.guesses, g.target.id, g.daily, g.won, g.extra.hint]);
 
 
@@ -54,8 +56,8 @@ export function QuoteMode({ meta }: { meta: ModeMeta }) {
           className="relative border-x border-gold-3 px-6 py-14 text-center sm:px-16 sm:py-16"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(200,170,110,.16), transparent 70%), linear-gradient(180deg, #1b1a14 0%, #0f1a24 50%, #1b1a14 100%)',
-            boxShadow: 'inset 0 0 60px rgba(0,0,0,.7), inset 0 0 0 6px rgba(1,10,19,.5)',
+              'radial-gradient(ellipse at center, rgb(var(--gold-2)/.16), transparent 70%), linear-gradient(180deg, #1b1a14 0%, #0f1a24 50%, #1b1a14 100%)',
+            boxShadow: 'inset 0 0 60px rgba(0,0,0,.7), inset 0 0 0 6px rgb(var(--void)/.5)',
           }}
         >
           <Corners className="m-3" size={22} />
@@ -83,7 +85,7 @@ export function QuoteMode({ meta }: { meta: ModeMeta }) {
                   g.setExtra('hint', 'region');
                 }}
               >
-                <Compass className="h-3.5 w-3.5" /> Indice région {!hintsUnlocked && `(${3 - wrong})`}
+                <Compass className="h-3.5 w-3.5" /> {L('Indice région', 'Region hint')} {!hintsUnlocked && `(${3 - wrong})`}
               </button>
               <button
                 className="hx-btn-ghost"
@@ -93,26 +95,26 @@ export function QuoteMode({ meta }: { meta: ModeMeta }) {
                   g.setExtra('hint', 'role');
                 }}
               >
-                <Swords className="h-3.5 w-3.5" /> Indice rôle {!hintsUnlocked && `(${3 - wrong})`}
+                <Swords className="h-3.5 w-3.5" /> {L('Indice rôle', 'Role hint')} {!hintsUnlocked && `(${3 - wrong})`}
               </button>
               {g.guesses.length > 0 && (
                 <button className="hx-btn-ghost" onClick={g.giveUp}>
-                  <Flag className="h-3.5 w-3.5" /> Abandonner
+                  <Flag className="h-3.5 w-3.5" /> {L('Abandonner', 'Give up')}
                 </button>
               )}
             </div>
-            {!hintsUnlocked && <p className="text-center text-xs text-gold-2/50">Un indice se débloque après 3 échecs — un seul au choix.</p>}
+            {!hintsUnlocked && <p className="text-center text-xs text-gold-2/50">{L('Un indice se débloque après 3 échecs — un seul au choix.', 'A hint unlocks after 3 misses — pick only one.')}</p>}
           </>
         )}
         {g.extra.hint && (
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="border border-magic/60 bg-magic-deep/20 p-3 text-center text-sm">
             {g.extra.hint === 'region' ? (
               <>
-                <Compass className="mr-2 inline h-4 w-4 text-magic" /> Région : <strong>{g.target.regions.join(', ')}</strong>
+                <Compass className="mr-2 inline h-4 w-4 text-magic" /> {L('Région', 'Region')} : <strong>{g.target.regions.map(tv).join(', ')}</strong>
               </>
             ) : (
               <>
-                <Swords className="mr-2 inline h-4 w-4 text-magic" /> Rôle : <strong>{g.target.positions.join(', ')}</strong>
+                <Swords className="mr-2 inline h-4 w-4 text-magic" /> {L('Rôle', 'Role')} : <strong>{g.target.positions.join(', ')}</strong>
               </>
             )}
           </motion.div>
