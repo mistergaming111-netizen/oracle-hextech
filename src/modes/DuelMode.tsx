@@ -208,7 +208,7 @@ export function DuelMode({ meta }: { meta: ModeMeta }) {
                 <p className="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">
                   {L('Indice', 'Clue')} : {CLUE_NAME[round.clue]()} · {L('niveau', 'level')} {level + 1}/{MAX_LEVEL + 1}
                 </p>
-                <ClueView round={round} level={level} revealed={roundWinner !== null} />
+                <ClueView key={`${round.target.id}-${round.clue}`} round={round} level={level} revealed={roundWinner !== null} />
               </div>
               <AnimatePresence mode="wait">
                 {roundWinner === null ? (

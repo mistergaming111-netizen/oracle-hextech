@@ -33,6 +33,7 @@ export function ChampionImage({ id, alt = '', variant = 'portrait', skin = 0, cl
         <HexFallback label={alt || undefined} />
       ) : (
         <img
+          key={src}
           src={src}
           alt={alt}
           draggable={false}

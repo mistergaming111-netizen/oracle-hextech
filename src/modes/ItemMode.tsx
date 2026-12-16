@@ -153,6 +153,7 @@ export function ItemMode({ meta }: { meta: ModeMeta }) {
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
           <div className="relative h-28 w-28 shrink-0 overflow-hidden border-2 border-gold-3 bg-void shadow-gold">
             <img
+              key={target.id}
               src={iconUrl(target.id)}
               alt={done ? itemName(target) : ''}
               className="h-full w-full scale-110 object-cover transition-[filter] duration-700"
