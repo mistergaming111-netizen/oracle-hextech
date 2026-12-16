@@ -1,4 +1,5 @@
 import { unlock } from './achievements';
+import { getEpoch } from './epoch';
 import { todayKey, yesterdayKey } from './random';
 
 export type ModeKey = 'classic' | 'quote' | 'splash' | 'ability' | 'emoji' | 'lore' | 'rush';
@@ -67,6 +68,8 @@ export interface ResultInput {
   /** pour les modes à score (lore, rush) */
   value?: number;
   championId?: string;
+  /** champions trouvés pendant une Survie */
+  foundIds?: string[];
   /** drapeaux pour les succès : hardcore, bw, hint, combo4… */
   flags?: string[];
 }
@@ -132,8 +135,39 @@ export function recordResult(r: ResultInput) {
   checkAchievements(r, s);
 }
 
+/** Ensemble persistant de valeurs (champions trouvés, jours joués). */
+function addToSet(key: string, values: string[]): number {
+  let set: Set<string>;
+  try {
+    set = new Set(JSON.parse(localStorage.getItem(key) ?? '[]') as string[]);
+  } catch {
+    set = new Set();
+  }
+  values.forEach((v) => set.add(v));
+  localStorage.setItem(key, JSON.stringify([...set]));
+  return set.size;
+}
+
 function checkAchievements(r: ResultInput, s: GlobalStats) {
   const flags = new Set(r.flags ?? []);
+  const found = [...(r.won && r.championId ? [r.championId] : []), ...(r.foundIds ?? [])];
+  const champs = addToSet('hx:found:v1', found);
+  if (champs >= 25) unlock('champs_25');
+  if (champs >= 100) unlock('champs_100');
+  if (r.daily) {
+    const days = addToSet('hx:daily-days:v1', [todayKey()]);
+    if (days >= 3) unlock('daily_3days');
+  }
+  if (r.won && r.mode === 'classic' && r.attempts === 1) unlock('classic_1');
+  if (r.won && r.mode === 'quote' && r.attempts === 1) unlock('quote_1');
+  if (r.won && r.mode === 'ability' && (r.attempts ?? 99) <= 2) unlock('ability_1');
+  if (r.won && flags.has('hardcore') && (r.attempts ?? 99) <= 3) unlock('hardcore_3');
+  if (r.mode === 'rush' && (r.foundIds?.length ?? 0) >= 20) unlock('rush_20');
+  if (r.mode === 'rush' && (r.value ?? 0) >= 6000) unlock('rush_6000');
+  if (r.won && !r.daily && getEpoch() === 'old') unlock('epoch_old');
+  if (flags.has('giveup')) unlock('giveup');
+  if (new Date().getHours() < 5) unlock('night_owl');
+  if (MODES.every((k) => s.modes[k].wins > 0)) unlock('all_modes');
   const guessModes: ModeKey[] = ['classic', 'quote', 'splash', 'ability', 'emoji'];
   if (r.won) unlock('premiere');
   if (r.won && r.attempts === 1 && guessModes.includes(r.mode)) unlock('one_shot');
@@ -151,9 +185,13 @@ function checkAchievements(r: ResultInput, s: GlobalStats) {
   const streak = Math.max(...MODES.map((k) => s.modes[k].streak));
   if (streak >= 3) unlock('streak_3');
   if (streak >= 7) unlock('streak_7');
+  if (streak >= 15) unlock('streak_15');
   if (s.score >= 1000) unlock('score_1k');
   if (s.score >= 10000) unlock('score_10k');
-  if (MODES.reduce((n, k) => n + s.modes[k].played, 0) >= 50) unlock('played_50');
+  if (s.score >= 50000) unlock('score_50k');
+  const played = MODES.reduce((n, k) => n + s.modes[k].played, 0);
+  if (played >= 50) unlock('played_50');
+  if (played >= 200) unlock('played_200');
   window.setTimeout(() => {
     if (MODES.every((k) => isDailyDone(k))) unlock('daily_all');
   }, 300);
@@ -165,6 +203,7 @@ export function addBonusPoints(points: number) {
   save(s);
   if (s.score >= 1000) unlock('score_1k');
   if (s.score >= 10000) unlock('score_10k');
+  if (s.score >= 50000) unlock('score_50k');
 }
 
 export function bestStreak(s: GlobalStats): number {

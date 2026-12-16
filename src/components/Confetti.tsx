@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef } from 'react';
 
 /** Explosion d'éclats Hextech (losanges or et cyan) au moment de la victoire. */
@@ -66,5 +67,5 @@ export function Confetti({ fire }: { fire: boolean }) {
     return () => cancelAnimationFrame(raf);
   }, [fire]);
 
-  return <canvas ref={ref} className="pointer-events-none fixed inset-0 z-[90] h-full w-full" aria-hidden />;
+  return createPortal(<canvas ref={ref} className="pointer-events-none fixed inset-0 z-[90] h-full w-full" aria-hidden />, document.body);
 }

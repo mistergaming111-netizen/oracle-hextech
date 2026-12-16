@@ -90,6 +90,7 @@ export function RushMode({ meta }: { meta: ModeMeta }) {
         daily,
         points: Math.round(score / 10),
         value: score,
+        foundIds: found,
         flags: [...(found.length >= 10 ? ['found10'] : []), ...(maxCombo >= 18 ? ['combo4'] : [])],
       });
     }

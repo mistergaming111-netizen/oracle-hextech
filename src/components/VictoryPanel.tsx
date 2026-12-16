@@ -59,15 +59,15 @@ export function VictoryPanel({ champion, won, attempts, daily, shareText, onNext
             style={{ background: 'radial-gradient(circle at 50% 60%, rgba(10,200,185,.55), transparent 60%)' }}
           />
         )}
-        <div className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-5 sm:p-7">
-          <ChampionImage id={champion.id} alt={champion.name} className="h-20 w-20 shrink-0 border-2 border-gold-3 shadow-gold sm:h-24 sm:w-24" />
+        <div className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-4 sm:gap-4 sm:p-7">
+          <ChampionImage id={champion.id} alt={champion.name} className="h-16 w-16 shrink-0 border-2 border-gold-3 shadow-gold sm:h-24 sm:w-24" />
           <div className="min-w-0">
             <p className={`flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.3em] ${won ? 'text-magic text-shadow-magic' : 'text-ko'}`}>
               {won ? <Trophy className="h-4 w-4" /> : <Flag className="h-4 w-4" />}
               {won ? 'Victoire' : 'Champion révélé'}
             </p>
-            <h2 className="hx-title hx-gold-text truncate text-3xl font-black sm:text-4xl">{champion.name}</h2>
-            <p className="truncate text-sm italic text-gold-1/70">{champion.title}</p>
+            <h2 className="hx-title hx-gold-text break-words text-2xl font-black leading-tight tracking-[0.1em] sm:text-4xl sm:tracking-hex">{champion.name}</h2>
+            <p className="text-sm italic leading-snug text-gold-1/70">{champion.title}</p>
           </div>
         </div>
       </div>

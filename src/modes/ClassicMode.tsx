@@ -129,7 +129,10 @@ export function ClassicMode({ meta }: { meta: ModeMeta }) {
       )}
 
       {rows.length > 0 && (
-        <div className="mt-8 overflow-x-auto pb-4" data-testid="classic-grid">
+        <p className="mt-8 text-center text-[10px] uppercase tracking-[0.25em] text-gold-2/50 md:hidden">← Fais glisser pour voir toutes les colonnes →</p>
+      )}
+      {rows.length > 0 && (
+        <div className="mt-2 overflow-x-auto pb-4 md:mt-8" data-testid="classic-grid">
           <div className="mx-auto w-max min-w-full">
             <div className="flex justify-center gap-1.5 sm:gap-2">
               {CLASSIC_COLUMNS.map((c) => (

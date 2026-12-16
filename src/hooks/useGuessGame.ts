@@ -108,7 +108,7 @@ export function useGuessGame(mode: ModeKey, filter?: (c: Champion) => boolean) {
     if (done) return;
     sfx.defeat();
     setState((s) => ({ ...s, gaveUp: true }));
-    recordResult({ mode, won: false, daily, points: 0, attempts: state.guesses.length, championId: target.id });
+    recordResult({ mode, won: false, daily, points: 0, attempts: state.guesses.length, championId: target.id, flags: ['giveup'] });
   }, [done, mode, daily, state.guesses.length, target.id]);
 
   const next = useCallback(() => {

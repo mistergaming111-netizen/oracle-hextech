@@ -17,6 +17,8 @@ export function Codex() {
   const [region, setRegion] = useState<Region | null>(null);
   const [role, setRole] = useState<Position | null>(null);
   const [sel, setSel] = useState<Champion | null>(null);
+  // Garde la dernière fiche affichée pendant l'animation de fermeture.
+  const [shown, setShown] = useState<Champion | null>(null);
 
   const regions = useMemo(() => ALL_REGIONS.filter((r) => CHAMPIONS.some((c) => c.regions.includes(r))), []);
   const list = useMemo(
@@ -39,12 +41,15 @@ export function Codex() {
         <Ornament className="my-6" />
       </header>
 
-      <div className="hx-panel sticky top-[72px] z-20 mx-auto max-w-5xl space-y-3 p-4">
-        <div className="relative">
+      <div className="hx-panel z-20 mx-auto max-w-5xl space-y-3 p-4 lg:sticky lg:top-[72px]">
+        <div className="relative flex items-center gap-3">
+          <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-3" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un champion ou un titre…" className="hx-input !py-2.5 pl-10" />
+          </div>
+          <span className="shrink-0 font-mono text-xs text-gold-2/60" data-testid="codex-count">{list.length} résultat{list.length > 1 ? 's' : ''}</span>
         </div>
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
+        <div className="flex flex-wrap gap-1.5">
           <Chip active={!region} onClick={() => setRegion(null)}>Toutes régions</Chip>
           {regions.map((r) => (
             <Chip key={r} active={region === r} onClick={() => setRegion(region === r ? null : r)}>
@@ -52,14 +57,13 @@ export function Codex() {
             </Chip>
           ))}
         </div>
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
+        <div className="flex flex-wrap gap-1.5">
           <Chip active={!role} onClick={() => setRole(null)} magic>Tous rôles</Chip>
           {ALL_POSITIONS.map((p) => (
             <Chip key={p} active={role === p} onClick={() => setRole(role === p ? null : p)} magic>
               {p}
             </Chip>
           ))}
-          <span className="ml-auto shrink-0 self-center pl-3 font-mono text-xs text-gold-2/60">{list.length} résultat{list.length > 1 ? 's' : ''}</span>
         </div>
       </div>
 
@@ -72,13 +76,15 @@ export function Codex() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
+              whileHover={{ y: -4 }}
               transition={{ duration: 0.25 }}
               onClick={() => {
                 sfx.click();
                 setSel(c);
+                setShown(c);
                 trackCodexView(c.id);
               }}
-              className="group relative flex flex-col overflow-hidden border border-gold-4/60 bg-void-3 text-left transition duration-300 hover:-translate-y-1 hover:border-gold-2 hover:shadow-gold"
+              className="group relative flex flex-col overflow-hidden border border-gold-4/60 bg-void-3 text-left transition-[border-color,box-shadow] duration-300 hover:border-gold-2 hover:shadow-gold"
             >
               <div className="relative aspect-[308/460] w-full overflow-hidden">
                 <ChampionImage
@@ -111,7 +117,7 @@ export function Codex() {
       {list.length === 0 && <p className="mt-10 text-center text-gold-2/60">Aucun champion ne correspond à ces filtres.</p>}
 
       <Modal open={!!sel} onClose={() => setSel(null)} wide>
-        {sel && <ChampionSheet c={sel} />}
+        {shown && <ChampionSheet key={shown.id} c={shown} />}
       </Modal>
     </section>
   );

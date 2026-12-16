@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Corners } from './Deco';
 
 interface Props {
@@ -24,7 +25,8 @@ export function Modal({ open, onClose, title, children, wide }: Props) {
     };
   }, [open, onClose]);
 
-  return (
+  // Portail vers <body> : un ancêtre animé (filter/transform) casserait le position: fixed.
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -62,6 +64,7 @@ export function Modal({ open, onClose, title, children, wide }: Props) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
