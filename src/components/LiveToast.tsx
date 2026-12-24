@@ -11,6 +11,13 @@ import { Emblem } from './Emblem';
 export function LiveToast() {
   const [a, setA] = useState<Aftermath | null>(null);
   useEffect(() => { let t = 0; const off = onAftermath((x) => { setA(x); window.clearTimeout(t); t = window.setTimeout(() => setA(null), 6000); }); return () => (off(), window.clearTimeout(t)); }, []);
+  // Dès que le joueur reprend la main ailleurs, la bulle s'efface : elle ne doit jamais cacher une réponse.
+  useEffect(() => {
+    if (!a) return;
+    const off = (e: PointerEvent) => { if (!(e.target as Element).closest?.('[data-testid=live-toast]')) setA(null); };
+    const t = window.setTimeout(() => window.addEventListener('pointerdown', off), 300);
+    return () => (window.clearTimeout(t), window.removeEventListener('pointerdown', off));
+  }, [a]);
   if (!a) return <AnimatePresence />;
   const { lp } = a;
   const r = rankOf(lp.after);
