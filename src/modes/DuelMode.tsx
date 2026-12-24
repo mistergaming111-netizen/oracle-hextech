@@ -194,7 +194,7 @@ export function DuelMode({ meta }: { meta: ModeMeta }) {
                 <span className={`font-mono text-3xl font-bold ${i === 0 ? 'text-magic' : 'text-gold-2'}`}>{scores[i]}</span>
                 <div className="min-w-0">
                   <p className="truncate font-display text-sm font-bold uppercase tracking-[0.12em] text-gold-1">{names[i] || `${L('Joueur', 'Player')} ${i + 1}`}</p>
-                  {turn === i && phase === 'play' && roundWinner === null && <p className="text-[10px] uppercase tracking-wider text-gold-2/70">{L('À toi de jouer', 'Your turn')}</p>}
+                  {turn === i && phase === 'play' && roundWinner === null && <p className="text-[12px] uppercase tracking-wider text-gold-2/70">{L('À toi de jouer', 'Your turn')}</p>}
                 </div>
               </div>
             ))}
@@ -205,7 +205,7 @@ export function DuelMode({ meta }: { meta: ModeMeta }) {
             <>
               <div className="hx-panel relative p-3" data-testid="duel-clue">
                 <Corners size={18} />
-                <p className="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">
+                <p className="mb-2 text-center font-mono text-[12px] uppercase tracking-[0.3em] text-gold-3">
                   {L('Indice', 'Clue')} : {CLUE_NAME[round.clue]()} · {L('niveau', 'level')} {level + 1}/{MAX_LEVEL + 1}
                 </p>
                 <ClueView key={`${round.target.id}-${round.clue}`} round={round} level={level} revealed={roundWinner !== null} />

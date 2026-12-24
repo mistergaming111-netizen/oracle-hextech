@@ -10,6 +10,7 @@ import { loadDaily, recordResult, saveDaily, type ModeKey } from '../lib/storage
 import { Confetti } from './Confetti';
 import { Corners } from './Deco';
 import { ModeShell } from './ModeShell';
+import { Suite } from './Suite';
 
 export interface QuizOption {
   label: string;
@@ -154,7 +155,7 @@ export function RoundQuiz({ meta, build, question, layout = 'grid' }: Props) {
           <AnimatePresence mode="wait">
             <motion.div key={`${tick}-${index}`} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="hx-panel relative p-4 sm:p-6" data-testid="quiz-round">
               <Corners size={20} />
-              <p className="mb-3 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">
+              <p className="mb-3 text-center font-mono text-[12px] uppercase tracking-[0.3em] text-gold-3">
                 {L('Manche', 'Round')} {index + 1}/{rounds.length} · {question}
               </p>
               {round.prompt}
@@ -179,7 +180,7 @@ export function RoundQuiz({ meta, build, question, layout = 'grid' }: Props) {
                               : 'border-gold-4/60 bg-void/50 text-gold-1 hover:border-gold-2 hover:bg-void-3'
                       }`}
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-current font-mono text-[10px]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-current font-mono text-[12px]">
                         {state === 'ok' ? <Check className="h-3 w-3" /> : state === 'ko' ? <X className="h-3 w-3" /> : String.fromCharCode(65 + i)}
                       </span>
                       <span className="flex-1">
@@ -232,6 +233,7 @@ export function RoundQuiz({ meta, build, question, layout = 'grid' }: Props) {
                 <RotateCcw className="h-4 w-4" /> {daily ? L('Continuer en Infini', 'Continue in Infinite') : L('Rejouer', 'Play again')}
               </button>
             </div>
+            <Suite />
           </motion.div>
         )}
       </div>

@@ -43,7 +43,7 @@ export function EmojiMode({ meta }: { meta: ModeMeta }) {
     <ModeShell meta={meta} daily={g.daily} onDailyChange={g.setDaily} yesterday={g.yesterday}>
       <div className="hx-panel relative mx-auto max-w-2xl px-4 py-10 sm:px-10" data-testid="emoji-board">
         <Corners size={22} />
-        <p className="mb-6 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">
+        <p className="mb-6 text-center font-mono text-[12px] uppercase tracking-[0.3em] text-gold-3">
           {shown} / {emojis.length} {L('émojis révélés', 'emojis revealed')}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">

@@ -13,6 +13,7 @@ import { formatDateFr, hashString, mulberry32, pick, playKey } from '../lib/rand
 import { copyText } from '../lib/share';
 import { loadDaily, pointsForAttempts, recordResult, saveDaily } from '../lib/storage';
 import { normalize } from '../lib/text';
+import { Suite } from '../components/Suite';
 
 const BLUR = [14, 9, 5, 2, 0];
 const FINISHED = ITEMS.filter((i) => i.tier === 3);
@@ -162,7 +163,7 @@ export function ItemMode({ meta }: { meta: ModeMeta }) {
             />
           </div>
           <div className="w-full flex-1 space-y-3 text-center sm:text-left">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">{done ? itemName(target) : L('Objet scellé', 'Sealed item')}</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.3em] text-gold-3">{done ? itemName(target) : L('Objet scellé', 'Sealed item')}</p>
             <p className="flex items-center justify-center gap-2 font-mono text-2xl font-bold text-gold-1 sm:justify-start">
               <Coins className="h-5 w-5 text-gold-3" /> {target.gold.toLocaleString(locale())}
             </p>
@@ -177,13 +178,13 @@ export function ItemMode({ meta }: { meta: ModeMeta }) {
         </div>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="border border-gold-4/50 bg-void/50 p-3">
-            <p className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-3">
+            <p className="mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-gold-3">
               {wrong >= 3 || done ? <Check className="h-3 w-3 text-magic" /> : <Lock className="h-3 w-3" />} {L('Effet unique', 'Unique effect')}
             </p>
             <p className="text-xs leading-relaxed text-gold-1/75">{wrong >= 3 || done ? effect || '—' : L(`Se dévoile dans ${3 - wrong} essai(s)`, `Unlocks in ${3 - wrong} guess(es)`)}</p>
           </div>
           <div className="border border-gold-4/50 bg-void/50 p-3">
-            <p className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-3">
+            <p className="mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-gold-3">
               {wrong >= 5 || done ? <Check className="h-3 w-3 text-magic" /> : <Lock className="h-3 w-3" />} {L('Composants', 'Components')}
             </p>
             {wrong >= 5 || done ? (
@@ -255,6 +256,7 @@ export function ItemMode({ meta }: { meta: ModeMeta }) {
               {daily ? L('Continuer en Infini', 'Continue in Infinite') : L('Objet suivant', 'Next item')} <ChevronRight className="h-4 w-4" />
             </button>
           </div>
+          <Suite />
         </motion.div>
       )}
     </ModeShell>

@@ -23,7 +23,7 @@ export function CardFace({ id, star, small, dim }: { id: string; star: number; s
         <ChampionImage id={id} variant="loading" className="h-full w-full" />
         <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void via-void/85 to-transparent px-1.5 pb-1.5 pt-10 text-center">
           <span className="flex justify-center gap-px" aria-label={L(`${star} ${star > 1 ? 'étoiles' : 'étoile'}`, `${star} star${star > 1 ? 's' : ''}`)}>{Array.from({ length: star }, (_, i) => <Star key={i} className={`${small ? 'h-3 w-3' : 'h-4 w-4'} fill-[#ffd75e] text-[#ffd75e]`} />)}</span>
-          <b className={`block truncate font-display text-gold-1 ${small ? 'text-xs' : 'text-base'}`}>{c?.name}</b>
+          <b className={`block font-display leading-tight text-gold-1 ${small ? 'text-[11px]' : 'text-base'}`}>{c?.name}</b>
         </span>
       </span>
     </span>

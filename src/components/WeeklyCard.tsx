@@ -23,7 +23,7 @@ export function WeeklyCard() {
         <div className="absolute inset-0 bg-gradient-to-r from-void-3 via-void-3/80 to-transparent" />
       </div>
       <div className="relative">
-        <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-magic">
+        <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.3em] text-magic">
           <CalendarRange className="h-3.5 w-3.5" /> {L('Défi de la semaine', 'Weekly challenge')} · {days} {L(days > 1 ? 'jours restants' : 'jour restant', days > 1 ? 'days left' : 'day left')}
         </p>
         <h3 className="mt-1 font-display text-xl font-bold uppercase tracking-[0.14em] text-gold-1">

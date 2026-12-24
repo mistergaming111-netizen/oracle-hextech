@@ -97,10 +97,10 @@ export function Codex() {
                   imgClassName="object-cover object-[50%_18%] transition duration-700 group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(var(--void)/.9),inset_0_-60px_50px_-20px_rgb(var(--void)/.95)]" />
-                <span className="absolute left-2 top-2 border border-gold-4/70 bg-void/80 px-1.5 py-0.5 font-mono text-[10px] text-gold-2">{c.releaseYear}</span>
+                <span className="absolute left-2 top-2 border border-gold-4/70 bg-void/80 px-1.5 py-0.5 font-mono text-[12px] text-gold-2">{c.releaseYear}</span>
                 <div className="absolute right-2 top-2 flex flex-col gap-1">
                   {c.positions.slice(0, 2).map((p) => (
-                    <span key={p} className="border border-magic/40 bg-void/80 px-1.5 py-0.5 text-center text-[9px] font-bold uppercase tracking-wider text-magic">
+                    <span key={p} className="border border-magic/40 bg-void/80 px-1.5 py-0.5 text-center text-[11px] font-bold uppercase tracking-wider text-magic">
                       {p}
                     </span>
                   ))}
@@ -108,9 +108,9 @@ export function Codex() {
               </div>
               <div className="relative border-t border-gold-3/60 bg-gradient-to-b from-void-3 to-void px-2 py-2.5 text-center">
                 <span className="absolute -top-[5px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border border-gold-3 bg-void" />
-                <p className="truncate font-display text-sm font-bold uppercase tracking-[0.12em] text-gold-1">{c.name}</p>
-                <p className="truncate text-[11px] italic text-gold-2/70">{c.title}</p>
-                <p className="mt-1 truncate text-[10px] uppercase tracking-wider text-gold-4">{c.regions.map(tv).join(' · ')}</p>
+                <p className="truncate font-display text-sm font-bold uppercase tracking-[0.06em] text-gold-1">{c.name}</p>
+                <p className="truncate text-[12px] italic text-gold-2/70">{c.title}</p>
+                <p className="mt-1 truncate text-[12px] uppercase tracking-wider text-gold-4">{c.regions.map(tv).join(' · ')}</p>
               </div>
             </motion.button>
           ))}
@@ -132,7 +132,7 @@ function Chip({ active, onClick, children, magic }: { active: boolean; onClick: 
         sfx.click();
         onClick();
       }}
-      className={`shrink-0 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition ${
+      className={`shrink-0 border px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] transition ${
         active ? (magic ? 'border-magic bg-magic/20 text-gold-1' : 'border-gold-2 bg-gold-3/20 text-gold-1') : 'border-gold-4/50 text-gold-2/70 hover:border-gold-3 hover:text-gold-1'
       }`}
     >
@@ -176,7 +176,7 @@ export function ChampionSheet({ c }: { c: Champion }) {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {attrs.map((a) => (
             <div key={a.label} className="border border-gold-4/50 bg-void/50 p-3">
-              <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-3">
+              <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-gold-3">
                 <a.icon className="h-3 w-3 text-magic" /> {a.label}
               </p>
               <p className={`mt-1 text-sm font-semibold ${'mono' in a ? 'font-mono' : ''}`}>{a.value}</p>
@@ -190,11 +190,11 @@ export function ChampionSheet({ c }: { c: Champion }) {
               <div key={k} className="flex gap-3 border border-gold-4/40 bg-void/40 p-3">
                 <span className="relative h-11 w-11 shrink-0 border border-gold-3 bg-void">
                   <img src={c.abilities[k].icon} alt="" loading="lazy" className="h-full w-full object-cover" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
-                  <span className="absolute -bottom-1.5 -right-1.5 flex h-5 w-5 items-center justify-center border border-gold-3 bg-void font-display text-[10px] font-black text-magic">{k}</span>
+                  <span className="absolute -bottom-1.5 -right-1.5 flex h-5 w-5 items-center justify-center border border-gold-3 bg-void font-display text-[12px] font-black text-magic">{k}</span>
                 </span>
                 <div>
                   <p className="text-sm font-bold text-gold-1">
-                    {c.abilities[k].name} <span className="ml-1 font-mono text-[10px] font-normal text-gold-2/60">{ABILITY_LABELS[k]}</span>
+                    {c.abilities[k].name} <span className="ml-1 font-mono text-[12px] font-normal text-gold-2/60">{ABILITY_LABELS[k]}</span>
                   </p>
                   <p className="text-xs leading-relaxed text-gold-1/70">{c.abilities[k].description}</p>
                 </div>

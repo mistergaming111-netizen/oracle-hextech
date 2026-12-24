@@ -67,7 +67,7 @@
     box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
   }
   .hx-input:focus { box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgb(var(--magic)), 0 0 24px -6px rgb(var(--magic)/0.7); }
-  .hx-chip { @apply inline-flex items-center gap-1 border border-gold-4/60 bg-void/70 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-gold-2; }
+  .hx-chip { @apply inline-flex items-center gap-1 border border-gold-4/60 bg-void/70 px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wider text-gold-2; }
   .hx-divider {
     @apply h-px w-full;
     background: linear-gradient(90deg, transparent, rgb(var(--gold-4)) 20%, rgb(var(--gold-3)) 50%, rgb(var(--gold-4)) 80%, transparent);
@@ -154,6 +154,10 @@
 .hx-rays { background: repeating-conic-gradient(rgb(255 215 94 / .4) 0 8deg, transparent 8deg 20deg); -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%); mask: radial-gradient(circle, #000 30%, transparent 68%); animation: hx-spin 14s linear infinite; z-index: -1; }
 .hx-hot { animation: hx-hot 1.1s ease-in-out infinite alternate; }
 @keyframes hx-hot { from { filter: drop-shadow(0 0 3px #ffcf4d); } to { filter: drop-shadow(0 0 16px #ffcf4d); } }
+/* Sur grand écran, le décor reste sur les bords : rien ne passe sous les textes. */
+.hx-decor { opacity: .35; }
+@media (min-width: 1024px) { .hx-decor { opacity: 1; -webkit-mask-image: linear-gradient(90deg, #000 6%, transparent 20% 80%, #000 94%); mask-image: linear-gradient(90deg, #000 6%, transparent 20% 80%, #000 94%); } }
+.text-shadow-ink { text-shadow: 0 1px 3px rgb(var(--void)), 0 0 10px rgb(var(--void)); }
 .hx-decor span { position: absolute; display: block; opacity: .55; }
 .hx-fall { top: -30px; animation: hx-fall linear infinite; }
 .hx-rise { bottom: -30px; animation: hx-rise linear infinite; }

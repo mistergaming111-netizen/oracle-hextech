@@ -96,19 +96,19 @@ export function ProfilePage({ go }: { go: (r: Route) => void }) {
             <div className="relative mt-6 grid grid-cols-3 gap-2 text-center">
               <div className="border border-gold-4/50 bg-void/60 p-3">
                 <p className="font-mono text-lg font-bold text-gold-1">{score.toLocaleString(locale())}</p>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gold-2/60">XP {L('totale', 'total')}</p>
+                <p className="text-[12px] uppercase tracking-[0.08em] text-gold-2/60">XP {L('totale', 'total')}</p>
               </div>
               <div className="border border-gold-4/50 bg-void/60 p-3">
                 <p className="flex items-center justify-center gap-1 font-mono text-lg font-bold text-magic">
                   <Gem className="h-4 w-4" /> {essence.toLocaleString(locale())}
                 </p>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gold-2/60">{L('Essence', 'Essence')}</p>
+                <p className="text-[12px] uppercase tracking-[0.08em] text-gold-2/60">{L('Essence', 'Essence')}</p>
               </div>
               <div className="border border-gold-4/50 bg-void/60 p-3">
                 <p className="flex items-center justify-center gap-1 font-mono text-lg font-bold text-gold-1">
                   <Award className="h-4 w-4 text-gold-3" /> {unlockedAch}/{ACHIEVEMENTS.length}
                 </p>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gold-2/60">{L('Succès', 'Achievements')}</p>
+                <p className="text-[12px] uppercase tracking-[0.08em] text-gold-2/60">{L('Succès', 'Achievements')}</p>
               </div>
             </div>
           </motion.div>
@@ -134,7 +134,7 @@ export function ProfilePage({ go }: { go: (r: Route) => void }) {
                   title={b.name}
                 >
                   <Avatar profile={{ ...profile, border: b.id }} size={44} />
-                  <span className="max-w-[72px] truncate text-[10px] text-gold-2">{b.name}</span>
+                  <span className="max-w-[72px] truncate text-[12px] text-gold-2">{b.name}</span>
                 </button>
               ))}
             </div>

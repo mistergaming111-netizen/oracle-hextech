@@ -15,6 +15,7 @@ import { sfx } from '../lib/audio';
 import { dailyRng, formatDateFr, shuffle, playKey } from '../lib/random';
 import { copyText } from '../lib/share';
 import { loadDaily, recordResult, saveDaily } from '../lib/storage';
+import { Suite } from '../components/Suite';
 
 const START_MS = 60_000;
 const BONUS_MS = 4_000;
@@ -188,17 +189,17 @@ export function RushMode({ meta }: { meta: ModeMeta }) {
                 <div className={`font-mono text-3xl font-bold tabular-nums ${secs <= 10 ? 'text-ko' : 'text-magic text-shadow-magic'}`} data-testid="rush-timer">
                   {secs.toFixed(1)}
                 </div>
-                <div className="text-[10px] uppercase tracking-[0.2em] text-gold-2/60">secondes</div>
+                <div className="text-[12px] uppercase tracking-[0.2em] text-gold-2/60">secondes</div>
               </div>
               <div className="hx-panel py-3">
                 <div className="font-mono text-3xl font-bold tabular-nums text-gold-1" data-testid="rush-score">{score}</div>
-                <div className="text-[10px] uppercase tracking-[0.2em] text-gold-2/60">score</div>
+                <div className="text-[12px] uppercase tracking-[0.2em] text-gold-2/60">score</div>
               </div>
               <div className="hx-panel py-3">
                 <motion.div key={mult} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className={`font-mono text-3xl font-bold tabular-nums ${mult > 1 ? 'text-mid' : 'text-gold-1'}`}>
                   ×{mult}
                 </motion.div>
-                <div className="text-[10px] uppercase tracking-[0.2em] text-gold-2/60">combo {combo}</div>
+                <div className="text-[12px] uppercase tracking-[0.2em] text-gold-2/60">combo {combo}</div>
               </div>
             </div>
             <div className="mt-2 h-1.5 w-full bg-void">
@@ -271,7 +272,7 @@ export function RushMode({ meta }: { meta: ModeMeta }) {
 function Clue({ icon: Icon, label, value }: { icon: typeof Tag; label: string; value: string }) {
   return (
     <div className="border border-gold-4/50 bg-void/60 p-3 text-center">
-      <p className="flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-gold-3">
+      <p className="flex items-center justify-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.2em] text-gold-3">
         <Icon className="h-3.5 w-3.5 text-magic" /> {label}
       </p>
       <p className="mt-1.5 font-display text-base font-semibold text-gold-1">{value}</p>
@@ -314,6 +315,7 @@ function RushOver({ score, found, maxCombo, daily, onReplay }: { score: number; 
           <RotateCcw className="h-4 w-4" /> {daily ? L('Jouer en Infini', 'Play Endless') : L('Rejouer', 'Play again')}
         </button>
       </div>
+      <Suite />
     </motion.div>
   );
 }

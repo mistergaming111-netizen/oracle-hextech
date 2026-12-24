@@ -13,6 +13,7 @@ import { L } from '../lib/i18n';
 import { dailyRng, formatDateFr, playKey, shuffle } from '../lib/random';
 import { copyText } from '../lib/share';
 import { loadDaily, recordResult, saveDaily } from '../lib/storage';
+import { Suite } from '../components/Suite';
 
 const COUNT = 5;
 const MAX_TRIES = 3;
@@ -145,10 +146,10 @@ export function ChronoMode({ meta }: { meta: ModeMeta }) {
                   <span className={`font-mono text-sm font-bold ${ok ? 'text-ok' : 'text-ko'}`}>{c.releaseYear}</span>
                 ) : (
                   <div className="flex flex-col">
-                    <button className="p-1 text-gold-3 hover:text-magic disabled:opacity-20" onClick={() => move(i, -1)} disabled={i === 0} aria-label={L('Monter', 'Move up')}>
+                    <button className="p-2 text-gold-3 hover:text-magic disabled:opacity-20" onClick={() => move(i, -1)} disabled={i === 0} aria-label={L('Monter', 'Move up')}>
                       <ArrowUp className="h-4 w-4" />
                     </button>
-                    <button className="p-1 text-gold-3 hover:text-magic disabled:opacity-20" onClick={() => move(i, 1)} disabled={i === order.length - 1} aria-label={L('Descendre', 'Move down')}>
+                    <button className="p-2 text-gold-3 hover:text-magic disabled:opacity-20" onClick={() => move(i, 1)} disabled={i === order.length - 1} aria-label={L('Descendre', 'Move down')}>
                       <ArrowDown className="h-4 w-4" />
                     </button>
                   </div>
@@ -198,6 +199,7 @@ export function ChronoMode({ meta }: { meta: ModeMeta }) {
                 <RotateCcw className="h-4 w-4" /> {daily ? L('Continuer en Infini', 'Continue in Infinite') : L('Rejouer', 'Play again')}
               </button>
             </div>
+            <Suite />
           </motion.div>
         )}
       </div>

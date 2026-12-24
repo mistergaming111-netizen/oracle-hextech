@@ -144,12 +144,12 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
               <button className="hx-btn hx-btn-magic flex-col !py-5" onClick={() => start(true)} data-testid="lore-timed">
                 <Clock className="h-6 w-6" />
                 Chrono
-                <span className="font-sans text-[10px] font-medium normal-case tracking-normal text-gold-1/60">{TIME} s {L('par question · bonus de vitesse', 'per question · speed bonus')}</span>
+                <span className="font-sans text-[12px] font-medium normal-case tracking-normal text-gold-1/60">{TIME} s {L('par question · bonus de vitesse', 'per question · speed bonus')}</span>
               </button>
               <button className="hx-btn flex-col !py-5" onClick={() => start(false)} data-testid="lore-relax">
                 <Coffee className="h-6 w-6" />
                 {L('Détente', 'Relaxed')}
-                <span className="font-sans text-[10px] font-medium normal-case tracking-normal text-gold-1/60">{L('Prends ton temps, lis le lore', 'Take your time, read the lore')}</span>
+                <span className="font-sans text-[12px] font-medium normal-case tracking-normal text-gold-1/60">{L('Prends ton temps, lis le lore', 'Take your time, read the lore')}</span>
               </button>
             </div>
           </motion.div>

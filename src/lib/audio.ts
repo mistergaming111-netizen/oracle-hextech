@@ -73,6 +73,11 @@ function thud(start: number, gain = 0.16) {
   steam(start, 0.07, gain * 0.5, 900, 220, 0.7);
 }
 
+/** Petite vibration sur téléphone, coupée avec le son. */
+const buzz = (p: number | number[]) => {
+  if (!isMuted() && 'vibrate' in navigator && window.matchMedia('(pointer: coarse)').matches) navigator.vibrate(p);
+};
+
 export const sfx = {
   /** Petit cliquet de laiton. */
   click() {
@@ -92,6 +97,7 @@ export const sfx = {
   },
   /** Condensateur qui lâche : grésillement puis chute. */
   wrong() {
+    buzz([30, 40, 30]);
     tone(180, 0, 0.32, 'sawtooth', 0.1, 58);
     tone(191, 0, 0.26, 'square', 0.04, 61);
     steam(0, 0.05, 0.15, 1800, 500, 1);
@@ -99,6 +105,7 @@ export const sfx = {
   },
   /** Cristal qui s'allume : charge montante, double tintement, impact grave. */
   correct() {
+    buzz(18);
     tone(220, 0, 0.14, 'sawtooth', 0.02, 880);
     crystal(880, 0.09, 0.7, 0.07);
     crystal(1318.51, 0.15, 0.9, 0.055);
@@ -106,6 +113,7 @@ export const sfx = {
   },
   /** Victoire : roulement, accord de cuivres en ré majeur et pluie de cristaux. */
   victory() {
+    buzz([20, 50, 20, 50, 60]);
     thud(0, 0.14);
     thud(0.14, 0.1);
     brass([146.83, 220, 293.66], 0, 0.42, 0.035);

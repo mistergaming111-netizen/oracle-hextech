@@ -82,7 +82,7 @@ export function ActivityChart({ history }: { history: HistoryEntry[] }) {
         </svg>
         {h && hover !== null && (
           <div
-            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap border border-gold-3/70 bg-void-3/95 px-2.5 py-1.5 text-[11px] shadow-lg"
+            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap border border-gold-3/70 bg-void-3/95 px-2.5 py-1.5 text-[12px] shadow-lg"
             style={{ left: `${((pad.l + step * hover + step / 2) / W) * 100}%` }}
             data-testid="chart-tooltip"
           >
@@ -128,7 +128,7 @@ export function WinRateChart({ stats }: { stats: GlobalStats }) {
               <div className="relative h-3 flex-1 bg-void/60">
                 <div className="h-full rounded-r bg-magic transition-all group-hover:bg-[rgb(var(--magic-light))]" style={{ width: `${Math.max(2, rate * 100)}%` }} />
               </div>
-              <span className="w-10 text-right font-mono text-[11px] text-gold-1">{Math.round(rate * 100)}%</span>
+              <span className="w-10 text-right font-mono text-[12px] text-gold-1">{Math.round(rate * 100)}%</span>
             </div>
           );
         })}

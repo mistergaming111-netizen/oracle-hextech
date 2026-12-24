@@ -35,7 +35,7 @@ export function Archive() {
             <motion.div key={d} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(i, 12) * 0.03 }} className="hx-panel flex flex-col gap-3 p-3 sm:flex-row sm:items-center" data-testid="archive-day">
               <div className="sm:w-48">
                 <p className="font-display text-sm font-bold capitalize tracking-[0.08em] text-gold-1">{dayLabel(d)}</p>
-                <p className="font-mono text-[11px] text-gold-2/60">
+                <p className="font-mono text-[12px] text-gold-2/60">
                   {doneCount}/{DAILY_MODES.length} {doneCount === DAILY_MODES.length && <Check className="ml-1 inline h-3 w-3 text-ok" />}
                 </p>
               </div>

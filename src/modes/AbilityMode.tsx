@@ -95,7 +95,7 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
             <div className="hx-hex hx-pulse-ring absolute inset-0 border border-magic/60" />
           </div>
           <div className="text-center sm:text-left">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-3">{L('Compétence scellée', 'Sealed ability')}</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.3em] text-gold-3">{L('Compétence scellée', 'Sealed ability')}</p>
             <h2 className="mt-1 font-display text-2xl font-bold tracking-wider text-gold-1">
               {revealed ? (
                 ability.name
@@ -177,7 +177,7 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
                       }`}
                     >
                       <span className="font-display text-xl font-black text-gold-1">{k === 'P' ? 'P' : k}</span>
-                      <span className="text-[10px] uppercase tracking-wider text-gold-2/70">{ABILITY_LABELS[k]}</span>
+                      <span className="text-[12px] uppercase tracking-wider text-gold-2/70">{ABILITY_LABELS[k]}</span>
                       {state === 'right' && <Check className="h-3.5 w-3.5 text-ok" />}
                       {state === 'wrong' && <X className="h-3.5 w-3.5 text-ko" />}
                     </button>

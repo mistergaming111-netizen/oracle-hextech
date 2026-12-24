@@ -176,7 +176,7 @@ function Pass() {
               <span className="flex h-9 items-center">
                 {got ? <Check className="h-6 w-6 text-magic" /> : r.kind === 'essence' ? <Gem className="h-6 w-6 text-magic" /> : r.kind === 'ore' ? <span className="hx-diamond h-8 w-8" style={{ background: `linear-gradient(160deg, #fff, ${oreById(r.id).color} 35%, ${oreById(r.id).dark})` }} /> : r.kind === 'chest' ? <Package className="h-6 w-6 text-gold-2" /> : r.kind === 'boost' ? <Zap className="h-6 w-6 text-gold-2" /> : <Avatar profile={{ ...loadProfile(), border: 'border:season' }} size={34} />}
               </span>
-              <span className="text-[11px] font-semibold leading-tight text-gold-1">{prizeText(r)}</span>
+              <span className="text-[12px] font-semibold leading-tight text-gold-1">{prizeText(r)}</span>
             </li>
           );
         })}
@@ -229,7 +229,7 @@ function Missions({ found }: { found: Set<string> }) {
               return (
                 <button key={c.id} title={c.name} aria-pressed={on} onClick={() => (sfx.flip(), setTeam(on ? team.filter((x) => x !== c.id) : [...team, c.id].slice(-3)))} className={`relative aspect-square border-2 ${on ? 'border-magic shadow-magic' : 'border-gold-4/40 hover:border-gold-2'}`} data-testid="mission-pick">
                   <ChampionImage id={c.id} alt={c.name} className="h-full w-full" />
-                  {a > 0 && <span className="absolute bottom-0 right-0 bg-void/85 px-1 font-mono text-[11px] font-bold text-magic">+{a * 15}%</span>}
+                  {a > 0 && <span className="absolute bottom-0 right-0 bg-void/85 px-1 font-mono text-[12px] font-bold text-magic">+{a * 15}%</span>}
                 </button>
               );
             })}

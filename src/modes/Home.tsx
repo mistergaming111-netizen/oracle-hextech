@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight, BookOpenText, Check, ChevronRight, GraduationCap, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpenText, Check, ChevronRight, GraduationCap, Shuffle, Sparkles } from 'lucide-react';
 import { useMemo, type MouseEvent } from 'react';
 import { ChampionImage } from '../components/ChampionImage';
 import { ChestOpener } from '../components/ChestOpener';
@@ -16,7 +16,7 @@ import { useStats } from '../hooks/useStats';
 import { sfx } from '../lib/audio';
 import { L } from '../lib/i18n';
 import { tv } from '../lib/labels';
-import { dailyRng, shuffle } from '../lib/random';
+import { dailyRng, pick, shuffle } from '../lib/random';
 import { isDailyDone } from '../lib/storage';
 
 export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: () => void }) {
@@ -36,7 +36,7 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
       {/* HERO */}
       <section className="relative mx-auto grid grid-cols-1 max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr]">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="text-center lg:text-left">
-          <p className="mb-4 inline-flex items-center gap-2 border border-magic/40 bg-magic-deep/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-magic sm:text-[11px] sm:tracking-[0.25em]">
+          <p className="mb-4 inline-flex items-center gap-2 border border-magic/40 bg-magic-deep/20 px-3 py-1 font-mono text-[12px] uppercase tracking-[0.08em] text-magic sm:text-[12px] sm:tracking-[0.25em]">
             <Sparkles className="h-3.5 w-3.5" /> {L('Archives Hextech', 'Hextech Archives')} · {CHAMPIONS.length} champions · {MODES.length} {L('modes', 'modes')}
           </p>
           <h1 className="font-display font-black uppercase leading-[0.9] tracking-[0.06em]">
@@ -86,6 +86,8 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
         </button>
         <ChestOpener compact />
       </section>
+
+      <Favourites go={nav} />
 
       {/* MODES */}
       <section className="relative mx-auto max-w-7xl px-4 pb-20" aria-labelledby="modes-title">
@@ -188,6 +190,38 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
   );
 }
 
+/** Les jeux les plus joués, à portée de main. */
+function Favourites({ go }: { go: (r: Route) => void }) {
+  const { modes } = useStats();
+  const n = (m: ModeMeta) => (m.key ? modes[m.key].played : 0);
+  const list = MODES.filter(n).sort((a, b) => n(b) - n(a)).slice(0, 4);
+  if (list.length < 2) return null;
+  const todo = DAILY_MODES.filter((m) => !isDailyDone(m.key));
+  return (
+    <section className="relative mx-auto max-w-7xl px-4 pb-14" data-testid="favs">
+      <h2 className="mb-4 font-display text-xl font-bold text-gold-1">{L('Tes favoris', 'Your favourites')}</h2>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+        {list.map((m) => (
+          <button key={m.route} onClick={() => go(m.route)} className="hx-panel group relative flex items-center gap-3 overflow-hidden p-3 text-left transition hover:border-gold-2">
+            <ChampionImage id={FACE[m.route] ?? 'Ryze'} className="h-12 w-12 shrink-0 border border-gold-3" />
+            <span className="min-w-0"><b className="block font-display text-base leading-tight text-gold-1">{m.name}</b><span className="text-sm text-gold-1/70">{m.key && !isDailyDone(m.key) ? L('Défi à faire', 'Challenge ready') : L(`${n(m)} ${n(m) > 1 ? 'parties' : 'partie'}`, `${n(m)} ${n(m) > 1 ? 'games' : 'game'}`)}</span></span>
+          </button>
+        ))}
+        <button onClick={() => go(pick(todo.length ? todo : MODES).route)} className="hx-panel col-span-2 flex items-center justify-center gap-3 p-3 text-base font-bold text-magic transition hover:border-gold-2 lg:col-span-1" data-testid="random">
+          <Shuffle className="h-5 w-5" /> {L('Au hasard', 'Surprise me')}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/** Le champion qui garde chaque épreuve. */
+const FACE: Record<string, string> = {
+  classique: 'Ryze', citation: 'Jhin', splash: 'Ahri', competence: 'Lux', emoji: 'Teemo', silhouette: 'Nocturne', pixel: 'Blitzcrank', objets: 'Ornn', grille: 'Azir',
+  runes: 'Zilean', recette: 'Heimerdinger', lore: 'Nasus', skin: 'MissFortune', mensonge: 'Shaco', chrono: 'Ekko', intrus: 'Neeko', prix: 'Gangplank', memoire: 'Yuumi',
+  survie: 'Tryndamere', chatiment: 'LeeSin', sbires: 'Caitlyn', duel: 'Yasuo', defi: 'Xayah', arene: 'Jax', course: 'Hecarim',
+};
+
 function ModeCard({ meta, index, done, onClick }: { meta: ModeMeta; index: number; done: boolean; onClick: () => void }) {
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
@@ -216,15 +250,14 @@ function ModeCard({ meta, index, done, onClick }: { meta: ModeMeta; index: numbe
       onMouseEnter={() => sfx.hover()}
       onClick={onClick}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      className="hx-panel group relative flex min-h-[220px] flex-col overflow-hidden p-6 text-left transition-colors hover:border-gold-2"
+      className="hx-panel group relative flex min-h-[176px] flex-col overflow-hidden p-5 sm:min-h-[220px] sm:p-6 text-left transition-colors hover:border-gold-2"
       data-testid={`mode-card-${meta.route}`}
     >
       <motion.div className="pointer-events-none absolute inset-0" style={{ background: bg }} />
-      <Corners />
-      {meta.isNew && <span className="absolute left-6 top-[74px] bg-magic px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-void">{L('Nouveau', 'New')}</span>}
-      <span className="pointer-events-none absolute -right-2 -top-6 font-display text-[120px] font-black leading-none text-gold-3/[0.07] transition group-hover:text-gold-3/[0.14]">
-        {meta.numeral}
+      <span className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-60 transition duration-500 [-webkit-mask-image:linear-gradient(90deg,transparent,#000_75%)] [mask-image:linear-gradient(90deg,transparent,#000_75%)] group-hover:opacity-100" aria-hidden>
+        <ChampionImage id={FACE[meta.route] ?? 'Ryze'} variant="loading" className="h-full w-full !bg-transparent" imgClassName="object-[50%_18%] transition-transform duration-700 group-hover:scale-105" />
       </span>
+      <Corners />
       <div className="relative flex items-center justify-between">
         <span className="hx-diamond flex h-12 w-12 items-center justify-center bg-gradient-to-b from-gold-2 to-gold-4 transition group-hover:from-[rgb(var(--magic-light))] group-hover:to-magic-deep">
           <span className="hx-diamond flex h-[44px] w-[44px] items-center justify-center bg-void">
@@ -232,15 +265,15 @@ function ModeCard({ meta, index, done, onClick }: { meta: ModeMeta; index: numbe
           </span>
         </span>
         {done ? (
-          <span className="flex items-center gap-1 border border-ok/60 bg-ok/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#4ade80]">
+          <span className="flex items-center gap-1 border border-ok/60 bg-void/90 px-2 py-1 text-[12px] font-bold text-[#4ade80]">
             <Check className="h-3 w-3" /> {L('Jour réussi', 'Done today')}
           </span>
         ) : (
-          <span className="border border-gold-4/60 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-2/70">{meta.key ? L('À jouer', 'To play') : L('Libre', 'Free play')}</span>
+          <span className="border border-gold-4 bg-void/90 px-2 py-1 text-[12px] font-bold text-gold-1">{meta.key ? L('À jouer', 'To play') : L('Libre', 'Free play')}</span>
         )}
       </div>
       <h3 className="relative mt-5 font-display text-2xl font-bold uppercase tracking-[0.12em] text-gold-1">{meta.name}</h3>
-      <p className="relative mt-2 text-sm leading-relaxed text-gold-1/65">{meta.description}</p>
+      <p className="relative mt-2 max-w-[72%] text-[15px] leading-relaxed text-gold-1/85 text-shadow-ink">{meta.description}</p>
       <span className="relative mt-auto flex items-center gap-1 pt-5 text-xs font-bold uppercase tracking-[0.18em] text-gold-3 transition group-hover:text-magic">
         {L('Jouer', 'Play')} <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
       </span>

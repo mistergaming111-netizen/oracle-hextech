@@ -99,7 +99,7 @@ export function RecipeMode({ meta }: { meta: ModeMeta }) {
               return (
                 <button key={i} onClick={() => toggle(i)} aria-pressed={on} className={`flex flex-col items-center gap-1.5 border-2 p-2 text-center transition ${state}`} data-testid="recipe-part" data-good={shown !== null ? good : undefined}>
                   <img src={itemUrl(id)} alt="" className="h-11 w-11 sm:h-14 sm:w-14" draggable={false} />
-                  <span className="text-[11px] leading-tight text-gold-1 sm:text-xs">{itemName(ITEM_BY_ID[id])}</span>
+                  <span className="text-[12px] leading-tight text-gold-1 sm:text-xs">{itemName(ITEM_BY_ID[id])}</span>
                 </button>
               );
             })}

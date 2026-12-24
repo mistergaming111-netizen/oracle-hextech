@@ -141,12 +141,12 @@ export function ClassicGrid({ rows, fresh, targetId }: { rows: { c: Champion; ce
   if (!rows.length) return null;
   return (
     <>
-      <p className="mt-8 text-center text-[10px] uppercase tracking-[0.25em] text-gold-2/50 md:hidden">← {L('Fais glisser pour voir toutes les colonnes', 'Swipe to see every column')} →</p>
+      <p className="mt-8 text-center text-[12px] uppercase tracking-[0.25em] text-gold-2/50 md:hidden">← {L('Fais glisser pour voir toutes les colonnes', 'Swipe to see every column')} →</p>
       <div className="mt-2 overflow-x-auto pb-4 md:mt-8" data-testid="classic-grid">
         <div className="mx-auto w-max min-w-full">
           <div className="flex justify-center gap-1.5 sm:gap-2">
             {CLASSIC_COLUMNS().map((c) => (
-              <div key={c} className="w-[74px] border-b-2 border-gold-3 pb-2 text-center text-[10px] font-bold uppercase tracking-[0.14em] text-gold-2 sm:w-[86px]">
+              <div key={c} className="w-[74px] border-b-2 border-gold-3 pb-2 text-center text-[12px] font-bold uppercase tracking-[0.14em] text-gold-2 sm:w-[86px]">
                 {c}
               </div>
             ))}
@@ -172,7 +172,7 @@ function GuessRow({ champion, cells, animate, correct }: { champion: Champion; c
         className={`relative h-[74px] w-[74px] border-2 sm:h-[86px] sm:w-[86px] ${correct ? 'border-ok' : 'border-gold-3'}`}
       >
         <ChampionImage id={champion.id} alt={champion.name} className="h-full w-full" />
-        <span className="absolute inset-x-0 bottom-0 truncate bg-void/80 px-1 text-center text-[9px] font-bold uppercase tracking-wider text-gold-1">{champion.name}</span>
+        <span className="absolute inset-x-0 bottom-0 truncate bg-void/80 px-1 text-center text-[11px] font-bold uppercase tracking-wider text-gold-1">{champion.name}</span>
       </motion.div>
       {cells.map((cell, i) => (
         <motion.div
@@ -191,7 +191,7 @@ function GuessRow({ champion, cells, animate, correct }: { champion: Champion; c
               {cell.arrow === 'up' ? <ArrowUp className="h-14 w-14" strokeWidth={3} /> : <ArrowDown className="h-14 w-14" strokeWidth={3} />}
             </span>
           )}
-          <span className={`relative leading-tight text-white drop-shadow ${cell.key === 'year' ? 'font-mono text-base font-bold' : 'text-[10px] font-bold sm:text-[11px]'}`}>
+          <span className={`relative leading-tight text-white drop-shadow ${cell.key === 'year' ? 'font-mono text-base font-bold' : 'text-[12px] font-bold sm:text-[12px]'}`}>
             {cell.values.map((v) => (
               <span key={v} className="block">
                 {v}

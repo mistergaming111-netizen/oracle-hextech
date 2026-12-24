@@ -92,7 +92,7 @@ export function GridMode({ meta }: { meta: ModeMeta }) {
       setS({ ...s, misses: s.misses + 1, done: left - 1 <= 0 });
     }
   };
-  const head = 'flex items-center justify-center border border-gold-4/50 bg-void-3/80 p-1.5 text-center font-display text-[11px] font-bold leading-tight text-gold-1 sm:p-2 sm:text-sm';
+  const head = 'flex items-center justify-center border border-gold-4/50 bg-void-3/80 p-1.5 text-center font-display text-[12px] font-bold leading-tight text-gold-1 sm:p-2 sm:text-sm';
 
   return (
     <ModeShell meta={meta} daily={daily} onDailyChange={setDaily} epoch={false}>
@@ -121,10 +121,10 @@ export function GridMode({ meta }: { meta: ModeMeta }) {
                   {champ ? (
                     <motion.span initial={{ opacity: 0, scale: 1.2 }} animate={{ opacity: 1, scale: 1 }} className="absolute inset-0">
                       <ChampionImage id={champ.id} alt="" className="h-full w-full" />
-                      <span className="absolute inset-x-0 bottom-0 truncate bg-void/80 px-1 py-0.5 text-center text-[11px] font-bold text-gold-1 sm:text-xs">{champ.name}</span>
+                      <span className="absolute inset-x-0 bottom-0 truncate bg-void/80 px-1 py-0.5 text-center text-[12px] font-bold text-gold-1 sm:text-xs">{champ.name}</span>
                     </motion.span>
                   ) : s.done ? (
-                    <span className="flex h-full flex-col items-center justify-center gap-0.5 p-1 text-center text-[10px] leading-tight text-gold-2/80 sm:text-xs">{solutions(r, cols[x]).slice(0, 3).map((c) => <span key={c.id}>{c.name}</span>)}</span>
+                    <span className="flex h-full flex-col items-center justify-center gap-0.5 p-1 text-center text-[12px] leading-tight text-gold-2/80 sm:text-xs">{solutions(r, cols[x]).slice(0, 3).map((c) => <span key={c.id}>{c.name}</span>)}</span>
                   ) : (
                     <Plus className="mx-auto h-6 w-6 text-gold-4" />
                   )}

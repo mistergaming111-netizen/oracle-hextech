@@ -8,6 +8,7 @@ import { formatDateFr, playKey } from '../lib/random';
 import { copyText } from '../lib/share';
 import { Confetti } from './Confetti';
 import { Corners } from './Deco';
+import { Suite } from './Suite';
 
 interface Props {
   meta: ModeMeta;
@@ -51,6 +52,7 @@ export function ResultCard({ meta, daily, won, title, points, lines, onNext, chi
           <RotateCcw className="h-4 w-4" /> {daily ? L('Continuer en Infini', 'Continue in Endless') : L('Rejouer', 'Play again')}
         </button>
       </div>
+      <Suite />
     </motion.div>
   );
 }

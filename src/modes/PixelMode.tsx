@@ -69,7 +69,7 @@ export function PixelMode({ meta }: { meta: ModeMeta }) {
         <div className="relative aspect-[308/560] overflow-hidden bg-void" data-testid="pixel-frame">
           <PixelCanvas src={loadingUrl(g.target.id)} block={PIXEL_STEPS[step]} />
         </div>
-        <div className="mt-3 flex items-center justify-between px-1 font-mono text-[11px] text-gold-2/70">
+        <div className="mt-3 flex items-center justify-between px-1 font-mono text-[12px] text-gold-2/70">
           <span>
             {L('Pixels', 'Pixels')} : <span className="text-magic">{PIXEL_STEPS[step] > 1 ? `${PIXEL_STEPS[step]} px` : L('net', 'sharp')}</span>
           </span>

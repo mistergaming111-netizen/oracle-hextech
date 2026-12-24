@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AchievementToast } from './components/AchievementToast';
 import { CursorTrail } from './components/CursorTrail';
 import { GeoBackdrop } from './components/Deco';
@@ -11,7 +11,7 @@ import { StatsModal } from './components/StatsModal';
 import { SeasonDecor } from './components/Extras';
 import { LiveToast } from './components/LiveToast';
 import { Tutorial } from './components/Tutorial';
-import { modeByRoute } from './data/modes';
+import { EXTRA_PAGES, modeByRoute } from './data/modes';
 import { useRoute, type RouteState } from './hooks/useRoute';
 import { L } from './lib/i18n';
 import { portalUrl } from './lib/portal';
@@ -138,6 +138,8 @@ export default function App() {
   const [burst, setBurst] = useState(0);
   const theme = useTheme();
   const pageKey = window.location.hash || '#/';
+  const name = modeByRoute(rs.route)?.name ?? EXTRA_PAGES.find((p) => p.route === rs.route)?.name;
+  useEffect(() => void (document.title = `${name ? `${name}, ` : ''}${L('Oracle Hextech', 'Hextech Oracle')}`), [name]);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">

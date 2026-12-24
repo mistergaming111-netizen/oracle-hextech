@@ -9,6 +9,7 @@ import { copyText } from '../lib/share';
 import { ChampionImage } from './ChampionImage';
 import { Confetti } from './Confetti';
 import { Corners } from './Deco';
+import { Suite } from './Suite';
 
 interface Props {
   champion: Champion;
@@ -96,6 +97,7 @@ export function VictoryPanel({ champion, won, attempts, daily, shareText, onNext
           )}
         </div>
         <pre className="mx-auto w-fit whitespace-pre-wrap border border-gold-4/30 bg-void/60 px-4 py-3 text-center font-mono text-xs leading-relaxed text-gold-1/70">{shareText}</pre>
+        <Suite />
       </div>
     </motion.div>
   );
@@ -105,7 +107,7 @@ function Stat({ label, value, accent, className = '' }: { label: string; value: 
   return (
     <div className={`border border-gold-4/50 bg-void/50 px-3 py-3 ${className}`}>
       <div className={`font-mono text-xl font-bold sm:text-2xl ${accent ? 'text-magic' : 'text-gold-1'}`}>{value}</div>
-      <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-2/60">{label}</div>
+      <div className="mt-1 text-[12px] font-semibold uppercase tracking-[0.2em] text-gold-2/60">{label}</div>
     </div>
   );
 }

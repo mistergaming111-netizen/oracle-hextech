@@ -87,7 +87,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
           <Logo />
           <span className="hidden flex-col leading-none sm:flex">
             <span className="font-display text-base font-black tracking-[0.18em] text-gold-1 transition group-hover:text-shadow-gold">ORACLE</span>
-            <span className="font-display text-[9px] font-bold tracking-[0.42em] text-magic">HEXTECH</span>
+            <span className="font-display text-[11px] font-bold tracking-[0.42em] text-magic">HEXTECH</span>
           </span>
         </button>
 
@@ -99,7 +99,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
                 setMenu((m) => !m);
               }}
               aria-expanded={menu}
-              className={`relative flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition ${isMode || menu ? 'text-gold-1' : 'text-gold-2/60 hover:text-gold-1'}`}
+              className={`relative flex items-center gap-1.5 px-3 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition ${isMode || menu ? 'text-gold-1' : 'text-gold-2/60 hover:text-gold-1'}`}
               data-testid="play-menu-btn"
             >
               {L('Jouer', 'Play')} <ChevronDown className={`h-3.5 w-3.5 transition ${menu ? 'rotate-180 text-magic' : ''}`} />
@@ -118,7 +118,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
                   {CATEGORIES.map((cat) => (
                     <div key={cat.id}>
                       <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-2">{cat.name}</p>
-                      <p className="mb-3 text-[11px] text-gold-2/50">{cat.hint}</p>
+                      <p className="mb-3 text-[12px] text-gold-2/50">{cat.hint}</p>
                       <div className="space-y-1">
                         {MODES.filter((m) => m.category === cat.id).map((m) => {
                           const Icon = m.icon;
@@ -131,7 +131,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
                             >
                               <Icon className="h-4 w-4 shrink-0 text-magic" />
                               <span className="flex-1 text-xs font-semibold text-gold-1">{m.name}</span>
-                              {m.isNew && <span className="border border-magic/50 px-1 text-[9px] font-bold uppercase tracking-wider text-magic">{L('Nouveau', 'New')}</span>}
+                              {m.isNew && <span className="border border-magic/50 px-1 text-[11px] font-bold uppercase tracking-wider text-magic">{L('Nouveau', 'New')}</span>}
                               {done && <span className="hx-diamond h-2.5 w-2.5 bg-magic" title={L('Défi du jour terminé', 'Daily challenge done')} />}
                             </button>
                           );
@@ -150,7 +150,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
               <button
                 key={p.route}
                 onClick={() => nav(p.route)}
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition ${active ? 'text-gold-1' : 'text-gold-2/60 hover:text-gold-1'}`}
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition ${active ? 'text-gold-1' : 'text-gold-2/60 hover:text-gold-1'}`}
               >
                 <Icon className={`h-3.5 w-3.5 ${active ? 'text-magic' : ''}`} />
                 {p.name}
@@ -170,8 +170,8 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
           >
             <Avatar profile={profile} size={28} />
             <span className="hidden flex-col items-start leading-none sm:flex">
-              <span className="max-w-[90px] truncate text-[11px] font-bold text-gold-1">{profile.name}</span>
-              <span className="font-mono text-[10px] text-magic">{L('Niv.', 'Lv.')} {level.level}</span>
+              <span className="max-w-[90px] truncate text-[12px] font-bold text-gold-1">{profile.name}</span>
+              <span className="font-mono text-[12px] text-magic">{L('Niv.', 'Lv.')} {level.level}</span>
             </span>
             <span className="hidden h-6 w-px bg-gold-4/60 md:block" />
             <span className="hidden items-center gap-1 md:flex" title={L('Essence bleue', 'Blue essence')}>
@@ -194,7 +194,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
           </button>
           <button
             onClick={() => setLang(getLang() === 'fr' ? 'en' : 'fr')}
-            className="hidden border border-gold-4/60 px-2 py-1.5 font-mono text-[11px] font-bold text-gold-2 transition hover:border-gold-2 hover:text-gold-1 sm:block"
+            className="hidden border border-gold-4/60 px-2 py-1.5 font-mono text-[12px] font-bold text-gold-2 transition hover:border-gold-2 hover:text-gold-1 sm:block"
             aria-label={L('Passer en anglais', 'Switch to French')}
             title={L('English version', 'Version française')}
             data-testid="lang-btn"
@@ -224,7 +224,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
             <div className="space-y-4 p-3">
               {CATEGORIES.map((cat) => (
                 <div key={cat.id}>
-                  <p className="mb-2 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-gold-2/70">{cat.name}</p>
+                  <p className="mb-2 font-display text-[12px] font-bold uppercase tracking-[0.2em] text-gold-2/70">{cat.name}</p>
                   <div className="grid grid-cols-2 gap-2">
                     {MODES.filter((m) => m.category === cat.id).map((m) => {
                       const Icon = m.icon;
@@ -242,7 +242,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
                 </div>
               ))}
               <div>
-                <p className="mb-2 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-gold-2/70">{L('Explorer', 'Explore')}</p>
+                <p className="mb-2 font-display text-[12px] font-bold uppercase tracking-[0.2em] text-gold-2/70">{L('Explorer', 'Explore')}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {EXTRA_PAGES.map((p) => {
                     const Icon = p.icon;

@@ -32,7 +32,7 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
               sfx.click();
               setTab(t.id);
             }}
-            className={`flex flex-1 items-center justify-center gap-1.5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] transition ${
+            className={`flex flex-1 items-center justify-center gap-1.5 py-3 text-[12px] font-bold uppercase tracking-[0.16em] transition ${
               tab === t.id ? 'border-b-2 border-magic text-gold-1' : 'border-b-2 border-transparent text-gold-2/60 hover:text-gold-1'
             }`}
             data-testid={`stats-tab-${t.id}`}
@@ -112,7 +112,7 @@ function StatsTab() {
               <span className="w-5 font-mono text-xs text-gold-2">{i === 6 ? '7+' : i + 1}</span>
               <div className="h-5 flex-1 bg-void/60">
                 <div
-                  className="flex h-full items-center justify-end bg-gradient-to-r from-magic-deep to-magic px-1.5 font-mono text-[10px] font-bold text-void transition-all"
+                  className="flex h-full items-center justify-end bg-gradient-to-r from-magic-deep to-magic px-1.5 font-mono text-[12px] font-bold text-void transition-all"
                   style={{ width: `${Math.max(6, (n / maxD) * 100)}%` }}
                 >
                   {n}
@@ -150,8 +150,8 @@ function AchievementsTab() {
               </span>
               <span className="min-w-0">
                 <span className={`block text-sm font-bold ${on ? 'text-gold-1' : 'text-gold-2/60'}`}>{a.secret && !on ? L('Succès secret', 'Secret achievement') : a.name}</span>
-                <span className="block text-[11px] leading-snug text-gold-1/55">{a.secret && !on ? '???' : a.description}</span>
-                {on && <span className="font-mono text-[10px] text-magic">{new Date(map[a.id]).toLocaleDateString(locale())}</span>}
+                <span className="block text-[12px] leading-snug text-gold-1/55">{a.secret && !on ? '???' : a.description}</span>
+                {on && <span className="font-mono text-[12px] text-magic">{new Date(map[a.id]).toLocaleDateString(locale())}</span>}
               </span>
             </div>
           );
@@ -185,7 +185,7 @@ function HistoryTab() {
                 <Icon className="h-3.5 w-3.5 text-magic" /> {meta?.name}
                 {champ && <span className="truncate text-gold-2/70">· {champ.name}</span>}
               </span>
-              <span className="block font-mono text-[10px] text-gold-2/55">
+              <span className="block font-mono text-[12px] text-gold-2/55">
                 {d.toLocaleDateString(locale())} {d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' })} · {h.daily ? L('Jour', 'Daily') : L('Infini', 'Endless')}
                 {h.attempts ? ` · ${h.attempts} ${L('essai', 'guess')}${h.attempts > 1 ? (L('s', 'es')) : ''}` : ''}
                 {h.value !== undefined ? ` · ${h.mode === 'lore' ? `${h.value}/10` : `${h.value} pts`}` : ''}
@@ -203,7 +203,7 @@ function Big({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="border border-gold-4/40 bg-void/50 py-3">
       <div className="font-mono text-2xl font-bold text-gold-1">{value}</div>
-      <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-2/60">{label}</div>
+      <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-2/60">{label}</div>
     </div>
   );
 }
