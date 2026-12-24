@@ -14,6 +14,8 @@ import { ModeShell } from './ModeShell';
 export interface QuizOption {
   label: string;
   correct: boolean;
+  /** visuel au-dessus du texte */
+  image?: ReactNode;
   /** texte affiché après la réponse (ex. la vérité pour une affirmation fausse) */
   detail?: string;
 }
@@ -181,6 +183,7 @@ export function RoundQuiz({ meta, build, question, layout = 'grid' }: Props) {
                         {state === 'ok' ? <Check className="h-3 w-3" /> : state === 'ko' ? <X className="h-3 w-3" /> : String.fromCharCode(65 + i)}
                       </span>
                       <span className="flex-1">
+                        {o.image}
                         {o.label}
                         {show && o.detail && <span className="mt-1 block text-xs text-gold-1/70">{o.detail}</span>}
                       </span>

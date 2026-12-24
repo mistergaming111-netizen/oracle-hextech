@@ -5,13 +5,14 @@ import { Avatar } from '../components/Avatar';
 import { ChampionImage } from '../components/ChampionImage';
 import { ChestOpener } from '../components/ChestOpener';
 import { Corners, Ornament } from '../components/Deco';
+import { SavePanel } from '../components/SavePanel';
 import { WeeklyCard } from '../components/WeeklyCard';
 import { CHAMPIONS } from '../data/champions';
 import type { Route } from '../data/modes';
 import { unlockedMap, ACHIEVEMENTS } from '../lib/achievements';
 import { sfx } from '../lib/audio';
 import { L, locale } from '../lib/i18n';
-import { BORDERS, TITLES, cosmeticById, isOwned, saveProfile, useProfile } from '../lib/profile';
+import { BORDERS, TITLES, cosmeticById, equipped, isOwned, saveProfile, useProfile } from '../lib/profile';
 import { normalize } from '../lib/text';
 
 function foundIds(): string[] {
@@ -47,12 +48,14 @@ export function ProfilePage({ go }: { go: (r: Route) => void }) {
         <Ornament className="my-6" />
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div className="space-y-6">
           {/* Carte d'invocateur */}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="hx-panel relative overflow-hidden p-6" data-testid="profile-card">
             <Corners size={22} />
-            {profile.avatar && (
+            {equipped('banner') !== 'splash' ? (
+              <div className={`absolute inset-0 ${cosmeticById(`banner:${equipped('banner')}`)?.css ?? ''}`}><div className="absolute inset-0 bg-void/70" /></div>
+            ) : profile.avatar && (
               <div className="absolute inset-0 opacity-25">
                 <ChampionImage id={profile.avatar} variant="splash" className="h-full w-full" />
                 <div className="absolute inset-0 bg-gradient-to-r from-void-3 via-void-3/85 to-void-3/40" />
@@ -113,7 +116,7 @@ export function ProfilePage({ go }: { go: (r: Route) => void }) {
           {/* Bordures et titres */}
           <div className="hx-panel relative p-5">
             <Corners size={18} />
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="hx-title text-sm font-bold">{L('Bordure et titre', 'Border and title')}</h2>
               <button className="hx-btn-ghost" onClick={() => go('boutique')}>
                 <Store className="h-3.5 w-3.5" /> {L('Boutique', 'Shop')}
@@ -191,6 +194,7 @@ export function ProfilePage({ go }: { go: (r: Route) => void }) {
         <div className="space-y-6">
           <ChestOpener />
           <WeeklyCard />
+          <SavePanel />
         </div>
       </div>
     </section>

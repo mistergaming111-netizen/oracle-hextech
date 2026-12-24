@@ -46,7 +46,7 @@ export function ModeShell({ meta, daily, onDailyChange, children, aside, yesterd
               <Icon className="h-4 w-4 text-magic" />
             </span>
           </span>
-          <span className="font-mono text-xs tracking-[0.3em] text-gold-4">{noSwitch ? '2P' : daily ? formatDateFr(playKey()) : '∞'}</span>
+          <span className="font-mono text-xs tracking-[0.3em] text-gold-4">{noSwitch ? (meta.route === 'duel' || meta.route === 'defi' ? '2P' : 'SOLO') : daily ? formatDateFr(playKey()) : '∞'}</span>
         </div>
         <h1 className="hx-title hx-gold-text text-3xl font-black sm:text-5xl">{meta.name}</h1>
         <p className="mt-2 max-w-xl text-sm text-gold-1/70 sm:text-base">{meta.tagline}</p>

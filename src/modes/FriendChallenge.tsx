@@ -77,7 +77,7 @@ function Creator() {
           <ChampionSearch onSelect={(c) => setChamp(c)} exclude={[]} shake={0} />
         )}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-2 block font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-2">2 · {L('Ton pseudo', 'Your name')}</span>
           <input className="hx-input !py-2.5" value={name} maxLength={24} onChange={(e) => setName(e.target.value)} />

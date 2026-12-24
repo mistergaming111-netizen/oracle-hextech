@@ -217,7 +217,7 @@ export function RushMode({ meta }: { meta: ModeMeta }) {
                   data-testid="rush-clues"
                 >
                   <Corners />
-                  <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <Clue icon={Tag} label="Titre" value={current.title} />
                     <Clue icon={MapPin} label={L('Région', 'Region')} value={current.regions.map(tv).join(' · ')} />
                     <Clue icon={Swords} label={L('Rôle', 'Role')} value={current.positions.join(' · ')} />

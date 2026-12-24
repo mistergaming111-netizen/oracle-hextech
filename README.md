@@ -1,6 +1,6 @@
 # Oracle Hextech — Archives de Runeterra
 
-Suite de 15 jeux de devinettes autour de *League of Legends*, en français et en anglais, avec une direction artistique **Hextech** (or, cyan arcanique, ornements art déco).
+Suite de 23 mini-jeux autour de *League of Legends*, en français et en anglais, avec une direction artistique **Hextech** (or, cyan arcanique, ornements art déco).
 
 > Projet fan non officiel, non affilié à Riot Games.
 
@@ -18,6 +18,9 @@ Suite de 15 jeux de devinettes autour de *League of Legends*, en français et en
 | **Silhouette** | Une ombre qui s'éclaire à chaque erreur. |
 | **Pixel** | Une illustration très pixelisée qui gagne en netteté. |
 | **Objets** | Retrouve un objet de la boutique à partir de son prix et de ses statistiques. |
+| **La Grille** | Neuf cases au croisement de deux critères : un champion différent pour chacune. |
+| **Runes** | Déchiffre un nom de champion lettre par lettre, en six lignes. |
+| **Recette** | Retrouve les composants d'un objet parmi huit. |
 
 **Quiz**
 
@@ -27,12 +30,17 @@ Suite de 15 jeux de devinettes autour de *League of Legends*, en français et en
 | **Skin** | À quel champion appartient ce skin ? Attention aux leurres. |
 | **Qui ment ?** | Trois affirmations sur un champion : trouve la fausse. |
 | **Chrono-tri** | Range cinq champions par année de sortie, par glisser-déposer. |
+| **L'intrus** | Trois champions partagent un point commun : trouve le quatrième. |
+| **Juste prix** | Estime le prix d'un objet au curseur. |
+| **Mémoire** | Associe chaque portrait à l'icône de son ultime. |
 
 **Arcade**
 
 | Mode | Principe |
 | --- | --- |
 | **Survie** | 60 secondes pour enchaîner les champions, combo jusqu'à ×4. |
+| **Châtiment** | Frappe le dragon sous les 900 PV, avant le jungler adverse. |
+| **Dernier coup** | 45 secondes pour achever la vague au bon moment. |
 | **Duel canapé** | Deux joueurs sur le même écran, tour par tour. |
 | **Défi entre amis** | Choisis un champion et envoie un lien secret (le nom est chiffré dans le lien). |
 
@@ -41,12 +49,14 @@ Les modes de devinette et de quiz ont un **Mode Jour** (même défi pour tous, r
 ## Et aussi
 
 - **Profil d'invocateur** : pseudo, icône choisie parmi les champions trouvés, niveau, bordure et titre.
+- **La Fonderie** : cristaux à faire pousser, missions pour les champions trouvés, trois contrats par jour, cadeau quotidien, passe mensuel gratuit et maîtrise des champions.
 - **Coffres Hextech** : un coffre gratuit par jour, d'autres en bonus (essence bleue ou cosmétiques).
-- **Boutique** : thèmes visuels (Chemtech, Îles Obscures, Gardiennes des étoiles, Noxus), bordures et titres, achetés avec l'essence gagnée en jouant.
+- **Boutique** : coffres, surcharge, cristaux, 10 thèmes visuels, éclats de victoire, traînées, bordures, bannières et titres, achetés avec l'essence gagnée en jouant. Aucun paiement réel.
 - **Défi de la semaine** : une région à l'honneur chaque semaine.
 - **Album** de collection, **Codex** des 169 champions et **Carte de Runeterra** interactive.
-- **Statistiques** avec graphiques, 50 succès (dont quelques secrets), historique, tutoriel interactif.
-- Sons et musique d'ambiance synthétisés en Web Audio.
+- **Statistiques** avec graphiques, 72 succès (dont quelques secrets), historique, tutoriel interactif.
+- Pupitre de sons : effets, quatre morceaux originaux et une ambiance de machinerie, entièrement synthétisés en Web Audio.
+- **Sauvegarde** dans un fichier, à recharger sur un autre appareil.
 
 Toute la progression reste dans le `localStorage` du navigateur : aucun compte, aucun serveur.
 

@@ -175,7 +175,7 @@ export function ItemMode({ meta }: { meta: ModeMeta }) {
             </ul>
           </div>
         </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="border border-gold-4/50 bg-void/50 p-3">
             <p className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-3">
               {wrong >= 3 || done ? <Check className="h-3 w-3 text-magic" /> : <Lock className="h-3 w-3" />} {L('Effet unique', 'Unique effect')}

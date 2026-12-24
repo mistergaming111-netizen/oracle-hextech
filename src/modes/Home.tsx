@@ -4,6 +4,7 @@ import { useMemo, type MouseEvent } from 'react';
 import { ChampionImage } from '../components/ChampionImage';
 import { ChestOpener } from '../components/ChestOpener';
 import { Corners, Ornament } from '../components/Deco';
+import { FoundryBand } from '../components/FoundryBand';
 import { WeeklyCard } from '../components/WeeklyCard';
 import { CHAMPIONS } from '../data/champions';
 import { CATEGORIES, DAILY_MODES, EXTRA_PAGES, MODES, type ModeMeta, type Route } from '../data/modes';
@@ -32,9 +33,9 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
   return (
     <div className="relative">
       {/* HERO */}
-      <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr]">
+      <section className="relative mx-auto grid grid-cols-1 max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr]">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="text-center lg:text-left">
-          <p className="mb-4 inline-flex items-center gap-2 border border-magic/40 bg-magic-deep/20 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.25em] text-magic">
+          <p className="mb-4 inline-flex items-center gap-2 border border-magic/40 bg-magic-deep/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-magic sm:text-[11px] sm:tracking-[0.25em]">
             <Sparkles className="h-3.5 w-3.5" /> {L('Archives Hextech', 'Hextech Archives')} · {CHAMPIONS.length} champions · {MODES.length} {L('modes', 'modes')}
           </p>
           <h1 className="font-display font-black uppercase leading-[0.9] tracking-[0.06em]">
@@ -43,8 +44,8 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
           </h1>
           <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-gold-1/75 lg:mx-0 sm:text-lg">
             {L(
-              `${MODES.length} épreuves pour prouver que tu connais chaque recoin de Runeterra : attributs, répliques, splash arts, silhouettes, objets, chronologie, duels entre amis et bien plus.`,
-              `${MODES.length} trials to prove you know every corner of Runeterra: attributes, quotes, splash arts, silhouettes, items, timelines, duels with friends and much more.`,
+              `${MODES.length} épreuves pour prouver que tu connais chaque recoin de Runeterra : attributs, répliques, splash arts, silhouettes, runes, recettes, grille à remplir, réflexes de jungler et duels entre amis.`,
+              `${MODES.length} trials to prove you know every corner of Runeterra: attributes, quotes, splash arts, silhouettes, runes, recipes, a grid to fill, jungler reflexes and duels with friends.`,
             )}
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
@@ -59,7 +60,7 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
             </button>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
-            <div className="flex items-center gap-1.5" aria-label={`${doneCount}/${DAILY_MODES.length}`}>
+            <div className="flex flex-wrap items-center justify-center gap-1.5 lg:justify-start" aria-label={`${doneCount}/${DAILY_MODES.length}`}>
               {DAILY_MODES.map((m) => (
                 <span key={m.key} className={`hx-diamond h-3.5 w-3.5 ${isDailyDone(m.key) ? 'bg-magic shadow-magic' : 'bg-gold-4/40'}`} title={m.name} />
               ))}
@@ -74,8 +75,9 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
         <HexOrbit champions={orbit.map((c) => c.id)} />
       </section>
 
-      {/* SEMAINE + COFFRE */}
-      <section className="relative mx-auto grid max-w-7xl gap-4 px-4 pb-14 md:grid-cols-[1.6fr_1fr]">
+      {/* FONDERIE, SEMAINE ET COFFRE */}
+      <section className="relative mx-auto grid grid-cols-1 max-w-7xl gap-4 px-4 pb-14 md:grid-cols-[1.6fr_1fr]">
+        <div className="md:col-span-2"><FoundryBand go={go} /></div>
         <button className="text-left" onClick={() => nav('profil')}>
           <WeeklyCard />
         </button>
@@ -97,7 +99,7 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
                 <span className="pb-0.5 text-xs text-gold-2/60">{cat.hint}</span>
                 <span className="mb-2 h-px flex-1 bg-gradient-to-r from-gold-4/70 to-transparent" />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((m, i) => (
                   <ModeCard key={m.route} meta={m} index={i} done={m.key ? isDailyDone(m.key) : false} onClick={() => nav(m.route)} />
                 ))}
@@ -105,7 +107,7 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
             </div>
           );
         })}
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {EXTRA_PAGES.map((p, i) => {
             const Icon = p.icon;
             return (
@@ -144,7 +146,7 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
             <h2 id="world-title" className="hx-title mt-2 text-2xl font-bold sm:text-3xl">{L('Les terres de Runeterra', 'The lands of Runeterra')}</h2>
             <Ornament className="mt-4" />
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {ALL_REGIONS.map((r, i) => {
               const champs = CHAMPIONS.filter((c) => c.regions.includes(r));
               if (!champs.length) return null;

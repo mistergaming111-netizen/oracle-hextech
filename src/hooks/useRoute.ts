@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Route } from '../data/modes';
+import { EXTRA_PAGES, MODES, type Route } from '../data/modes';
 
-const ROUTES: Route[] = [
-  'home', 'classique', 'citation', 'splash', 'competence', 'emoji', 'lore', 'survie',
-  'silhouette', 'pixel', 'skin', 'chrono', 'mensonge', 'objets', 'duel', 'defi',
-  'codex', 'profil', 'album', 'archive', 'boutique', 'carte',
-];
+const ROUTES: Route[] = ['home', ...MODES.map((m) => m.route), ...EXTRA_PAGES.map((p) => p.route)];
 
 export interface RouteState {
   route: Route;

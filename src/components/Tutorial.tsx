@@ -29,8 +29,8 @@ export function Tutorial({ open, onClose }: { open: boolean; onClose: () => void
     {
       title: L('Bienvenue dans les Archives !', 'Welcome to the Archives!'),
       body: L(
-        'Oracle Hextech propose 15 modes pour deviner les champions de League of Legends. On commence par le Classique : un champion mystère est tiré, et tu dois le retrouver grâce à ses attributs.',
-        'Oracle Hextech offers 15 modes to guess League of Legends champions. Let’s start with Classic: a mystery champion is drawn, and you have to find it from its attributes.',
+        'Oracle Hextech propose 23 modes pour deviner les champions de League of Legends. On commence par le Classique : un champion mystère est tiré, et tu dois le retrouver grâce à ses attributs.',
+        'Oracle Hextech offers 23 modes to guess League of Legends champions. Let’s start with Classic: a mystery champion is drawn, and you have to find it from its attributes.',
       ),
     },
     {

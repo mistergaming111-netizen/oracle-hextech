@@ -1,15 +1,19 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, ChevronDown, Gem, Menu, Music, Volume2, VolumeX, X } from 'lucide-react';
+import { BarChart3, ChevronDown, Gamepad2, Gem, Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, EXTRA_PAGES, MODES, type Route } from '../data/modes';
-import { useMuted } from '../hooks/useMuted';
 import { unlock } from '../lib/achievements';
 import { sfx } from '../lib/audio';
 import { L, getLang, locale, setLang } from '../lib/i18n';
-import { isMusicOn, musicWanted, onMusicChange, startMusic, stopMusic } from '../lib/music';
+import { humWanted, startHum } from '../lib/hum';
+import { useMixer } from '../lib/mixer';
+import { musicWanted, startMusic } from '../lib/music';
+import { foundryNews, useFoundry } from '../lib/foundry';
+import { portalUrl } from '../lib/portal';
 import { useProfile } from '../lib/profile';
 import { isDailyDone } from '../lib/storage';
 import { Avatar } from './Avatar';
+import { SoundPanel } from './SoundPanel';
 
 interface Props {
   route: Route;
@@ -18,21 +22,25 @@ interface Props {
   onLogoBurst: () => void;
 }
 
-const NAV_PAGES: Route[] = ['codex', 'carte', 'album', 'boutique'];
+const NAV_PAGES: Route[] = ['fonderie', 'codex', 'carte', 'album', 'boutique'];
 
 export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
-  const [muted, setMuted] = useMuted();
+  const { muted } = useMixer();
+  const [sound, setSound] = useState(false);
+  useFoundry();
+  const news = foundryNews();
   const { profile, level, essence } = useProfile();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [music, setMusic] = useState(isMusicOn);
   const logoClicks = useRef<number[]>([]);
   const menuRef = useRef<HTMLDivElement>(null);
-  useEffect(() => onMusicChange(setMusic), []);
-  // Relance la musique au premier geste si elle était active lors de la dernière visite.
+  // Relance la musique et la machinerie au premier geste si elles étaient actives lors de la dernière visite.
   useEffect(() => {
-    if (!musicWanted()) return;
-    const start = () => startMusic();
+    if (!musicWanted() && !humWanted()) return;
+    const start = () => {
+      if (musicWanted()) startMusic();
+      if (humWanted()) startHum();
+    };
     window.addEventListener('pointerdown', start, { once: true });
     return () => window.removeEventListener('pointerdown', start);
   }, []);
@@ -142,6 +150,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
               >
                 <Icon className={`h-3.5 w-3.5 ${active ? 'text-magic' : ''}`} />
                 {p.name}
+                {p.route === 'fonderie' && news > 0 && <span className="hx-diamond h-2.5 w-2.5 bg-magic" title={L('Du nouveau à la Fonderie', 'News at the Foundry')} />}
                 {active && <motion.span layoutId="nav-active" className="absolute inset-x-2 -bottom-[13px] h-0.5 bg-gradient-to-r from-gold-4 via-gold-1 to-gold-4" />}
               </button>
             );
@@ -188,33 +197,12 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
           >
             {getLang() === 'fr' ? 'EN' : 'FR'}
           </button>
-          <button
-            onClick={() => {
-              if (music) stopMusic();
-              else {
-                startMusic();
-                unlock('music');
-              }
-            }}
-            className={`hidden border p-2 transition sm:block ${music ? 'border-gold-2 text-gold-1 shadow-gold' : 'border-gold-4/60 text-gold-2/50 hover:text-gold-1'}`}
-            aria-label={music ? L('Arrêter la musique', 'Stop the music') : L("Lancer la musique d'ambiance", 'Play ambient music')}
-            aria-pressed={music}
-            data-testid="music-btn"
-          >
-            <Music className={`h-4 w-4 ${music ? 'animate-pulse' : ''}`} />
-          </button>
-          <button
-            onClick={() => {
-              setMuted(!muted);
-              if (muted) window.setTimeout(() => sfx.click(), 20);
-            }}
-            className={`hidden border p-2 transition sm:block ${muted ? 'border-gold-4/60 text-gold-2/50' : 'border-magic/60 text-magic shadow-magic'}`}
-            aria-label={muted ? L('Activer le son', 'Unmute') : L('Couper le son', 'Mute')}
-            aria-pressed={!muted}
-            data-testid="mute-btn"
-          >
+          <button onClick={() => (sfx.click(), setSound(true))} className={`border p-2 transition ${muted ? 'border-gold-4/60 text-gold-2/50' : 'border-magic/60 text-magic'}`} aria-label={L('Réglages du son', 'Sound settings')} title={L('Sons', 'Sound')} data-testid="sound-btn">
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </button>
+          <a href={portalUrl()} className="hidden border border-gold-4/60 p-2 text-gold-2 transition hover:border-gold-2 hover:text-gold-1 sm:block" aria-label={L('Retour au portail des jeux', 'Back to the games portal')} title={L('Portail des jeux', 'Games portal')} data-testid="portal-link">
+            <Gamepad2 className="h-4 w-4" />
+          </a>
           <button onClick={() => setOpen((o) => !o)} className="border border-gold-4/60 p-2 text-gold-2 lg:hidden" aria-label="Menu" aria-expanded={open} data-testid="burger">
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -270,26 +258,13 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
                 <button className="hx-btn-ghost flex-1 justify-center" onClick={() => setLang(getLang() === 'fr' ? 'en' : 'fr')}>
                   {getLang() === 'fr' ? 'English' : 'Français'}
                 </button>
-                <button
-                  className="hx-btn-ghost flex-1 justify-center"
-                  onClick={() => {
-                    if (music) stopMusic();
-                    else {
-                      startMusic();
-                      unlock('music');
-                    }
-                  }}
-                >
-                  <Music className="h-3.5 w-3.5" /> {music ? L('Musique : oui', 'Music: on') : L('Musique : non', 'Music: off')}
-                </button>
-                <button className="hx-btn-ghost flex-1 justify-center" onClick={() => setMuted(!muted)}>
-                  {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />} {L('Sons', 'Sound')}
-                </button>
+                <a className="hx-btn-ghost flex-1 justify-center" href={portalUrl()}><Gamepad2 className="h-3.5 w-3.5" /> {L('Portail', 'Portal')}</a>
               </div>
             </div>
           </motion.nav>
         )}
       </AnimatePresence>
+      <SoundPanel open={sound} onClose={() => setSound(false)} />
     </header>
   );
 }

@@ -8,6 +8,7 @@ import { CHAMPIONS } from '../data/champions';
 import { ALL_REGIONS, type Champion, type Region } from '../data/types';
 import { sfx } from '../lib/audio';
 import { L } from '../lib/i18n';
+import { mastery, masteryLevel } from '../lib/foundry';
 import { tv } from '../lib/labels';
 import { ChampionSheet } from './Codex';
 
@@ -21,6 +22,7 @@ function foundIds(): Set<string> {
 
 export function Album() {
   const found = useMemo(foundIds, []);
+  const skill = useMemo(mastery, []);
   const [region, setRegion] = useState<Region | null>(null);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const [sel, setSel] = useState<Champion | null>(null);
@@ -99,6 +101,7 @@ export function Album() {
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void via-void/80 to-transparent px-1 pb-1.5 pt-6 text-center">
                 <p className={`truncate font-display text-[11px] font-bold uppercase tracking-[0.1em] ${has ? 'text-gold-1' : 'text-gold-4'}`}>{has ? c.name : '???'}</p>
               </div>
+              {has && skill[c.id] > 0 && <span className="hx-diamond absolute right-1 top-1 flex h-7 w-7 items-center justify-center bg-gold-2 font-mono text-xs font-bold text-void" title={L('Niveau de maîtrise', 'Mastery level')}>{masteryLevel(skill[c.id])}</span>}
               {!has && <HelpCircle className="absolute left-1/2 top-1/3 h-7 w-7 -translate-x-1/2 text-gold-4/60" />}
             </motion.button>
           );

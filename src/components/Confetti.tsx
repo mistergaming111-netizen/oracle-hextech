@@ -1,8 +1,9 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useRef } from 'react';
-import { cssColor } from '../lib/theme';
+import { BIT_COLORS, drawBit } from '../lib/bits';
+import { equipped } from '../lib/profile';
 
-/** Explosion d'éclats Hextech (losanges or et cyan) au moment de la victoire. */
+/** Gerbe d'éclats au moment de la victoire, dans le motif choisi en boutique. */
 export function Confetti({ fire }: { fire: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -17,7 +18,8 @@ export function Confetti({ fire }: { fire: boolean }) {
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const colors = ['gold-1', 'gold-2', 'gold-3', 'magic', 'magic-light', 'magic-deep'].map((c) => cssColor(c));
+    const kind = equipped('burst');
+    const colors = (BIT_COLORS[kind] ?? BIT_COLORS.shard)();
     const parts = Array.from({ length: 160 }, (_, i) => {
       const side = i % 2 === 0 ? -1 : 1;
       const a = -Math.PI / 2 + side * (0.25 + Math.random() * 0.7);
@@ -51,14 +53,7 @@ export function Confetti({ fire }: { fire: boolean }) {
         ctx.globalAlpha = Math.min(1, p.life * 1.5);
         ctx.translate(p.x, p.y);
         ctx.rotate(p.r);
-        ctx.fillStyle = p.c;
-        ctx.beginPath();
-        ctx.moveTo(0, -p.s);
-        ctx.lineTo(p.s * 0.6, 0);
-        ctx.lineTo(0, p.s);
-        ctx.lineTo(-p.s * 0.6, 0);
-        ctx.closePath();
-        ctx.fill();
+        drawBit(ctx, kind, p.s, p.c);
         ctx.restore();
       }
       if (alive) raf = requestAnimationFrame(frame);

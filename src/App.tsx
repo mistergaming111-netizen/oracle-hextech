@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { AchievementToast } from './components/AchievementToast';
+import { CursorTrail } from './components/CursorTrail';
 import { GeoBackdrop } from './components/Deco';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { EasterEggs, HextechBurst } from './components/EasterEggs';
@@ -11,6 +12,7 @@ import { Tutorial } from './components/Tutorial';
 import { modeByRoute } from './data/modes';
 import { useRoute, type RouteState } from './hooks/useRoute';
 import { L } from './lib/i18n';
+import { portalUrl } from './lib/portal';
 import { setPlayDate } from './lib/random';
 import { useTheme } from './lib/theme';
 import { AbilityMode } from './modes/AbilityMode';
@@ -19,6 +21,15 @@ import { Archive } from './modes/Archive';
 import { ChronoMode } from './modes/ChronoMode';
 import { ClassicMode } from './modes/ClassicMode';
 import { Codex } from './modes/Codex';
+import { Foundry } from './modes/Foundry';
+import { GridMode } from './modes/GridMode';
+import { MemoryMode } from './modes/MemoryMode';
+import { MinionMode } from './modes/MinionMode';
+import { OddMode } from './modes/OddMode';
+import { PriceMode } from './modes/PriceMode';
+import { RecipeMode } from './modes/RecipeMode';
+import { RunesMode } from './modes/RunesMode';
+import { SmiteMode } from './modes/SmiteMode';
 import { DuelMode } from './modes/DuelMode';
 import { EmojiMode } from './modes/EmojiMode';
 import { FriendChallenge } from './modes/FriendChallenge';
@@ -71,6 +82,24 @@ function Page({ rs, go, onTutorial }: { rs: RouteState; go: (r: RouteState['rout
       return <DuelMode meta={meta!} />;
     case 'defi':
       return <FriendChallenge meta={meta!} code={rs.param} />;
+    case 'grille':
+      return <GridMode meta={meta!} />;
+    case 'runes':
+      return <RunesMode meta={meta!} />;
+    case 'recette':
+      return <RecipeMode meta={meta!} />;
+    case 'prix':
+      return <PriceMode meta={meta!} />;
+    case 'intrus':
+      return <OddMode meta={meta!} />;
+    case 'memoire':
+      return <MemoryMode meta={meta!} />;
+    case 'chatiment':
+      return <SmiteMode meta={meta!} />;
+    case 'sbires':
+      return <MinionMode meta={meta!} />;
+    case 'fonderie':
+      return <Foundry />;
     case 'codex':
       return <Codex />;
     case 'profil':
@@ -118,7 +147,8 @@ export default function App() {
       </main>
       <footer className="relative z-10 border-t border-gold-4/30 py-8 text-center text-xs text-gold-2/50">
         <p className="font-display tracking-[0.3em] text-gold-3/70">ORACLE HEXTECH ✦ {L('ARCHIVES DE RUNETERRA', 'ARCHIVES OF RUNETERRA')}</p>
-        <p className="mt-2 px-4">
+        <p className="mt-3"><a href={portalUrl()} className="text-sm font-semibold text-gold-2 underline underline-offset-4 hover:text-gold-1">{L('Voir les autres jeux de La Borne', 'See the other games on La Borne')}</a></p>
+        <p className="mt-3 px-4">
           {L(
             'Projet fan non officiel, non affilié à Riot Games. League of Legends et ses illustrations sont la propriété de Riot Games, Inc.',
             'Unofficial fan project, not affiliated with Riot Games. League of Legends and its artwork are the property of Riot Games, Inc.',
@@ -128,6 +158,7 @@ export default function App() {
       <StatsModal open={stats} onClose={() => setStats(false)} />
       <Tutorial open={tutorial} onClose={() => setTutorial(false)} />
       <AchievementToast />
+      <CursorTrail />
       <EasterEggs />
       <HextechBurst trigger={burst} />
     </div>

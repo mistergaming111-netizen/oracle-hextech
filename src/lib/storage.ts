@@ -1,10 +1,11 @@
 import { unlock } from './achievements';
 import { giveBonusChest } from './bonus';
 import { getEpoch } from './epoch';
+import { trackGame } from './foundry';
 import { trackWeekly } from './weekly';
 import { isArchive, playKey, todayKey, yesterdayKey } from './random';
 
-export type ModeKey = 'classic' | 'quote' | 'splash' | 'ability' | 'emoji' | 'silhouette' | 'pixel' | 'item' | 'lore' | 'skin' | 'liar' | 'chrono' | 'rush';
+export type ModeKey = 'classic' | 'quote' | 'splash' | 'ability' | 'emoji' | 'silhouette' | 'pixel' | 'item' | 'lore' | 'skin' | 'liar' | 'chrono' | 'rush' | 'grid' | 'runes' | 'recipe' | 'price' | 'odd' | 'memory';
 
 export interface ModeStats {
   played: number;
@@ -23,7 +24,7 @@ export interface GlobalStats {
 }
 
 const KEY = 'hx:stats:v1';
-export const MODE_KEYS: ModeKey[] = ['classic', 'quote', 'splash', 'ability', 'emoji', 'silhouette', 'pixel', 'item', 'lore', 'skin', 'liar', 'chrono', 'rush'];
+export const MODE_KEYS: ModeKey[] = ['classic', 'quote', 'splash', 'ability', 'emoji', 'silhouette', 'pixel', 'item', 'lore', 'skin', 'liar', 'chrono', 'rush', 'grid', 'runes', 'recipe', 'price', 'odd', 'memory'];
 const MODES = MODE_KEYS;
 
 function emptyMode(): ModeStats {
@@ -136,6 +137,7 @@ export function recordResult(input: ResultInput) {
   };
   localStorage.setItem(HISTORY_KEY, JSON.stringify([entry, ...loadHistory()].slice(0, 60)));
   save(s);
+  trackGame(r);
   checkAchievements(r, s);
 }
 
@@ -166,6 +168,13 @@ function checkAchievements(r: ResultInput, s: GlobalStats) {
     const days = addToSet('hx:daily-days:v1', [todayKey()]);
     if (days >= 3) unlock('daily_3days');
   }
+  if (r.mode === 'grid' && r.value === 9) unlock('grid_9');
+  if (r.won && r.mode === 'runes' && (r.attempts ?? 99) <= 3) unlock('runes_3');
+  if (r.mode === 'recipe' && flags.has('perfect')) unlock('recipe_all');
+  if (r.mode === 'price' && (r.value ?? 0) >= 4) unlock('price_4');
+  if (r.mode === 'odd' && flags.has('perfect')) unlock('odd_all');
+  if (r.mode === 'memory' && flags.has('sharp')) unlock('memory_sharp');
+  if (champs >= 169) unlock('champs_all');
   if (r.won && r.mode === 'classic' && r.attempts === 1) unlock('classic_1');
   if (r.won && r.mode === 'quote' && r.attempts === 1) unlock('quote_1');
   if (r.won && r.mode === 'ability' && (r.attempts ?? 99) <= 2) unlock('ability_1');

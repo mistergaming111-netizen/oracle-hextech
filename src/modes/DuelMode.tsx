@@ -159,7 +159,7 @@ export function DuelMode({ meta }: { meta: ModeMeta }) {
       {phase === 'setup' && (
         <div className="hx-panel relative mx-auto max-w-xl space-y-5 p-6 sm:p-8" data-testid="duel-setup">
           <Corners size={22} />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[0, 1].map((i) => (
               <label key={i} className="block">
                 <span className={`mb-2 block font-display text-xs font-bold uppercase tracking-[0.2em] ${i === 0 ? 'text-magic' : 'text-gold-2'}`}>{L('Joueur', 'Player')} {i + 1}</span>

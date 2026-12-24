@@ -140,7 +140,7 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
             <p className="mx-auto mt-3 max-w-md text-sm text-gold-1/75">
               {L(`${COUNT} questions sur l'histoire, les rivalités légendaires, les factions et les grands événements. Une explication détaillée suit chaque réponse.`, `${COUNT} questions about history, legendary rivalries, factions and major events. A detailed explanation follows each answer.`)}
             </p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button className="hx-btn hx-btn-magic flex-col !py-5" onClick={() => start(true)} data-testid="lore-timed">
                 <Clock className="h-6 w-6" />
                 Chrono
@@ -189,7 +189,7 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
                 </div>
               )}
               <h2 className="mt-5 font-display text-xl font-bold leading-snug text-gold-1 sm:text-2xl">{round.q.question}</h2>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {round.order.map((ci, i) => {
                   const isAnswer = ci === round.q.answer;
                   const isChosen = selected === ci;

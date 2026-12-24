@@ -76,7 +76,7 @@ export function MapPage({ go }: { go: (r: Route) => void }) {
         <Ornament className="my-6" />
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="hx-panel relative overflow-hidden p-2" data-testid="map">
           <Corners size={22} />
           <svg viewBox="0 0 1000 620" className="h-auto w-full" role="img" aria-label={L('Carte stylisée de Runeterra', 'Stylised map of Runeterra')}>

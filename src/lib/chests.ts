@@ -1,5 +1,5 @@
 import { L } from './i18n';
-import { BORDERS, TITLES, grant, ownedSet, type Cosmetic } from './profile';
+import { COSMETICS, grant, ownedSet, type Cosmetic, type CosmeticKind } from './profile';
 import { todayKey } from './random';
 import { addBonusPoints } from './storage';
 import { unlock } from './achievements';
@@ -27,15 +27,26 @@ export function openChest(): ChestReward | null {
   unlock('chest_first');
   window.dispatchEvent(new Event('hx:chests'));
 
+  return draw(0.25);
+}
+
+/** Coffre de maître de la boutique : un cosmétique à coup sûr tant qu'il en reste. */
+export const openMaster = () => draw(1);
+
+const LABELS: Record<CosmeticKind, string> = {
+  border: L('Nouvelle bordure', 'New border'), title: L('Nouveau titre', 'New title'), burst: L('Nouvel éclat de victoire', 'New victory burst'),
+  trail: L('Nouvelle traînée', 'New trail'), banner: L('Nouvelle bannière', 'New banner'), theme: '',
+};
+
+function draw(chance: number): ChestReward {
   const owned = ownedSet();
-  const locked = [...BORDERS, ...TITLES].filter((c) => c.price > 0 && c.price <= 2600 && !owned.has(c.id));
-  const roll = Math.random();
-  if (roll < 0.25 && locked.length) {
+  const locked = COSMETICS().filter((c) => c.price > 0 && c.price <= 3500 && !owned.has(c.id));
+  if (Math.random() < chance && locked.length) {
     const item = locked[Math.floor(Math.random() * locked.length)];
     grant(item.id);
-    return { kind: 'cosmetic', item, label: item.kind === 'border' ? L('Nouvelle bordure', 'New border') : L('Nouveau titre', 'New title') };
+    return { kind: 'cosmetic', item, label: LABELS[item.kind] };
   }
-  const amount = roll > 0.94 ? 750 : [80, 120, 150, 200, 260, 320][Math.floor(Math.random() * 6)];
+  const amount = chance === 1 ? 1300 : Math.random() > 0.94 ? 750 : [80, 120, 150, 200, 260, 320][Math.floor(Math.random() * 6)];
   addBonusPoints(amount);
   return { kind: 'essence', amount, label: amount >= 750 ? L('Jackpot hextech !', 'Hextech jackpot!') : L('Essence bleue', 'Blue essence') };
 }
