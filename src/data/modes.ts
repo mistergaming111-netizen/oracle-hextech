@@ -1,5 +1,5 @@
 import {
-  ArrowDownUp, BadgeCent, BookOpenText, Brain, CalendarDays, Crosshair, Factory, Ghost, Grid2x2Check, Grid3x3, Hammer, Layers2, Image as ImageIcon, LayoutGrid, Link2, Map as MapIcon,
+  ArrowDownUp, BadgeCent, BookOpenText, Brain, Ghost as GhostIcon, Trophy, WalletCards, Shield, CalendarDays, Crosshair, Factory, Ghost, Grid2x2Check, Grid3x3, Hammer, Layers2, Image as ImageIcon, LayoutGrid, Link2, Map as MapIcon,
   Palette, Quote, ShoppingBag, Smile, Sparkles, Store, Swords, Target, Timer, Type, UserCircle, UserX, VenetianMask, Zap, type LucideIcon,
 } from 'lucide-react';
 import { L } from '../lib/i18n';
@@ -9,7 +9,7 @@ export type Route =
   | 'home' | 'classique' | 'citation' | 'splash' | 'competence' | 'emoji' | 'lore' | 'survie'
   | 'silhouette' | 'pixel' | 'skin' | 'chrono' | 'mensonge' | 'objets' | 'duel' | 'defi'
   | 'grille' | 'runes' | 'recette' | 'prix' | 'intrus' | 'memoire' | 'chatiment' | 'sbires' | 'fonderie'
-  | 'codex' | 'profil' | 'album' | 'archive' | 'boutique' | 'carte';
+  | 'codex' | 'profil' | 'album' | 'archive' | 'boutique' | 'carte' | 'ligue' | 'cartes' | 'arene' | 'course';
 
 export type ModeCategory = 'guess' | 'quiz' | 'arcade';
 
@@ -283,6 +283,18 @@ export const MODES: ModeMeta[] = [
       L('Ton ami joue au Classique contre ton champion, puis te renvoie son score.', 'Your friend plays Classic against your champion, then sends back their score.'),
     ],
   },
+  {
+    key: null, route: 'arene', numeral: 'XXIV', category: 'arcade', icon: Shield, isNew: true,
+    name: L('Arène', 'Arena'), short: L('Arène', 'Arena'), tagline: L('Cinq cartes contre cinq', 'Five cards against five'),
+    description: L('Compose une équipe de cinq cartes. Le combat se déroule tout seul, contre des adversaires de plus en plus forts.', 'Build a team of five cards. The battle plays out by itself, against tougher and tougher opponents.'),
+    rules: [],
+  },
+  {
+    key: null, route: 'course', numeral: 'XXV', category: 'arcade', icon: GhostIcon, isNew: true,
+    name: L('Course au fantôme', 'Ghost Race'), short: L('Course', 'Race'), tagline: L('Bats ta meilleure course', 'Beat your best run'),
+    description: L('Douze questions éclair contre ton propre record, qui court à côté de toi.', 'Twelve quick questions against your own record, running right beside you.'),
+    rules: [],
+  },
 ];
 
 export const CATEGORIES: { id: ModeCategory; name: string; hint: string }[] = [
@@ -295,16 +307,18 @@ export const CATEGORIES: { id: ModeCategory; name: string; hint: string }[] = [
 export const DAILY_MODES = MODES.filter((m): m is ModeMeta & { key: ModeKey } => m.key !== null);
 
 export const EXTRA_PAGES: { route: Route; name: string; description: string; icon: LucideIcon }[] = [
+  { route: 'ligue', name: L('Ligue', 'League'), description: L('Du Fer à Challenger : ton rang, ta série de victoires et la saison en cours.', 'From Iron to Challenger: your rank, win streak and the current season.'), icon: Trophy },
+  { route: 'cartes', name: L('Cartes', 'Cards'), description: L('Collectionne les 169 cartes, fusionne les doubles et prépare ton équipe.', 'Collect all 169 cards, merge duplicates and prepare your team.'), icon: WalletCards },
   { route: 'fonderie', name: L('Fonderie', 'Foundry'), description: L('Cristaux, missions, contrats et passe du mois : tout ce qui rapporte de l’essence.', 'Crystals, missions, contracts and the monthly pass: everything that earns essence.'), icon: Factory },
   { route: 'codex', name: 'Codex', description: L('Parcours les archives de tous les champions, filtre par région et rôle.', 'Browse every champion, filtered by region and role.'), icon: BookOpenText },
-  { route: 'carte', name: L('Carte', 'Map'), description: L('Explore les régions de Runeterra et leurs champions.', 'Explore the regions of Runeterra and their champions.'), icon: MapIcon },
+  { route: 'carte', name: L('Carte', 'Map'), description: L('Libère Runeterra région par région et découvre ses champions.', 'Free Runeterra region by region and meet its champions.'), icon: MapIcon },
   { route: 'album', name: 'Album', description: L('Ta collection de champions trouvés.', 'Your collection of found champions.'), icon: LayoutGrid },
   { route: 'archive', name: 'Archives', description: L('Rejoue les défis du jour des 30 derniers jours.', 'Replay the daily challenges of the last 30 days.'), icon: CalendarDays },
   { route: 'boutique', name: L('Boutique', 'Shop'), description: L('Dépense ton essence : coffres, thèmes, effets, bordures et titres.', 'Spend your essence: chests, themes, effects, borders and titles.'), icon: Store },
   { route: 'profil', name: L('Profil', 'Profile'), description: L('Ton invocateur, ton niveau et tes coffres.', 'Your summoner, level and chests.'), icon: UserCircle },
 ];
 
-export const CODEX_META = { route: 'codex' as Route, name: 'Codex', description: EXTRA_PAGES[1].description, icon: BookOpenText };
+export const CODEX_META = { route: 'codex' as Route, name: 'Codex', description: EXTRA_PAGES.find((p) => p.route === 'codex')!.description, icon: BookOpenText };
 
 export function modeByRoute(r: Route): ModeMeta | undefined {
   return MODES.find((m) => m.route === r);

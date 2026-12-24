@@ -30,6 +30,11 @@ export const BORDERS: Cosmetic[] = [
   { id: 'border:challenger', kind: 'border', name: L('Couronne d’azur', 'Azure Crown'), price: 7500, css: 'hx-frame-crown' },
   // Au bout du passe mensuel : jamais en vente.
   { id: 'border:season', kind: 'border', name: L('Contremaître', 'Foreman'), price: -1, css: 'hx-frame-season' },
+  // Récompenses d'événement.
+  { id: 'border:winter', kind: 'border', name: L('Pain d’épices', 'Gingerbread'), price: -1, css: 'hx-frame-winter' },
+  { id: 'border:spring', kind: 'border', name: L('Couronne de fleurs', 'Flower Crown'), price: -1, css: 'hx-frame-spring' },
+  { id: 'border:summer', kind: 'border', name: L('Lagon', 'Lagoon'), price: -1, css: 'hx-frame-summer' },
+  { id: 'border:fright', kind: 'border', name: L('Lanterne creuse', 'Hollow Lantern'), price: -1, css: 'hx-frame-fright' },
 ];
 
 export const TITLES: Cosmetic[] = [
@@ -51,6 +56,10 @@ export const TITLES: Cosmetic[] = [
   { id: 'title:penta', kind: 'title', name: L('À un kill du penta', 'One kill from a penta'), price: 2400 },
   { id: 'title:sun', kind: 'title', name: L('Élu du disque solaire', 'Chosen of the Sun Disc'), price: 3400 },
   { id: 'title:oracle', kind: 'title', name: L('L’Oracle', 'The Oracle'), price: 9000 },
+  { id: 'title:winter', kind: 'title', name: L('Gardien des poros', 'Poro keeper'), price: -1 },
+  { id: 'title:spring', kind: 'title', name: L('Cueilleur de pétales', 'Petal picker'), price: -1 },
+  { id: 'title:summer', kind: 'title', name: L('Capitaine de bouée', 'Float captain'), price: -1 },
+  { id: 'title:fright', kind: 'title', name: L('Revenant poli', 'Polite revenant'), price: -1 },
 ];
 
 /** Éclats projetés à la victoire. */

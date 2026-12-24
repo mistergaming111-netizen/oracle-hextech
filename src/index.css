@@ -28,6 +28,8 @@
   .hx-gold-text {
     background: linear-gradient(180deg, rgb(var(--gold-1)) 0%, rgb(var(--gold-2)) 45%, rgb(var(--gold-4)) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
+    /* Place pour les accents des capitales, sinon rognés par le découpage du fond. */
+    padding-top: 0.16em; margin-top: -0.16em;
   }
   .hx-panel {
     @apply relative border border-gold-4/70 bg-void-3/80 backdrop-blur-sm;
@@ -137,3 +139,28 @@
 .hx-range::-moz-range-track { height: 6px; border: 1px solid rgb(var(--gold-4)); background: linear-gradient(90deg, rgb(var(--gold-3)), rgb(var(--magic)) var(--v), rgb(var(--void)) var(--v)); }
 .hx-range::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; transform: rotate(45deg); background: rgb(var(--magic)); border: 3px solid rgb(var(--gold-1)); }
 .hx-range::-moz-range-thumb { width: 15px; height: 15px; border-radius: 0; transform: rotate(45deg); background: rgb(var(--magic)); border: 3px solid rgb(var(--gold-1)); }
+
+/* ---------- Carte de Runeterra ---------- */
+.rm-edge { opacity: 0; transition: opacity .2s; }
+.rm-land:hover .rm-edge, .rm-land:focus-visible .rm-edge { opacity: .85; }
+.rm-edge.rm-on { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+.rm-edge.rm-gate { opacity: .55; stroke-dasharray: 7 7; animation: rm-march 1.6s linear infinite; }
+@keyframes rm-march { to { stroke-dashoffset: -14; } }
+
+/* ---------- Cartes, arène, saison ---------- */
+.hx-card-0 { background: linear-gradient(160deg, #a9bccb, #3d5468 60%, #8ea4b5); }
+.hx-card-1 { background: linear-gradient(160deg, #d9b8ff, #6f2fc4 50%, #b98cf5); box-shadow: 0 0 16px -4px #a86bff; }
+.hx-card-2 { background: linear-gradient(160deg, #fff3bd, #c98a14 45%, #ffe27a 75%, #a86c0c); box-shadow: 0 0 22px -3px #ffcf4d; }
+.hx-rays { background: repeating-conic-gradient(rgb(255 215 94 / .4) 0 8deg, transparent 8deg 20deg); -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%); mask: radial-gradient(circle, #000 30%, transparent 68%); animation: hx-spin 14s linear infinite; z-index: -1; }
+.hx-hot { animation: hx-hot 1.1s ease-in-out infinite alternate; }
+@keyframes hx-hot { from { filter: drop-shadow(0 0 3px #ffcf4d); } to { filter: drop-shadow(0 0 16px #ffcf4d); } }
+.hx-decor span { position: absolute; display: block; opacity: .55; }
+.hx-fall { top: -30px; animation: hx-fall linear infinite; }
+.hx-rise { bottom: -30px; animation: hx-rise linear infinite; }
+@keyframes hx-fall { to { transform: translate(60px, calc(100vh + 60px)) rotate(300deg); } }
+@keyframes hx-rise { to { transform: translate(-30px, calc(-100vh - 60px)); } }
+@media (prefers-reduced-motion: reduce) { .hx-decor { display: none; } }
+.hx-frame-winter { background: repeating-linear-gradient(45deg, #fff 0 5px, #c8372d 5px 10px); box-shadow: 0 0 14px -2px #ffd9d4; }
+.hx-frame-spring { background: conic-gradient(#ff9ccb, #fff0f7, #ff9ccb, #9be08a, #ff9ccb, #fff0f7, #ff9ccb); box-shadow: 0 0 14px -2px #ff9ccb; }
+.hx-frame-summer { background: linear-gradient(160deg, #ffe6a3, #3cc9d6 45%, #0d6f86); box-shadow: 0 0 14px -2px #6fe6f0; }
+.hx-frame-fright { background: conic-gradient(#ff8a2b, #3a1d4d, #ff8a2b, #3a1d4d, #ff8a2b); box-shadow: 0 0 16px -2px #ff8a2b; }

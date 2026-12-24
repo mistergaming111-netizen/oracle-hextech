@@ -1,207 +1,173 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Compass, Map as MapIcon, Users } from 'lucide-react';
+import { Flag, Heart, Lock, Shield, Swords, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ChampionImage } from '../components/ChampionImage';
 import { Corners, Ornament } from '../components/Deco';
 import { Modal } from '../components/Modal';
-import { CHAMPIONS } from '../data/champions';
-import type { Route } from '../data/modes';
+import { QuickCard } from '../components/QuickCard';
+import { RuneMap, type LandState } from '../components/RuneMap';
+import { CHAMPION_BY_ID, CHAMPIONS } from '../data/champions';
 import { REGION_BLURB } from '../data/regions';
 import type { Champion, Region } from '../data/types';
 import { sfx } from '../lib/audio';
+import { ALL_LANDS, freed, isFree, lands, liberate, LORD, near, passStage, people, reachable, STAGES, stepOf, type Land } from '../lib/conquest';
 import { L } from '../lib/i18n';
 import { tv } from '../lib/labels';
-import { mulberry32 } from '../lib/random';
+import { formatDateFr } from '../lib/random';
+import { quick } from '../lib/quick';
+import { useStore } from '../lib/store';
 import { ChampionSheet } from './Codex';
 
-/** Contour organique et déterministe autour d'un centre (îles stylisées, dessin original). */
-function blob(cx: number, cy: number, rx: number, ry: number, seed: number, n = 11): string {
-  const rng = mulberry32(seed);
-  const pts = Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2;
-    const k = 0.78 + rng() * 0.36;
-    return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k];
-  });
-  const mid = (p: number[], q: number[]) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  let d = `M${mid(pts[n - 1], pts[0]).join(',')}`;
-  pts.forEach((p, i) => {
-    const m = mid(p, pts[(i + 1) % n]);
-    d += ` Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)}`;
-  });
-  return `${d} Z`;
-}
-
-interface Zone {
-  region: Region;
-  shapes: [number, number, number, number, number][];
-  label: [number, number];
-}
-
-const ZONES: Zone[] = [
-  { region: 'Freljord', shapes: [[300, 95, 230, 70, 11], [130, 120, 70, 45, 12]], label: [300, 100] },
-  { region: 'Le Néant', shapes: [[640, 60, 70, 30, 21], [560, 575, 55, 22, 22]], label: [640, 64] },
-  { region: 'Demacia', shapes: [[200, 255, 110, 70, 31]], label: [200, 258] },
-  { region: 'Noxus', shapes: [[445, 245, 120, 75, 41]], label: [445, 248] },
-  { region: 'Piltover', shapes: [[505, 355, 42, 22, 51]], label: [505, 358] },
-  { region: 'Zaun', shapes: [[505, 400, 40, 20, 61]], label: [505, 404] },
-  { region: 'Targon', shapes: [[215, 450, 70, 75, 71]], label: [215, 455] },
-  { region: 'Shurima', shapes: [[460, 495, 165, 70, 81]], label: [455, 500] },
-  { region: 'Ixtal', shapes: [[700, 470, 65, 55, 91]], label: [700, 474] },
-  { region: 'Ionia', shapes: [[845, 220, 85, 100, 101], [930, 330, 30, 26, 102]], label: [845, 224] },
-  { region: 'Bilgewater', shapes: [[840, 420, 42, 28, 111], [895, 445, 18, 14, 112]], label: [845, 424] },
-  { region: 'Îles Obscures', shapes: [[925, 530, 50, 34, 121], [870, 565, 20, 14, 122]], label: [920, 534] },
-  { region: 'Bandle', shapes: [[650, 265, 34, 34, 131]], label: [650, 269] },
-];
-
-export function MapPage({ go }: { go: (r: Route) => void }) {
-  const [sel, setSel] = useState<Region>('Noxus');
-  const [hover, setHover] = useState<Region | null>(null);
+export function MapPage() {
+  useStore();
+  const [tab, setTab] = useState<'war' | 'atlas'>('war');
+  const [sel, setSel] = useState<Region | null>(() => ALL_LANDS.find((r) => reachable(r) && stepOf(r) > 0) ?? null);
+  const [siege, setSiege] = useState<Land | null>(null);
   const [sheet, setSheet] = useState<Champion | null>(null);
   const [shown, setShown] = useState<Champion | null>(null);
-  const paths = useMemo(() => ZONES.map((z) => ({ ...z, d: z.shapes.map((s) => blob(...s)) })), []);
-  const champs = CHAMPIONS.filter((c) => c.regions.includes(sel));
-  void go;
-
-  const choose = (r: Region) => {
-    sfx.click();
-    setSel(r);
-  };
+  const n = freed();
+  const state = (r: Land): LandState => (tab === 'atlas' ? 'open' : isFree(r) ? 'free' : reachable(r) ? 'gate' : 'fog');
+  const choose = (r: Region) => (sfx.click(), setSel(r));
+  const champs = sel ? CHAMPIONS.filter((c) => c.regions.includes(sel)) : [];
+  const land = sel && sel !== 'Runeterra' ? sel : null;
+  const hidden = tab === 'war' && land && !isFree(land) && !reachable(land);
 
   return (
-    <section className="relative mx-auto max-w-7xl px-4 pb-24 pt-10">
+    <section className="relative mx-auto max-w-[1400px] px-4 pb-24 pt-10">
       <header className="text-center">
-        <MapIcon className="mx-auto h-8 w-8 text-magic" />
-        <h1 className="hx-title hx-gold-text mt-3 text-4xl font-black sm:text-5xl">{L('Carte de Runeterra', 'Map of Runeterra')}</h1>
-        <p className="mt-2 text-sm text-gold-1/70">{L('Clique sur une région pour découvrir son histoire et ses champions.', 'Click a region to discover its story and champions.')}</p>
-        <Ornament className="my-6" />
+        <h1 className="hx-title hx-gold-text text-4xl font-black sm:text-5xl">{L('Carte de Runeterra', 'Map of Runeterra')}</h1>
+        <p className="mt-3 text-base text-gold-1/80">{tab === 'atlas' ? L('Choisis une région pour lire son histoire et voir ses champions.', 'Pick a region to read its story and see its champions.') : n === 0 ? L('Choisis la région où tout commence, puis libère ses voisines.', 'Choose the region where it all begins, then free its neighbours.') : n === ALL_LANDS.length ? L('Les 13 régions sont libres. Runeterra te doit une fière chandelle.', 'All 13 regions are free. Runeterra owes you one.') : L(`${n} ${n > 1 ? 'régions libres' : 'région libre'} sur 13. Les contours en pointillés t’attendent.`, `${n} of 13 regions free. Dashed outlines are waiting for you.`)}</p>
+        <div className="mx-auto mt-5 inline-flex border border-gold-4" role="tablist">
+          {([['war', L('Conquête', 'Conquest')], ['atlas', 'Atlas']] as const).map(([k, t]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => (sfx.click(), setTab(k))} className={`px-6 py-2.5 text-base font-bold ${tab === k ? 'bg-gold-3 text-void' : 'text-gold-2 hover:text-gold-1'}`} data-testid={`map-tab-${k}`}>{t}</button>)}
+        </div>
+        <Ornament className="my-5" />
       </header>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <div className="hx-panel relative overflow-hidden p-2" data-testid="map">
-          <Corners size={22} />
-          <svg viewBox="0 0 1000 620" className="h-auto w-full" role="img" aria-label={L('Carte stylisée de Runeterra', 'Stylised map of Runeterra')}>
-            <defs>
-              <radialGradient id="sea" cx="50%" cy="45%" r="70%">
-                <stop offset="0" stopColor="rgb(var(--void-teal))" />
-                <stop offset="1" stopColor="rgb(var(--void))" />
-              </radialGradient>
-              <pattern id="waves" width="40" height="20" patternUnits="userSpaceOnUse">
-                <path d="M0 10 Q10 4 20 10 T40 10" fill="none" stroke="rgb(var(--magic) / .08)" />
-              </pattern>
-              <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="rgb(var(--gold-4) / .55)" />
-                <stop offset="1" stopColor="rgb(var(--gold-5) / .7)" />
-              </linearGradient>
-              <filter id="glow">
-                <feGaussianBlur stdDeviation="6" result="b" />
-                <feMerge>
-                  <feMergeNode in="b" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <rect width="1000" height="620" fill="url(#sea)" />
-            <rect width="1000" height="620" fill="url(#waves)" />
-            {/* rose des vents */}
-            <g transform="translate(80 540)" opacity=".5" stroke="rgb(var(--gold-3))" fill="none">
-              <circle r="34" />
-              <circle r="24" strokeDasharray="2 4" />
-              <path d="M0 -44 L6 0 L0 44 L-6 0 Z M-44 0 L0 6 L44 0 L0 -6 Z" fill="rgb(var(--gold-4) / .6)" />
-            </g>
-            {paths.map((z) => {
-              const active = sel === z.region;
-              const hot = hover === z.region;
-              return (
-                <g
-                  key={z.region}
-                  onClick={() => choose(z.region)}
-                  onMouseEnter={() => setHover(z.region)}
-                  onMouseLeave={() => setHover(null)}
-                  className="cursor-pointer"
-                  role="button"
-                  aria-label={tv(z.region)}
-                  tabIndex={0}
-                  onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && choose(z.region)}
-                  data-testid="map-region"
-                >
-                  {z.d.map((d, i) => (
-                    <path
-                      key={i}
-                      d={d}
-                      fill={active ? 'rgb(var(--magic) / .35)' : hot ? 'rgb(var(--gold-3) / .45)' : 'url(#land)'}
-                      stroke={active ? 'rgb(var(--magic))' : 'rgb(var(--gold-3) / .8)'}
-                      strokeWidth={active ? 2.5 : 1.2}
-                      filter={active || hot ? 'url(#glow)' : undefined}
-                      style={{ transition: 'fill .25s, stroke .25s' }}
-                    />
-                  ))}
-                  <text
-                    x={z.label[0]}
-                    y={z.label[1]}
-                    textAnchor="middle"
-                    className="pointer-events-none select-none font-display"
-                    fontSize={z.region === 'Piltover' || z.region === 'Zaun' || z.region === 'Bandle' ? 11 : 15}
-                    fontWeight={700}
-                    letterSpacing="2"
-                    fill={active ? 'rgb(var(--gold-1))' : 'rgb(var(--gold-1) / .8)'}
-                    style={{ textTransform: 'uppercase' }}
-                  >
-                    {tv(z.region)}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
-          <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 pt-2">
-            <span className="flex items-center gap-1.5 text-[11px] text-gold-2/60">
-              <Compass className="h-3.5 w-3.5" /> {L('Carte stylisée, échelle non contractuelle', 'Stylised map, not to scale')}
-            </span>
-            <button onClick={() => choose('Runeterra')} className={`hx-btn-ghost ${sel === 'Runeterra' ? '!border-magic !text-gold-1' : ''}`}>
-              ✦ {L('Entités sans frontières', 'Borderless beings')}
-            </button>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.75fr_1fr]">
+        <div>
+          <div className="relative shadow-gold" data-testid="map"><RuneMap sel={land} onPick={choose} state={state} /></div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            {tab === 'war' ? <Legend /> : <span />}
+            <button onClick={() => choose('Runeterra')} className={`hx-btn-ghost ${sel === 'Runeterra' ? '!border-magic !text-gold-1' : ''}`}>{L('Champions sans région', 'Champions with no region')}</button>
           </div>
         </div>
-
-        <AnimatePresence mode="wait">
-          <motion.div key={sel} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.25 }} className="hx-panel relative overflow-hidden p-5" data-testid="map-panel">
-            <Corners size={18} />
-            {champs[0] && (
-              <div className="absolute inset-x-0 top-0 h-40 opacity-40">
-                <ChampionImage id={champs[0].id} variant="splash" className="h-full w-full" />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-void-3" />
-              </div>
-            )}
-            <div className="relative pt-16">
-              <h2 className="hx-title hx-gold-text text-3xl font-black">{tv(sel)}</h2>
-              <p className="mt-2 text-sm italic text-gold-1/75">{REGION_BLURB[sel]}</p>
-              <p className="mt-4 flex items-center gap-1.5 font-mono text-xs text-gold-2">
-                <Users className="h-3.5 w-3.5 text-magic" /> {champs.length} {L('champions', 'champions')}
-              </p>
-              <div className="mt-3 grid max-h-[360px] grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-5 lg:grid-cols-4">
-                {champs.map((c) => (
-                  <button
-                    key={c.id}
-                    onClick={() => {
-                      sfx.click();
-                      setSheet(c);
-                      setShown(c);
-                    }}
-                    className="group text-center"
-                    title={c.name}
-                  >
-                    <ChampionImage id={c.id} alt={c.name} className="aspect-square w-full border border-gold-4 transition group-hover:border-magic" />
-                    <span className="mt-1 block truncate text-[10px] font-semibold text-gold-2 group-hover:text-gold-1">{c.name}</span>
-                  </button>
-                ))}
+        <div className="hx-panel relative overflow-hidden p-5" data-testid="map-panel">
+          <Corners size={18} />
+          {!sel && <Intro n={n} />}
+          {sel && hidden && <div className="py-8 text-center"><Lock className="mx-auto h-10 w-10 text-gold-3" /><h2 className="hx-title mt-3 text-2xl font-black">{tv(sel)}</h2><p className="mt-3 text-base text-gold-1/80">{L('La brume bloque le passage. Libère d’abord une région voisine :', 'Mist blocks the way. Free a neighbouring region first:')}</p><p className="mt-2 text-base font-semibold text-gold-1">{near(land).map(tv).join(', ')}</p></div>}
+          {sel && !hidden && (
+            <div key={sel}>
+              {champs[0] && <div className="absolute inset-x-0 top-0 h-44 opacity-50"><ChampionImage id={land ? LORD[land].id : champs[0].id} variant="splash" className="h-full w-full" /><div className="absolute inset-0 bg-gradient-to-b from-transparent to-void-3" /></div>}
+              <div className="relative pt-24">
+                <h2 className="hx-title hx-gold-text text-3xl font-black">{tv(sel)}</h2>
+                <p className="mt-2 text-base text-gold-1/85">{REGION_BLURB[sel]}.</p>
+                {land && tab === 'war' && <Front r={land} onSiege={() => (sfx.forge(), setSiege(land))} />}
+                <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-gold-2"><Users className="h-4 w-4 text-magic" /> {champs.length} champions</p>
+                <div className="mt-3 grid max-h-[300px] grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6 lg:grid-cols-4 xl:grid-cols-5">
+                  {champs.map((c) => (
+                    <button key={c.id} onClick={() => (sfx.click(), setSheet(c), setShown(c))} className="group text-center" title={c.name}>
+                      <ChampionImage id={c.id} alt={c.name} className="aspect-square w-full border border-gold-4 transition group-hover:border-magic" />
+                      <span className="mt-1 block truncate text-xs font-semibold text-gold-2 group-hover:text-gold-1">{c.name}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
-          </motion.div>
-        </AnimatePresence>
+          )}
+        </div>
       </div>
-
-      <Modal open={!!sheet} onClose={() => setSheet(null)} wide>
-        {shown && <ChampionSheet key={shown.id} c={shown} />}
-      </Modal>
+      <Modal open={!!sheet} onClose={() => setSheet(null)} wide>{shown && <ChampionSheet key={shown.id} c={shown} />}</Modal>
+      <Modal open={!!siege} onClose={() => setSiege(null)} title={siege ? tv(siege) : ''} wide>{siege && <Siege r={siege} onClose={() => setSiege(null)} />}</Modal>
     </section>
+  );
+}
+function Legend() {
+  return (
+    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-gold-1/80">
+      {[['#c9a35a', L('Libre', 'Free')], ['#35536b', L('À portée', 'Within reach')], ['#1c2f42', L('Dans la brume', 'In the mist')]].map(([c, t]) => <li key={t} className="flex items-center gap-2"><span className="h-3.5 w-3.5 border border-gold-1/60" style={{ background: c }} />{t}</li>)}
+    </ul>
+  );
+}
+function Intro({ n }: { n: number }) {
+  return (
+    <div className="py-4">
+      <h2 className="hx-title text-2xl font-black">{n ? L('Où frapper ?', 'Where next?') : L('Le premier drapeau', 'The first banner')}</h2>
+      <ol className="mt-4 space-y-3 text-base text-gold-1/85">
+        <li>{L('Touche une région entourée de pointillés.', 'Tap a region with a dashed outline.')}</li>
+        <li>{L('Passe trois épreuves sur ses champions, puis affronte son gardien.', 'Pass three trials about its champions, then face its guardian.')}</li>
+        <li>{L('Une région libre ouvre ses voisines et donne un bonus permanent.', 'A freed region opens its neighbours and grants a permanent bonus.')}</li>
+      </ol>
+    </div>
+  );
+}
+/** État du front : épreuves passées, gardien et bonus à gagner. */
+function Front({ r, onSiege }: { r: Land; onSiege: () => void }) {
+  const at = stepOf(r);
+  const free = isFree(r);
+  const lord = CHAMPION_BY_ID[LORD[r].id];
+  return (
+    <div className="mt-4 border border-gold-4 bg-void/60 p-4">
+      {free ? <p className="flex items-center gap-2 text-base font-semibold text-[#6ee7a8]"><Flag className="h-5 w-5" /> {L('Libre depuis le', 'Free since')} {formatDateFr(lands().won[r]!)}</p> : (
+        <ol className="flex items-center" aria-label={L('Avancée', 'Progress')}>
+          {Array.from({ length: STAGES }, (_, i) => <li key={i} className="flex flex-1 items-center"><span className={`hx-diamond flex h-9 w-9 shrink-0 items-center justify-center font-mono text-sm font-bold ${i < at ? 'bg-magic text-void' : i === at ? 'bg-gold-2 text-void' : 'bg-gold-5 text-gold-2'}`}>{i + 1}</span><span className={`h-0.5 flex-1 ${i < at ? 'bg-magic' : 'bg-gold-5'}`} /></li>)}
+          <li><span className={`block border-2 ${at >= STAGES ? 'border-[#ff6a5a] shadow-[0_0_18px_#ff6a5a88]' : 'border-gold-4 opacity-60'}`}><ChampionImage id={lord.id} alt={lord.name} className="h-12 w-12" /></span></li>
+        </ol>
+      )}
+      <p className="mt-3 text-sm text-gold-1/85"><b className="text-gold-2">{free ? L('Bonus actif :', 'Active bonus:') : L('Bonus à gagner :', 'Bonus to win:')}</b> {LORD[r].gift}</p>
+      {!free && <button className={`hx-btn mt-4 w-full ${at >= STAGES ? '!border-[#ff6a5a]' : 'hx-btn-magic'}`} onClick={onSiege} data-testid="siege">{at >= STAGES ? <><Swords className="h-4 w-4" /> {L(`Affronter ${lord.name}`, `Face ${lord.name}`)}</> : <><Shield className="h-4 w-4" /> {L(`Épreuve ${at + 1}`, `Trial ${at + 1}`)}</>}</button>}
+    </div>
+  );
+}
+const NEED = 3;
+const ASKED = 4;
+const FOE = 7;
+/** Épreuve : 3 bonnes réponses sur 4. Gardien : sept coups à porter avant de perdre trois cœurs. */
+function Siege({ r, onClose }: { r: Land; onClose: () => void }) {
+  // Figé à l'ouverture : la progression avance pendant que l'écran de fin est affiché.
+  const [startStep] = useState(() => stepOf(r));
+  const boss = startStep >= STAGES;
+  const lord = CHAMPION_BY_ID[LORD[r].id];
+  const [score, setScore] = useState({ ok: 0, ko: 0 });
+  const [end, setEnd] = useState<'won' | 'lost' | null>(null);
+  const [run, setRun] = useState(0);
+  const pool = useMemo(() => people(r), [r]);
+  const n = score.ok + score.ko;
+  const q = useMemo(() => quick(pool), [pool, n, run]);
+  const answer = (ok: boolean) => {
+    const s = { ok: score.ok + Number(ok), ko: score.ko + Number(!ok) };
+    setScore(s);
+    if (boss ? s.ok >= FOE : s.ok >= NEED) {
+      if (boss) liberate(r); else passStage(r);
+      sfx.victory();
+      setEnd('won');
+    } else if (boss ? s.ko >= 3 : s.ko > ASKED - NEED) (sfx.defeat(), setEnd('lost'));
+    else if (boss && ok) sfx.smite();
+  };
+  if (end)
+    return (
+      <div className="relative overflow-hidden p-8 text-center" data-testid="siege-end" data-won={end === 'won'}>
+        {boss && end === 'won' && <ChampionImage id={lord.id} variant="splash" className="absolute inset-0 opacity-25" />}
+        <div className="relative">
+          <h3 className="hx-title hx-gold-text text-3xl font-black">{end === 'won' ? (boss ? L(`${tv(r)} est libre`, `${tv(r)} is free`) : L('Épreuve réussie', 'Trial passed')) : L('Repoussé', 'Driven back')}</h3>
+          <p className="mx-auto mt-3 max-w-md text-base text-gold-1/85">{end === 'won' ? (boss ? `${LORD[r].gift} ${L('Tu gagnes aussi 250 essence et un coffre.', 'You also earn 250 essence and a chest.')}` : startStep + 1 >= STAGES ? L(`${lord.name} t’attend de pied ferme. +30 essence.`, `${lord.name} is waiting for you. +30 essence.`) : L('Le front avance. +30 essence.', 'The front moves forward. +30 essence.')) : boss ? L(`Il lui restait ${FOE - score.ok} ${FOE - score.ok > 1 ? 'coups' : 'coup'} à encaisser. Retente ta chance.`, `${FOE - score.ok} more ${FOE - score.ok > 1 ? 'hits' : 'hit'} would have done it. Try again.`) : L('Il fallait 3 bonnes réponses sur 4. Rien n’est perdu, recommence.', 'You needed 3 right answers out of 4. Nothing is lost, try again.')}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {end === 'lost' && <button className="hx-btn hx-btn-magic" onClick={() => (setScore({ ok: 0, ko: 0 }), setEnd(null), setRun(run + 1))} data-testid="siege-again">{L('Recommencer', 'Try again')}</button>}
+            <button className="hx-btn" onClick={onClose} data-testid="siege-close">{L('Voir la carte', 'See the map')}</button>
+          </div>
+        </div>
+      </div>
+    );
+  return (
+    <div className="p-5 sm:p-6">
+      {boss ? (
+        <div className="relative mb-5 h-36 overflow-hidden border border-[#ff6a5a]/70">
+          <ChampionImage id={lord.id} variant="splash" eager className="h-full w-full" imgClassName="object-[50%_22%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent" />
+          <div className="absolute inset-x-4 bottom-3"><div className="flex items-end justify-between"><b className="font-display text-xl text-gold-1">{lord.name}</b><span className="flex gap-1">{[0, 1, 2].map((i) => <Heart key={i} className={`h-6 w-6 ${i < 3 - score.ko ? 'fill-[#ff5a5a] text-[#ff5a5a]' : 'text-gold-4'}`} />)}</span></div><div className="mt-2 h-3 border border-gold-4 bg-void"><motion.div className="h-full bg-gradient-to-r from-[#ff3d3d] to-[#ff9d5a]" initial={false} animate={{ width: `${((FOE - score.ok) / FOE) * 100}%` }} /></div></div>
+        </div>
+      ) : (
+        <div className="mb-4 flex items-center justify-between"><p className="font-display text-lg font-bold text-gold-2">{L(`Épreuve ${startStep + 1} sur ${STAGES}`, `Trial ${startStep + 1} of ${STAGES}`)}</p><p className="font-mono text-base text-gold-1">{score.ok}/{NEED}</p></div>
+      )}
+      <AnimatePresence mode="wait"><motion.div key={`${run}-${n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}><QuickCard q={q} onDone={answer} /></motion.div></AnimatePresence>
+    </div>
   );
 }

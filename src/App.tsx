@@ -8,6 +8,8 @@ import { EasterEggs, HextechBurst } from './components/EasterEggs';
 import { Navbar } from './components/Navbar';
 import { Particles } from './components/Particles';
 import { StatsModal } from './components/StatsModal';
+import { SeasonDecor } from './components/Extras';
+import { LiveToast } from './components/LiveToast';
 import { Tutorial } from './components/Tutorial';
 import { modeByRoute } from './data/modes';
 import { useRoute, type RouteState } from './hooks/useRoute';
@@ -17,6 +19,10 @@ import { setPlayDate } from './lib/random';
 import { useTheme } from './lib/theme';
 import { AbilityMode } from './modes/AbilityMode';
 import { Album } from './modes/Album';
+import { ArenaPage } from './modes/ArenaPage';
+import { CardsPage } from './modes/CardsPage';
+import { GhostPage } from './modes/GhostPage';
+import { LeaguePage } from './modes/LeaguePage';
 import { Archive } from './modes/Archive';
 import { ChronoMode } from './modes/ChronoMode';
 import { ClassicMode } from './modes/ClassicMode';
@@ -98,6 +104,14 @@ function Page({ rs, go, onTutorial }: { rs: RouteState; go: (r: RouteState['rout
       return <SmiteMode meta={meta!} />;
     case 'sbires':
       return <MinionMode meta={meta!} />;
+    case 'arene':
+      return <ArenaPage meta={meta!} go={go} />;
+    case 'course':
+      return <GhostPage meta={meta!} />;
+    case 'ligue':
+      return <LeaguePage go={go} />;
+    case 'cartes':
+      return <CardsPage go={go} />;
     case 'fonderie':
       return <Foundry />;
     case 'codex':
@@ -111,7 +125,7 @@ function Page({ rs, go, onTutorial }: { rs: RouteState; go: (r: RouteState['rout
     case 'boutique':
       return <Shop />;
     case 'carte':
-      return <MapPage go={go} />;
+      return <MapPage />;
     default:
       return <Home go={go} onTutorial={onTutorial} />;
   }
@@ -129,6 +143,7 @@ export default function App() {
     <div className="relative min-h-screen overflow-x-hidden">
       <GeoBackdrop />
       <Particles key={theme} />
+      <SeasonDecor />
       <Navbar route={rs.route} go={go} onStats={() => setStats(true)} onLogoBurst={() => setBurst((b) => b + 1)} />
       <main className="relative z-10">
         <AnimatePresence mode="wait">
@@ -158,6 +173,7 @@ export default function App() {
       <StatsModal open={stats} onClose={() => setStats(false)} />
       <Tutorial open={tutorial} onClose={() => setTutorial(false)} />
       <AchievementToast />
+      <LiveToast />
       <CursorTrail />
       <EasterEggs />
       <HextechBurst trigger={burst} />

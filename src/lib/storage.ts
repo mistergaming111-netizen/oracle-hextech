@@ -139,6 +139,13 @@ export function recordResult(input: ResultInput) {
   save(s);
   trackGame(r);
   checkAchievements(r, s);
+  resultListeners.forEach((l) => l(r));
+}
+
+const resultListeners = new Set<(r: ResultInput) => void>();
+/** Appelé après chaque partie enregistrée. */
+export function onResult(l: (r: ResultInput) => void) {
+  resultListeners.add(l);
 }
 
 /** Ensemble persistant de valeurs (champions trouvés, jours joués). */

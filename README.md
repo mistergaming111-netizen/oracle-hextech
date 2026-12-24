@@ -1,6 +1,6 @@
 # Oracle Hextech — Archives de Runeterra
 
-Suite de 23 mini-jeux autour de *League of Legends*, en français et en anglais, avec une direction artistique **Hextech** (or, cyan arcanique, ornements art déco).
+Suite de 25 mini-jeux autour de *League of Legends*, en français et en anglais, avec une direction artistique **Hextech** (or, cyan arcanique, ornements art déco).
 
 > Projet fan non officiel, non affilié à Riot Games.
 
@@ -41,6 +41,8 @@ Suite de 23 mini-jeux autour de *League of Legends*, en français et en anglais,
 | **Survie** | 60 secondes pour enchaîner les champions, combo jusqu'à ×4. |
 | **Châtiment** | Frappe le dragon sous les 900 PV, avant le jungler adverse. |
 | **Dernier coup** | 45 secondes pour achever la vague au bon moment. |
+| **Arène** | Cinq cartes de champions contre cinq, combat automatique et adversaires de plus en plus forts. |
+| **Course au fantôme** | Douze questions éclair contre ton propre record, rejoué à côté de toi. |
 | **Duel canapé** | Deux joueurs sur le même écran, tour par tour. |
 | **Défi entre amis** | Choisis un champion et envoie un lien secret (le nom est chiffré dans le lien). |
 
@@ -49,12 +51,16 @@ Les modes de devinette et de quiz ont un **Mode Jour** (même défi pour tous, r
 ## Et aussi
 
 - **Profil d'invocateur** : pseudo, icône choisie parmi les champions trouvés, niveau, bordure et titre.
+- **Conquête de Runeterra** : treize régions à libérer, trois épreuves puis un gardien, avec un bonus permanent à chaque victoire.
+- **Ligue** : dix rangs de Fer à Challenger, placements, matchs de promotion et saisons d'un mois.
+- **Cartes** : une carte par champion, paquets, trois raretés et fusion des doubles jusqu'à cinq étoiles.
+- **Événements de saison**, **roue du jour** (un tour gratuit, chances affichées), série de victoires et flamme quotidienne.
 - **La Fonderie** : cristaux à faire pousser, missions pour les champions trouvés, trois contrats par jour, cadeau quotidien, passe mensuel gratuit et maîtrise des champions.
 - **Coffres Hextech** : un coffre gratuit par jour, d'autres en bonus (essence bleue ou cosmétiques).
 - **Boutique** : coffres, surcharge, cristaux, 10 thèmes visuels, éclats de victoire, traînées, bordures, bannières et titres, achetés avec l'essence gagnée en jouant. Aucun paiement réel.
 - **Défi de la semaine** : une région à l'honneur chaque semaine.
 - **Album** de collection, **Codex** des 169 champions et **Carte de Runeterra** interactive.
-- **Statistiques** avec graphiques, 72 succès (dont quelques secrets), historique, tutoriel interactif.
+- **Statistiques** avec graphiques, 92 succès (dont quelques secrets), historique, tutoriel interactif.
 - Pupitre de sons : effets, quatre morceaux originaux et une ambiance de machinerie, entièrement synthétisés en Web Audio.
 - **Sauvegarde** dans un fichier, à recharger sur un autre appareil.
 

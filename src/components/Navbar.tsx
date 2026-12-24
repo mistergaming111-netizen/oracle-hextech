@@ -9,6 +9,9 @@ import { humWanted, startHum } from '../lib/hum';
 import { useMixer } from '../lib/mixer';
 import { musicWanted, startMusic } from '../lib/music';
 import { foundryNews, useFoundry } from '../lib/foundry';
+import { merges, packsReady } from '../lib/cards';
+import { league } from '../lib/ranked';
+import { useStore } from '../lib/store';
 import { portalUrl } from '../lib/portal';
 import { useProfile } from '../lib/profile';
 import { isDailyDone } from '../lib/storage';
@@ -22,12 +25,13 @@ interface Props {
   onLogoBurst: () => void;
 }
 
-const NAV_PAGES: Route[] = ['fonderie', 'codex', 'carte', 'album', 'boutique'];
+const NAV_PAGES: Route[] = ['ligue', 'carte', 'cartes', 'fonderie', 'codex', 'boutique'];
 
 export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
   const { muted } = useMixer();
   const [sound, setSound] = useState(false);
   useFoundry();
+  useStore();
   const news = foundryNews();
   const { profile, level, essence } = useProfile();
   const [open, setOpen] = useState(false);
@@ -87,7 +91,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
           </span>
         </button>
 
-        <nav className="mx-auto hidden items-center lg:flex" aria-label={L('Navigation principale', 'Main navigation')}>
+        <nav className="mx-auto hidden items-center xl:flex" aria-label={L('Navigation principale', 'Main navigation')}>
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => {
@@ -150,14 +154,14 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
               >
                 <Icon className={`h-3.5 w-3.5 ${active ? 'text-magic' : ''}`} />
                 {p.name}
-                {p.route === 'fonderie' && news > 0 && <span className="hx-diamond h-2.5 w-2.5 bg-magic" title={L('Du nouveau à la Fonderie', 'News at the Foundry')} />}
+                {((p.route === 'fonderie' && news > 0) || (p.route === 'cartes' && (packsReady() > 0 || merges() > 0)) || (p.route === 'ligue' && league().gift)) && <span className="hx-diamond h-2.5 w-2.5 bg-magic" title={L('Quelque chose t’attend', 'Something is waiting for you')} />}
                 {active && <motion.span layoutId="nav-active" className="absolute inset-x-2 -bottom-[13px] h-0.5 bg-gradient-to-r from-gold-4 via-gold-1 to-gold-4" />}
               </button>
             );
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2 lg:ml-0">
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2 xl:ml-0">
           <button
             onClick={() => nav('profil')}
             className={`group flex items-center gap-2 border bg-void-3/70 py-1 pl-1 pr-2.5 transition ${route === 'profil' ? 'border-magic/70' : 'border-gold-4/60 hover:border-gold-2'}`}
@@ -203,7 +207,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
           <a href={portalUrl()} className="hidden border border-gold-4/60 p-2 text-gold-2 transition hover:border-gold-2 hover:text-gold-1 sm:block" aria-label={L('Retour au portail des jeux', 'Back to the games portal')} title={L('Portail des jeux', 'Games portal')} data-testid="portal-link">
             <Gamepad2 className="h-4 w-4" />
           </a>
-          <button onClick={() => setOpen((o) => !o)} className="border border-gold-4/60 p-2 text-gold-2 lg:hidden" aria-label="Menu" aria-expanded={open} data-testid="burger">
+          <button onClick={() => setOpen((o) => !o)} className="border border-gold-4/60 p-2 text-gold-2 xl:hidden" aria-label="Menu" aria-expanded={open} data-testid="burger">
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
@@ -215,7 +219,7 @@ export function Navbar({ route, go, onStats, onLogoBurst }: Props) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gold-4/40 bg-void/95 lg:hidden"
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gold-4/40 bg-void/95 xl:hidden"
           >
             <div className="space-y-4 p-3">
               {CATEGORIES.map((cat) => (

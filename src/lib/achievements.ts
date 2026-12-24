@@ -1,4 +1,4 @@
-import { getLang } from './i18n';
+import { getLang, L } from './i18n';
 export interface Achievement {
   id: string;
   name: string;
@@ -81,6 +81,26 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'mixer', name: 'Ingénieur du son', description: 'Régler un volume.', icon: '🎚️' },
   { id: 'backup', name: 'Copie de sûreté', description: 'Enregistrer une sauvegarde.', icon: '💾' },
   { id: 'giveup', name: 'Repli stratégique', description: 'Abandonner une partie. Ça arrive aux meilleurs.', icon: '🚩' },
+  { id: 'land_1', name: L('Première terre libre', 'First free land'), description: L('Libérer une région de Runeterra.', 'Free a region of Runeterra.'), icon: '🚩' },
+  { id: 'land_6', name: L('Cartographe armé', 'Armed cartographer'), description: L('Libérer 6 régions.', 'Free 6 regions.'), icon: '🗺️' },
+  { id: 'land_all', name: L('Runeterra unie', 'Runeterra united'), description: L('Libérer les 13 régions.', 'Free all 13 regions.'), icon: '🌍' },
+  { id: 'rank_gold', name: L('Fini le bois', 'Out of the woods'), description: L('Atteindre l’Or en ligue.', 'Reach Gold in the league.'), icon: '🥇' },
+  { id: 'rank_diamond', name: L('Taille parfaite', 'Perfect cut'), description: L('Atteindre le Diamant en ligue.', 'Reach Diamond in the league.'), icon: '💠' },
+  { id: 'rank_top', name: L('Tout en haut', 'Top of the ladder'), description: L('Atteindre Challenger en ligue.', 'Reach Challenger in the league.'), icon: '👑' },
+  { id: 'card_30', name: L('Classeur entamé', 'Binder started'), description: L('Posséder 30 cartes différentes.', 'Own 30 different cards.'), icon: '🃏' },
+  { id: 'card_100', name: L('Collection sérieuse', 'Serious collection'), description: L('Posséder 100 cartes différentes.', 'Own 100 different cards.'), icon: '🗃️' },
+  { id: 'card_all', name: L('Sans un trou', 'No gaps'), description: L('Posséder toutes les cartes.', 'Own every card.'), icon: '📚' },
+  { id: 'card_merge', name: L('Deux font mieux', 'Better together'), description: L('Fusionner une carte.', 'Merge a card.'), icon: '⭐' },
+  { id: 'card_5', name: L('Cinq étoiles', 'Five stars'), description: L('Porter une carte à 5 étoiles.', 'Bring a card to 5 stars.'), icon: '🌟' },
+  { id: 'arena_5', name: L('Équipe soudée', 'Tight-knit team'), description: L('Battre le 5e adversaire de l’arène.', 'Beat the 5th arena opponent.'), icon: '⚔️' },
+  { id: 'arena_20', name: L('Vestiaire redouté', 'Feared line-up'), description: L('Battre le 20e adversaire de l’arène.', 'Beat the 20th arena opponent.'), icon: '🏟️' },
+  { id: 'ghost_1', name: L('Dans le rétroviseur', 'In the mirror'), description: L('Battre ton fantôme.', 'Beat your ghost.'), icon: '👻' },
+  { id: 'wheel_jackpot', name: L('La bonne case', 'The right slice'), description: L('Tomber sur le gros lot de la roue.', 'Hit the wheel jackpot.'), icon: '🎡' },
+  { id: 'combo_5', name: L('Cinq d’affilée', 'Five in a row'), description: L('Gagner 5 parties de suite, tous modes confondus.', 'Win 5 games in a row across all modes.'), icon: '🔥' },
+  { id: 'combo_10', name: L('Personne ne m’arrête', 'Nobody stops me'), description: L('Gagner 10 parties de suite, tous modes confondus.', 'Win 10 games in a row across all modes.'), icon: '🌋' },
+  { id: 'flame_7', name: L('Une semaine allumée', 'A week alight'), description: L('Jouer 7 jours de suite.', 'Play 7 days in a row.'), icon: '🕯️' },
+  { id: 'flame_30', name: L('Feu éternel', 'Eternal fire'), description: L('Jouer 30 jours de suite.', 'Play 30 days in a row.'), icon: '🏮' },
+  { id: 'season_full', name: L('Esprit de saison', 'Season spirit'), description: L('Obtenir tous les cadeaux d’un événement.', 'Claim every gift of an event.'), icon: '🎁' },
 ];
 
 /** Textes anglais des succès. */

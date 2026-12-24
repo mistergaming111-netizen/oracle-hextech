@@ -4,6 +4,7 @@ import { useMemo, type MouseEvent } from 'react';
 import { ChampionImage } from '../components/ChampionImage';
 import { ChestOpener } from '../components/ChestOpener';
 import { Corners, Ornament } from '../components/Deco';
+import { Extras } from '../components/Extras';
 import { FoundryBand } from '../components/FoundryBand';
 import { WeeklyCard } from '../components/WeeklyCard';
 import { CHAMPIONS } from '../data/champions';
@@ -74,6 +75,8 @@ export function Home({ go, onTutorial }: { go: (r: Route) => void; onTutorial: (
 
         <HexOrbit champions={orbit.map((c) => c.id)} />
       </section>
+
+      <section className="relative mx-auto max-w-7xl px-4 pb-4"><Extras go={go} /></section>
 
       {/* FONDERIE, SEMAINE ET COFFRE */}
       <section className="relative mx-auto grid grid-cols-1 max-w-7xl gap-4 px-4 pb-14 md:grid-cols-[1.6fr_1fr]">

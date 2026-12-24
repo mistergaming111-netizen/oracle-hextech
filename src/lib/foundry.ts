@@ -3,6 +3,7 @@ import { CHAMPION_BY_ID } from '../data/champions';
 import type { Position, Region } from '../data/types';
 import { unlock } from './achievements';
 import { giveBonusChest } from './bonus';
+import { isFree } from './conquest';
 import { L } from './i18n';
 import { gainEssence, grant, onProfileChange, spendEssence } from './profile';
 import { hashString, mulberry32, shuffle, todayKey } from './random';
@@ -96,7 +97,7 @@ export function fill(i: number, id: string): boolean {
   const inBag = g.bag[id] ?? 0;
   if (!inBag && !spendEssence(oreById(id).price)) return false;
   const next = [...g.vats];
-  next[i] = { ore: id, ready: Date.now() + oreById(id).minutes * 60_000, tuned: false };
+  next[i] = { ore: id, ready: Date.now() + oreById(id).minutes * 60_000 * (isFree('Piltover') ? 0.85 : 1), tuned: false };
   write(VATS, { ...g, vats: next, bag: { ...g.bag, [id]: Math.max(0, inBag - 1) } });
   return true;
 }
@@ -118,7 +119,7 @@ export function empty(i: number): number {
   const done = g.done + 1;
   write(VATS, { ...g, vats: next, done });
   // Une fournée sur cinq est exceptionnellement pure.
-  const n = Math.round(oreById(p.ore).gives * (Math.random() < 0.2 ? 1.5 : 1));
+  const n = Math.round(oreById(p.ore).gives * (Math.random() < (isFree('Zaun') ? 0.34 : 0.2) ? 1.5 : 1));
   gainEssence(n);
   unlock('forge_first');
   if (done >= 50) unlock('forge_50');
@@ -160,7 +161,7 @@ export const affinity = (champ: string, id: string) => {
   const m = MISSIONS.find((x) => x.id === id)!;
   return c ? Number(c.regions.includes(m.region)) + Number(c.positions.includes(m.role)) : 0;
 };
-export const missionGain = (team: string[], id: string, hours: number) => Math.round(MISSION_BASE[hours] * (0.4 + team.length * 0.2) * (1 + team.reduce((n, c) => n + affinity(c, id), 0) * 0.15));
+export const missionGain = (team: string[], id: string, hours: number) => Math.round(MISSION_BASE[hours] * (0.4 + team.length * 0.2) * (1 + team.reduce((n, c) => n + affinity(c, id), 0) * 0.15) * (isFree('Freljord') ? 1.2 : 1));
 export function sendMission(id: string, team: string[], hours: number) {
   write(MISSION, { now: { id, team, hours, back: Date.now() + hours * 3_600_000 } });
 }
@@ -218,7 +219,7 @@ const contractDefs = () => shuffle(CONTRACTS, mulberry32(hashString(`contrats-${
 const contractState = () => read<ContractState>(cKey(), { progress: [0, 0, 0], claimed: [false, false, false] });
 export const contracts = () => {
   const s = contractState();
-  return contractDefs().map((q, i) => ({ ...q, done: Math.min(q.goal, s.progress[i]), claimed: s.claimed[i] }));
+  return contractDefs().map((q, i) => ({ ...q, reward: Math.round(q.reward * (isFree('Shurima') ? 1.25 : 1)), done: Math.min(q.goal, s.progress[i]), claimed: s.claimed[i] }));
 };
 /** Récompense d'un contrat. Les trois réunis offrent un coffre. */
 export function claimContract(i: number): boolean {

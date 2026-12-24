@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { L } from '../lib/i18n';
 import { Corners } from './Deco';
 
 interface Props {
@@ -44,23 +45,26 @@ export function Modal({ open, onClose, title, children, wide }: Props) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-            className={`hx-panel relative max-h-[92vh] w-full overflow-y-auto ${wide ? 'max-w-4xl' : 'max-w-lg'}`}
+            className={`hx-panel relative w-full ${wide ? 'max-w-4xl' : 'max-w-lg'}`}
           >
             <Corners />
+            {/* Le défilement est à l'intérieur : les coins débordent d'un pixel et créaient des barres. */}
+            <div className="max-h-[92vh] overflow-y-auto overflow-x-hidden">
             {title && (
               <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gold-4/50 bg-void-3/95 px-5 py-4 backdrop-blur">
                 <h2 className="hx-title text-lg font-bold">{title}</h2>
-                <button onClick={onClose} className="text-gold-2 transition hover:rotate-90 hover:text-gold-1" aria-label="Fermer">
+                <button onClick={onClose} className="text-gold-2 transition hover:rotate-90 hover:text-gold-1" aria-label={L('Fermer', 'Close')}>
                   <X className="h-5 w-5" />
                 </button>
               </div>
             )}
             {!title && (
-              <button onClick={onClose} className="absolute right-3 top-3 z-20 bg-void/70 p-1.5 text-gold-2 transition hover:text-gold-1" aria-label="Fermer">
+              <button onClick={onClose} className="absolute right-3 top-3 z-20 bg-void/70 p-1.5 text-gold-2 transition hover:text-gold-1" aria-label={L('Fermer', 'Close')}>
                 <X className="h-5 w-5" />
               </button>
             )}
             {children}
+            </div>
           </motion.div>
         </motion.div>
       )}
