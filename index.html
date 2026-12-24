@@ -4,16 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#010a13" />
-    <meta name="description" content="Oracle Hextech — 23 mini-jeux gratuits sur les champions de League of Legends : attributs, répliques, splash arts, runes, recettes, réflexes et quiz." />
+    <meta name="description" content="Oracle Hextech : 25 jeux gratuits pour deviner les champions de League of Legends. Répliques, runes, illustrations, objets, avec une conquête et de nouveaux défis chaque jour." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <title>Oracle Hextech</title>
+    <link rel="apple-touch-icon" href="./icone.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Oracle Hextech" />
+    <meta property="og:description" content="Oracle Hextech : 25 jeux gratuits pour deviner les champions de League of Legends. Répliques, runes, illustrations, objets, avec une conquête et de nouveaux défis chaque jour." />
+    <meta property="og:url" content="%VITE_SITE%" />
+    <meta property="og:image" content="%VITE_SITE%partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html { background: #010a13; }
+      .boot { display: grid; place-content: center; justify-items: center; gap: 1.4rem; min-height: 100vh; min-height: 100svh; margin: 0; color: #f0e6d2; font: 700 clamp(1.8rem,7vw,3rem) Cinzel,serif; }
+      .boot i { width: 9rem; height: 5px; background: linear-gradient(#c89b3c 0 0) 0 0 / 35% 100% no-repeat; animation: boot 1s ease-in-out infinite alternate; }
+      @keyframes boot { to { background-position: 100% 0; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot">Oracle Hextech<i></i></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

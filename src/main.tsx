@@ -5,7 +5,10 @@ import './index.css';
 import { getLang } from './lib/i18n';
 import { startLive } from './lib/live';
 import { applyTheme } from './lib/theme';
+import { healStale, warm } from './lib/page';
 
+healStale('hx:heal');
+warm();
 applyTheme();
 startLive();
 

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { AchievementToast } from './components/AchievementToast';
 import { CursorTrail } from './components/CursorTrail';
 import { GeoBackdrop } from './components/Deco';
@@ -17,41 +17,43 @@ import { L } from './lib/i18n';
 import { portalUrl } from './lib/portal';
 import { setPlayDate } from './lib/random';
 import { useTheme } from './lib/theme';
-import { AbilityMode } from './modes/AbilityMode';
-import { Album } from './modes/Album';
-import { ArenaPage } from './modes/ArenaPage';
-import { CardsPage } from './modes/CardsPage';
-import { GhostPage } from './modes/GhostPage';
-import { LeaguePage } from './modes/LeaguePage';
-import { Archive } from './modes/Archive';
-import { ChronoMode } from './modes/ChronoMode';
-import { ClassicMode } from './modes/ClassicMode';
-import { Codex } from './modes/Codex';
-import { Foundry } from './modes/Foundry';
-import { GridMode } from './modes/GridMode';
-import { MemoryMode } from './modes/MemoryMode';
-import { MinionMode } from './modes/MinionMode';
-import { OddMode } from './modes/OddMode';
-import { PriceMode } from './modes/PriceMode';
-import { RecipeMode } from './modes/RecipeMode';
-import { RunesMode } from './modes/RunesMode';
-import { SmiteMode } from './modes/SmiteMode';
-import { DuelMode } from './modes/DuelMode';
-import { EmojiMode } from './modes/EmojiMode';
-import { FriendChallenge } from './modes/FriendChallenge';
 import { Home } from './modes/Home';
-import { ItemMode } from './modes/ItemMode';
-import { LiarMode } from './modes/LiarMode';
-import { LoreMode } from './modes/LoreMode';
-import { MapPage } from './modes/MapPage';
-import { PixelMode } from './modes/PixelMode';
-import { ProfilePage } from './modes/ProfilePage';
-import { QuoteMode } from './modes/QuoteMode';
-import { RushMode } from './modes/RushMode';
-import { Shop } from './modes/Shop';
-import { SilhouetteMode } from './modes/SilhouetteMode';
-import { SkinMode } from './modes/SkinMode';
-import { SplashMode } from './modes/SplashMode';
+import { page } from './lib/page';
+
+const AbilityMode = page(() => import('./modes/AbilityMode'), 'AbilityMode');
+const Album = page(() => import('./modes/Album'), 'Album');
+const ArenaPage = page(() => import('./modes/ArenaPage'), 'ArenaPage');
+const CardsPage = page(() => import('./modes/CardsPage'), 'CardsPage');
+const GhostPage = page(() => import('./modes/GhostPage'), 'GhostPage');
+const LeaguePage = page(() => import('./modes/LeaguePage'), 'LeaguePage');
+const Archive = page(() => import('./modes/Archive'), 'Archive');
+const ChronoMode = page(() => import('./modes/ChronoMode'), 'ChronoMode');
+const ClassicMode = page(() => import('./modes/ClassicMode'), 'ClassicMode');
+const Codex = page(() => import('./modes/Codex'), 'Codex');
+const Foundry = page(() => import('./modes/Foundry'), 'Foundry');
+const GridMode = page(() => import('./modes/GridMode'), 'GridMode');
+const MemoryMode = page(() => import('./modes/MemoryMode'), 'MemoryMode');
+const MinionMode = page(() => import('./modes/MinionMode'), 'MinionMode');
+const OddMode = page(() => import('./modes/OddMode'), 'OddMode');
+const PriceMode = page(() => import('./modes/PriceMode'), 'PriceMode');
+const RecipeMode = page(() => import('./modes/RecipeMode'), 'RecipeMode');
+const RunesMode = page(() => import('./modes/RunesMode'), 'RunesMode');
+const SmiteMode = page(() => import('./modes/SmiteMode'), 'SmiteMode');
+const DuelMode = page(() => import('./modes/DuelMode'), 'DuelMode');
+const EmojiMode = page(() => import('./modes/EmojiMode'), 'EmojiMode');
+const FriendChallenge = page(() => import('./modes/FriendChallenge'), 'FriendChallenge');
+const ItemMode = page(() => import('./modes/ItemMode'), 'ItemMode');
+const LiarMode = page(() => import('./modes/LiarMode'), 'LiarMode');
+const LoreMode = page(() => import('./modes/LoreMode'), 'LoreMode');
+const MapPage = page(() => import('./modes/MapPage'), 'MapPage');
+const PixelMode = page(() => import('./modes/PixelMode'), 'PixelMode');
+const ProfilePage = page(() => import('./modes/ProfilePage'), 'ProfilePage');
+const QuoteMode = page(() => import('./modes/QuoteMode'), 'QuoteMode');
+const RushMode = page(() => import('./modes/RushMode'), 'RushMode');
+const Shop = page(() => import('./modes/Shop'), 'Shop');
+const SilhouetteMode = page(() => import('./modes/SilhouetteMode'), 'SilhouetteMode');
+const SkinMode = page(() => import('./modes/SkinMode'), 'SkinMode');
+const SplashMode = page(() => import('./modes/SplashMode'), 'SplashMode');
 
 function Page({ rs, go, onTutorial }: { rs: RouteState; go: (r: RouteState['route'], extra?: string) => void; onTutorial: () => void }) {
   const meta = modeByRoute(rs.route);
@@ -157,7 +159,9 @@ export default function App() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             <ErrorBoundary>
-              <Page rs={rs} go={go} onTutorial={() => setTutorial(true)} />
+              <Suspense fallback={<div className="min-h-[80vh]" />}>
+                <Page rs={rs} go={go} onTutorial={() => setTutorial(true)} />
+              </Suspense>
             </ErrorBoundary>
           </motion.div>
         </AnimatePresence>
