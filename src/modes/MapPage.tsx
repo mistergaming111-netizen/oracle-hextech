@@ -83,7 +83,7 @@ export function MapPage() {
 function Legend() {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-gold-1/80">
-      {[['#c9a35a', L('Libre', 'Free')], ['#35536b', L('À portée', 'Within reach')], ['#1c2f42', L('Dans la brume', 'In the mist')]].map(([c, t]) => <li key={t} className="flex items-center gap-2"><span className="h-3.5 w-3.5 border border-gold-1/60" style={{ background: c }} />{t}</li>)}
+      {[['border border-[#7ff0c0] bg-[#7d9a2c]', L('Libre', 'Free')], ['border-2 border-dashed border-[#ffe9b0] bg-[#3d5a4a]', L('À portée', 'Within reach')], ['border border-[#8fa3b8] bg-[#66788a]', L('Dans la brume', 'In the mist')]].map(([c, t]) => <li key={t} className="flex items-center gap-2"><span className={`h-4 w-4 ${c}`} />{t}</li>)}
     </ul>
   );
 }

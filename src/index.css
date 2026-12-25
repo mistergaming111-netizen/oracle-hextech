@@ -141,11 +141,6 @@
 .hx-range::-moz-range-thumb { width: 15px; height: 15px; border-radius: 0; transform: rotate(45deg); background: rgb(var(--magic)); border: 3px solid rgb(var(--gold-1)); }
 
 /* ---------- Carte de Runeterra ---------- */
-.rm-edge { opacity: 0; transition: opacity .2s; }
-.rm-land:hover .rm-edge, .rm-land:focus-visible .rm-edge { opacity: .85; }
-.rm-edge.rm-on { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
-.rm-edge.rm-gate { opacity: .55; stroke-dasharray: 7 7; animation: rm-march 1.6s linear infinite; }
-@keyframes rm-march { to { stroke-dashoffset: -14; } }
 
 /* ---------- Cartes, arène, saison ---------- */
 .hx-card-0 { background: linear-gradient(160deg, #a9bccb, #3d5468 60%, #8ea4b5); }
@@ -168,3 +163,14 @@
 .hx-frame-spring { background: conic-gradient(#ff9ccb, #fff0f7, #ff9ccb, #9be08a, #ff9ccb, #fff0f7, #ff9ccb); box-shadow: 0 0 14px -2px #ff9ccb; }
 .hx-frame-summer { background: linear-gradient(160deg, #ffe6a3, #3cc9d6 45%, #0d6f86); box-shadow: 0 0 14px -2px #6fe6f0; }
 .hx-frame-fright { background: conic-gradient(#ff8a2b, #3a1d4d, #ff8a2b, #3a1d4d, #ff8a2b); box-shadow: 0 0 16px -2px #ff8a2b; }
+
+/* Carte de Runeterra */
+.rm-veil { transition: opacity .8s; }
+.rm-edge { opacity: 0; transition: opacity .2s; }
+.rm-land:hover .rm-edge { opacity: .8; }
+.rm-edge.rm-gate { opacity: .8; stroke-dasharray: 7 6; animation: rm-march 1.6s linear infinite; }
+.rm-edge.rm-on { opacity: 1; }
+.rm-ring { opacity: 0; transition: opacity .2s; }
+.rm-seal:hover .rm-ring, .rm-seal:focus-visible .rm-ring { opacity: .6; }
+.rm-ring.rm-on { opacity: 1; }
+@keyframes rm-march { to { stroke-dashoffset: -13; } }
