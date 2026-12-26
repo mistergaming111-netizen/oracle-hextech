@@ -29,7 +29,7 @@ export function Suite() {
           {m.name}{todo(m) && <span className="font-normal opacity-80"> ({L('défi', 'daily')})</span>}
         </button>
       ))}
-      {leg && <a href={leg.url} className="basis-full text-center text-base font-bold text-magic underline underline-offset-4 hover:text-gold-1" data-testid="quad">{L(`Quadruplé du jour, ${leg.done} sur 4 : ${leg.name}, dans ${leg.game}`, `Today’s grand slam, ${leg.done} of 4: ${leg.name}, in ${leg.game}`)}</a>}
+      {leg && <a href={leg.url} className="basis-full text-center text-base font-bold text-magic underline underline-offset-4 hover:text-gold-1" data-testid="quad">{L(`Triplé du jour, ${leg.done} sur 3 : ${leg.name}, dans ${leg.game}`, `Today’s hat-trick, ${leg.done} of 3: ${leg.name}, in ${leg.game}`)}</a>}
     </div>
   );
 }
