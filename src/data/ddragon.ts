@@ -1,8 +1,8 @@
-/* Fichier généré par scripts/fetch-ddragon.mjs depuis Data Dragon 14.24.1 (fr_FR). Ne pas éditer à la main. */
+/* Fichier généré par scripts/fetch-ddragon.mjs depuis Data Dragon 16.24.1 (fr_FR). Ne pas éditer à la main. */
 export interface DDSpell { name: string; description: string; image: string }
 export interface DDChampion { id: string; name: string; title: string; partype: string; range: number; blurb: string; passive: DDSpell; spells: DDSpell[]; skins: { num: number; name: string }[] }
 
-export const DD_VERSION = '14.24.1';
+export const DD_VERSION = '16.24.1';
 
 export const DDRAGON: DDChampion[] = [
  {
@@ -14,7 +14,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Autrefois, Aatrox et ses frères étaient honorés pour avoir défendu Shurima contre le Néant. Mais ils finirent par devenir une menace plus grande encore pour Runeterra : la ruse et la sorcellerie furent employées pour les battre. Cependant, après des...",
   "passive": {
    "name": "Posture du massacreur",
-   "description": "Régulièrement, la prochaine attaque de base d'Aatrox inflige des dégâts physiques supplémentaires et le soigne, selon un pourcentage des PV max de la cible.",
+   "description": "Régulièrement, la prochaine attaque de base d'Aatrox inflige des dégâts magiques bonus et le soigne, selon un pourcentage des PV max de la cible.",
    "image": "Aatrox_Passive.png"
   },
   "spells": [
@@ -97,7 +97,7 @@ export const DDRAGON: DDChampion[] = [
  {
   "id": "Ahri",
   "name": "Ahri",
-  "title": "Renard à neuf queues",
+  "title": "Renarde à neuf queues",
   "partype": "Mana",
   "range": 550,
   "blurb": "Connectée à la magie du royaume spirituel, Ahri est une mystérieuse Vastaya aux traits de renard qui peut manipuler les émotions de sa proie et consumer son essence, afin de recevoir des fragments de sa mémoire. Ahri fut un temps un terrifiant prédateur...",
@@ -208,13 +208,25 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 86,
     "name": "Ahri légende immortalisée"
+   },
+   {
+    "num": 88,
+    "name": "Ahri fleur spirituelle onsen"
+   },
+   {
+    "num": 89,
+    "name": "Ahri fleur spirituelle onsen nocturne"
+   },
+   {
+    "num": 97,
+    "name": "K/DA FIRESTARTER Ahri"
    }
   ]
  },
  {
   "id": "Akali",
   "name": "Akali",
-  "title": "Assassin rebelle",
+  "title": "Assassine rebelle",
   "partype": "Énergie",
   "range": 125,
   "blurb": "Ayant abandonné l'Ordre Kinkou et le titre de Poing de l'ombre, Akali combat aujourd'hui seule, prête à devenir l'arme mortelle dont son peuple a besoin. Bien qu'elle n'oublie rien de tout ce que son maître Shen lui a enseigné, elle a juré de défendre...",
@@ -329,6 +341,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 82,
     "name": "Akali empyréenne"
+   },
+   {
+    "num": 92,
+    "name": "Akali fleur spirituelle"
+   },
+   {
+    "num": 102,
+    "name": "K/DA FIRESTARTER Ignition Akali"
+   },
+   {
+    "num": 103,
+    "name": "True Damage Know My Name Akali"
    }
   ]
  },
@@ -382,6 +406,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 20,
     "name": "Akshan des Trois Honneurs"
+   },
+   {
+    "num": 21,
+    "name": "Akshan de l'Ouest"
    }
   ]
  },
@@ -479,6 +507,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 29,
     "name": "Alistar bête lunaire"
+   },
+   {
+    "num": 40,
+    "name": "Alistar sylvestre"
+   },
+   {
+    "num": 49,
+    "name": "Alistar noir moderne"
    }
   ]
  },
@@ -492,7 +528,7 @@ export const DDRAGON: DDChampion[] = [
   "passive": {
    "name": "Ruée des chiens-dragons",
    "description": "Déclencher un déplacement ou une attaque lorsqu'elle lance une compétence permet à Ambessa de se ruer sur une courte distance une fois la compétence lancée. Cela octroie à sa prochaine attaque de la portée bonus, des dégâts bonus, de la vitesse d'attaque bonus, et lui rend de l'énergie.",
-   "image": "Icon_Ambessa_Passive.Domina.png"
+   "image": "Icon_Ambessa_Passive.png"
   },
   "spells": [
    {
@@ -524,6 +560,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 1,
     "name": "Ambessa de la Chasse éternelle"
+   },
+   {
+    "num": 8,
+    "name": "T1 Ambessa"
    }
   ]
  },
@@ -617,6 +657,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 44,
     "name": "Amumu cœur brisé"
+   },
+   {
+    "num": 53,
+    "name": "Amumu ravioles adorées"
    }
   ]
  },
@@ -706,6 +750,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 46,
     "name": "Anivia héroïne de guerre"
+   },
+   {
+    "num": 56,
+    "name": "Anivia déesse ancienne"
    }
   ]
  },
@@ -815,6 +863,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 50,
     "name": "Annie princesse du combat"
+   },
+   {
+    "num": 59,
+    "name": "Annie du Pandémonium"
+   },
+   {
+    "num": 60,
+    "name": "Annie gothique moderne"
    }
   ]
  },
@@ -876,6 +932,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 30,
     "name": "HEARTSTEEL Aphelios"
+   },
+   {
+    "num": 40,
+    "name": "Aphelios fleur spirituelle onsen prestige"
+   },
+   {
+    "num": 41,
+    "name": "HEARTSTEEL Live My Life Aphelios"
    }
   ]
  },
@@ -894,7 +958,7 @@ export const DDRAGON: DDChampion[] = [
   "spells": [
    {
     "name": "Concentration du ranger",
-    "description": "Ashe génère des effets Concentration quand elle attaque. Une fois le maximum d'effets Concentration atteint, Ashe peut lancer Concentration du ranger pour consommer tous les effets, ce qui augmente temporairement sa vitesse d'attaque et transforme son attaque de base en une puissante volée de flèches pendant la durée du sort.",
+    "description": "Ashe génère des effets Concentration quand elle attaque. Une fois le maximum d'effets Concentration atteint, Ashe peut lancer Concentration du ranger pour consommer tous les effets, ce qui augmente temporairement sa vitesse d'attaque et transforme son attaque de base en une puissante volée de flèches pendant la durée de la compétence.",
     "image": "AsheQ.png"
    },
    {
@@ -989,6 +1053,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 67,
     "name": "Ashe infernale"
+   },
+   {
+    "num": 76,
+    "name": "Ashe fleur spirituelle"
+   },
+   {
+    "num": 84,
+    "name": "Ashe pyrotechnicienne"
    }
   ]
  },
@@ -1050,6 +1122,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 31,
     "name": "Aurelion Sol protecteur de porcelaine"
+   },
+   {
+    "num": 38,
+    "name": "Aurelion Sol de porcelaine architecte divin"
    }
   ]
  },
@@ -1063,7 +1139,7 @@ export const DDRAGON: DDChampion[] = [
   "passive": {
    "name": "Abjuration spirituelle",
    "description": "Aurora exorcise les esprits des ennemis qu'elle blesse avec ses compétences et ses attaques. Les esprits exorcisés la suivent et la soignent.",
-   "image": "AuroraPassive.Aurora.png"
+   "image": "AuroraPassive.png"
   },
   "spells": [
    {
@@ -1095,6 +1171,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 1,
     "name": "Aurora lapin de combat"
+   },
+   {
+    "num": 11,
+    "name": "Aurora des arcanes"
+   },
+   {
+    "num": 20,
+    "name": "Aurora de l'Alliance brisée"
    }
   ]
  },
@@ -1103,7 +1187,7 @@ export const DDRAGON: DDChampion[] = [
   "name": "Azir",
   "title": "Empereur des sables",
   "partype": "Mana",
-  "range": 525,
+  "range": 550,
   "blurb": "Azir fut l'empereur mortel de Shurima en des temps très lointains, un homme fier dressé au bord de l'immortalité. Son orgueil lui valut d'être trahi et assassiné à l'heure de son triomphe ; mais des millénaires se sont écoulés et il revient sous la...",
   "passive": {
    "name": "Héritage de Shurima",
@@ -1118,7 +1202,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Dresse-toi !",
-    "description": "Azir invoque un soldat de sable qui attaque les cibles proches à sa place. Ses attaques infligent des dégâts magiques aux ennemis sur une même ligne. De plus, Dresse-toi ! augmente passivement la vitesse d'attaque d'Azir et de ses soldats de sable.",
+    "description": "Azir invoque un soldat de sable qui attaque les cibles proches à sa place, remplaçant son attaque de base contre les cibles situées à portée du soldat. Les attaques du soldat infligent des dégâts magiques aux ennemis sur une même ligne.",
     "image": "AzirW.png"
    },
    {
@@ -1233,6 +1317,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 35,
     "name": "T1 Bard"
+   },
+   {
+    "num": 37,
+    "name": "Bard fleur spirituelle"
    }
   ]
  },
@@ -1266,7 +1354,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Banquet infini",
-    "description": "Bel'Veth consomme du corail du Néant ; elle prend alors sa véritable forme, ce qui augmente ses PV max, sa portée d'attaque, sa vitesse d'attaque et sa vitesse de déplacement en dehors des combats. Consommer du corail du Néant généré par un monstre épique du Néant prolonge la durée de son ultime et lui donne le pouvoir d'invoquer des rémoras du Néant.",
+    "description": "Bel'Veth consomme du corail du Néant. Elle prend alors sa véritable forme, ce qui augmente ses PV max, sa portée d'attaque et sa vitesse d'attaque. Consommer du corail du Néant généré par un monstre épique du Néant lui donne le pouvoir d'invoquer des rémoras du Néant.",
     "image": "BelvethR.png"
    }
   ],
@@ -1286,6 +1374,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 19,
     "name": "Bel'Veth primordienne"
+   },
+   {
+    "num": 29,
+    "name": "Bel'Veth de la cour féérique"
    }
   ]
  },
@@ -1387,6 +1479,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 56,
     "name": "Blitzcrank abeille"
+   },
+   {
+    "num": 66,
+    "name": "Blitzcrank bubulles"
+   },
+   {
+    "num": 75,
+    "name": "Blitzcrank méga-rouillé"
+   },
+   {
+    "num": 76,
+    "name": "Blitzcrank ultra-rouillé"
    }
   ]
  },
@@ -1405,7 +1509,7 @@ export const DDRAGON: DDChampion[] = [
   "spells": [
    {
     "name": "Brûlure",
-    "description": "Brand lance une boule de feu devant lui, infligeant des dégâts magiques. Si la cible est en flammes, Brûlure l'étourdit pendant 1.5 sec.",
+    "description": "Brand lance une boule de feu devant lui, infligeant des dégâts magiques. Si la cible est en flammes, Brûlure l'étourdit.",
     "image": "BrandQ.png"
    },
    {
@@ -1476,6 +1580,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 42,
     "name": "Brand empyréen"
+   },
+   {
+    "num": 53,
+    "name": "Brand des rivages impies"
    }
   ]
  },
@@ -1545,6 +1653,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 33,
     "name": "Braum cocktails"
+   },
+   {
+    "num": 42,
+    "name": "Braum maître kebabier"
+   },
+   {
+    "num": 51,
+    "name": "Braum héros de guerre"
    }
   ]
  },
@@ -1594,6 +1710,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 10,
     "name": "Briar primordienne"
+   },
+   {
+    "num": 20,
+    "name": "Briar de l'Académie du combat"
    }
   ]
  },
@@ -1711,6 +1831,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 51,
     "name": "Caitlyn commandante d'Arcane prestige"
+   },
+   {
+    "num": 54,
+    "name": "Caitlyn pyrotechnicienne"
    }
   ]
  },
@@ -1780,6 +1904,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 32,
     "name": "Camille élue de l'hiver prestige"
+   },
+   {
+    "num": 44,
+    "name": "Camille pétales de printemps"
    }
   ]
  },
@@ -1792,7 +1920,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Cassiopeia est une créature meurtrière qui excelle dans l'art de la manipulation. Elle était la plus jeune et la plus belle des filles de la famille noxienne Du Couteau, mais le jour où elle s'aventura dans les cryptes de Shurima en quête d'un pouvoir...",
   "passive": {
    "name": "Grâce serpentine",
-   "description": "Cassiopeia gagne de la vitesse de déplacement par niveau, mais elle ne peut pas acheter de bottes.",
+   "description": "Tous les bonus en vitesse de déplacement sont plus efficaces sur Cassiopeia.",
    "image": "Cassiopeia_Passive.png"
   },
   "spells": [
@@ -1853,6 +1981,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 28,
     "name": "Cassiopeia sorcière"
+   },
+   {
+    "num": 38,
+    "name": "Cassiopeia mythificatrice prestige"
    }
   ]
  },
@@ -1934,6 +2066,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 32,
     "name": "Cho'Gath jouet"
+   },
+   {
+    "num": 41,
+    "name": "Cho'Gath de pétricite"
    }
   ]
  },
@@ -2015,6 +2151,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 26,
     "name": "Corki astronaute"
+   },
+   {
+    "num": 36,
+    "name": "Corki jouet"
    }
   ]
  },
@@ -2108,6 +2248,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 64,
     "name": "Dieu-roi Darius divin"
+   },
+   {
+    "num": 65,
+    "name": "Darius général triomphant prestige"
+   },
+   {
+    "num": 67,
+    "name": "Darius du royaume des mechas"
    }
   ]
  },
@@ -2205,6 +2353,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 65,
     "name": "Diana démiurge cosmique prestige"
+   },
+   {
+    "num": 76,
+    "name": "Diana manifestation éternelle"
+   },
+   {
+    "num": 77,
+    "name": "Diana manifestation éternelle de l'éclipse"
    }
   ]
  },
@@ -2379,6 +2535,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 48,
     "name": "Draven La Ilusión"
+   },
+   {
+    "num": 58,
+    "name": "Draven arénaire"
+   },
+   {
+    "num": 68,
+    "name": "Draven héros de guerre"
    }
   ]
  },
@@ -2468,6 +2632,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 57,
     "name": "Ekko résistant d'Arcane"
+   },
+   {
+    "num": 59,
+    "name": "True Damage Know My Name Ekko prestige"
    }
   ]
  },
@@ -2541,6 +2709,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 24,
     "name": "Elise de l'assemblée"
+   },
+   {
+    "num": 34,
+    "name": "Elise bal masqué de la Rose noire"
    }
   ]
  },
@@ -2559,7 +2731,7 @@ export const DDRAGON: DDChampion[] = [
   "spells": [
    {
     "name": "Piques de haine",
-    "description": "Evelynn frappe avec son cirre et inflige des dégâts à la première unité touchée. Elle peut ensuite tirer une ligne de piques vers les ennemis proches, jusqu'à 3 fois.",
+    "description": "Evelynn frappe avec son cirre et inflige des dégâts à la première unité touchée. Elle peut ensuite tirer une ligne de piques vers les ennemis proches à plusieurs reprises.",
     "image": "EvelynnQ.png"
    },
    {
@@ -2642,6 +2814,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 53,
     "name": "Evelynn de l'Ouest prestige"
+   },
+   {
+    "num": 64,
+    "name": "Evelynn héraut de la nuit"
+   },
+   {
+    "num": 65,
+    "name": "K/DA FIRESTARTER Evelynn"
+   },
+   {
+    "num": 66,
+    "name": "K/DA Hitmaker Evelynn"
    }
   ]
  },
@@ -2763,6 +2947,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 54,
     "name": "Ezreal écailles célestes prestige"
+   },
+   {
+    "num": 65,
+    "name": "Ezreal bal masqué de la Rose noire"
+   },
+   {
+    "num": 78,
+    "name": "HEARTSTEEL Live My Life Ezreal"
    }
   ]
  },
@@ -2848,6 +3040,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 37,
     "name": "Fiddlesticks lune de sang"
+   },
+   {
+    "num": 46,
+    "name": "Fiddlesticks flora fatalis"
    }
   ]
  },
@@ -2949,6 +3145,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 89,
     "name": "Fiora reine du combat"
+   },
+   {
+    "num": 98,
+    "name": "Fiora héroïne de guerre"
    }
   ]
  },
@@ -3119,6 +3319,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 28,
     "name": "Galio mythificateur"
+   },
+   {
+    "num": 40,
+    "name": "Galio Aegis Frame"
+   },
+   {
+    "num": 47,
+    "name": "T1 Galio"
    }
   ]
  },
@@ -3309,6 +3517,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 44,
     "name": "Dieu-roi Garen détrôné"
+   },
+   {
+    "num": 46,
+    "name": "Garen Darkin"
    }
   ]
  },
@@ -3386,6 +3598,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 31,
     "name": "Gnar La Ilusión"
+   },
+   {
+    "num": 41,
+    "name": "T1 Gnar"
    }
   ]
  },
@@ -3395,7 +3611,7 @@ export const DDRAGON: DDChampion[] = [
   "title": "Agitateur",
   "partype": "Mana",
   "range": 125,
-  "blurb": "Aussi imposant que jovial, Gragas est un brasseur à l'impressionnante carrure qui cherche la recette de la bière parfaite. Venu d'on ne sait où, il continue de chercher les ingrédients les plus rares dans les terres vierges de Freljord, essayant toutes...",
+  "blurb": "Aussi imposant que jovial, Gragas est un brasseur à l'impressionnante carrure qui cherche toujours de nouveaux moyens de répandre la bonne humeur. Venu d'on ne sait où, il continue de chercher des ingrédients dans les terres vierges de Freljord pour...",
   "passive": {
    "name": "Tournée",
    "description": "Gragas récupère des PV quand il utilise une compétence.",
@@ -3409,7 +3625,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Rage d'ivrogne",
-    "description": "Gragas boit pendant 1 sec. L'ivresse qui suit le rend plus fort, ce qui lui permet d'infliger des dégâts magiques à tous les ennemis proches avec sa prochaine attaque de base et de subir moins de dégâts.",
+    "description": "Gragas boit pendant 1 sec. Il devient alors turbulent et querelleur, ce qui lui permet d'infliger des dégâts magiques à tous les ennemis proches avec sa prochaine attaque de base et de subir moins de dégâts.",
     "image": "GragasW.png"
    },
    {
@@ -3501,7 +3717,7 @@ export const DDRAGON: DDChampion[] = [
   "spells": [
    {
     "name": "Terminus",
-    "description": "Graves tire un projectile qui explose au bout de 2 sec, ou au bout de 0.2 sec s'il touche un élément du décor.",
+    "description": "Graves tire un projectile qui explose au bout de 1 sec, ou quand il entre en contact avec un obstacle.",
     "image": "GravesQLineSpell.png"
    },
    {
@@ -3511,7 +3727,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Ruée vers l'or",
-    "description": "Graves charge devant lui et profite d'un bonus en armure pendant quelques secondes. Si Graves fonce vers un champion ennemi, il gagne deux effets Nerfs d'acier au lieu d'un. Lorsqu'il touche des ennemis avec ses attaques de base, le délai de récupération de cette compétence est réduit et le bonus est actualisé.",
+    "description": "Graves charge devant lui et profite d'un bonus en armure et en résistance magique pendant quelques secondes. Si Graves fonce vers un champion ennemi, il gagne deux effets Nerfs d'acier au lieu d'un. Lorsqu'il touche des ennemis avec ses attaques de base, le délai de récupération de cette compétence est réduit et le bonus est actualisé.",
     "image": "GravesMove.png"
    },
    {
@@ -3609,7 +3825,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Piqûre",
-    "description": "Gwen lance une aiguille qui ralentit les ennemis touchés, inflige des dégâts magiques et applique Mille coupures sur les champions touchés. Cette compétence peut être activée jusqu'à deux fois de plus. Chaque activation lance des aiguilles supplémentaires et inflige plus de dégâts. Gwen doit frapper un ennemi entre chaque activation pour pouvoir déverrouiller la suivante.",
+    "description": "Gwen lance une aiguille qui ralentit les ennemis touchés, inflige des dégâts magiques et applique Mille coupures sur les champions touchés. Cette compétence peut être activée jusqu'à deux fois de plus. Chaque activation lance des aiguilles supplémentaires et inflige plus de dégâts.",
     "image": "GwenR.png"
    }
   ],
@@ -3633,6 +3849,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 30,
     "name": "Gwen reine du combat"
+   },
+   {
+    "num": 39,
+    "name": "Gwen bergère de la pluie"
+   },
+   {
+    "num": 48,
+    "name": "Gwen de la cour féérique"
    }
   ]
  },
@@ -3718,6 +3942,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 31,
     "name": "Hecarim élu de l'hiver"
+   },
+   {
+    "num": 41,
+    "name": "Hecarim héraut de la nuit"
    }
   ]
  },
@@ -3840,6 +4068,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 1,
     "name": "Hwei élu de l'hiver"
+   },
+   {
+    "num": 11,
+    "name": "Hwei fleur spirituelle"
+   },
+   {
+    "num": 21,
+    "name": "Hwei des rivages impies"
    }
   ]
  },
@@ -3901,6 +4137,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 27,
     "name": "Illaoi ours de combat"
+   },
+   {
+    "num": 37,
+    "name": "Illaoi al dente"
    }
   ]
  },
@@ -3998,6 +4238,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 45,
     "name": "Irelia de porcelaine"
+   },
+   {
+    "num": 55,
+    "name": "Irelia fleur spirituelle"
+   },
+   {
+    "num": 63,
+    "name": "Irelia gressins"
    }
   ]
  },
@@ -4055,6 +4303,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 20,
     "name": "Ivern astronaute"
+   },
+   {
+    "num": 30,
+    "name": "Ivern fleur spirituelle"
+   },
+   {
+    "num": 31,
+    "name": "Ivern berger de la pluie"
    }
   ]
  },
@@ -4068,7 +4324,7 @@ export const DDRAGON: DDChampion[] = [
   "passive": {
    "name": "Zéphyr",
    "description": "Les alliés de Janna gagnent de la vitesse de déplacement quand ils se dirigent vers elle. Les dégâts à l'impact de Janna et Alizé infligent des dégâts magiques supplémentaires équivalents à une partie de sa vitesse de déplacement bonus.",
-   "image": "Janna_Tailwind.png"
+   "image": "JannaP.png"
   },
   "spells": [
    {
@@ -4156,6 +4412,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 56,
     "name": "Janna écailles célestes"
+   },
+   {
+    "num": 66,
+    "name": "Janna héraut de l'aube"
+   },
+   {
+    "num": 67,
+    "name": "Janna de l'assemblée"
    }
   ]
  },
@@ -4249,6 +4513,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 35,
     "name": "Jarvan IV héraut de la nuit"
+   },
+   {
+    "num": 44,
+    "name": "Jarvan IV mythificateur"
+   },
+   {
+    "num": 54,
+    "name": "Jarvan IV Darkin prestige"
    }
   ]
  },
@@ -4354,6 +4626,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 33,
     "name": "PROJET : Jax"
+   },
+   {
+    "num": 42,
+    "name": "Jax chambre magmatique prestige"
    }
   ]
  },
@@ -4439,6 +4715,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 36,
     "name": "T1 Jayce prestige"
+   },
+   {
+    "num": 38,
+    "name": "Jayce pétales de printemps"
    }
   ]
  },
@@ -4520,6 +4800,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 37,
     "name": "Jhin démiurge sidéral"
+   },
+   {
+    "num": 47,
+    "name": "Jhin mythificateur"
+   },
+   {
+    "num": 55,
+    "name": "Jhin des arcanes"
+   },
+   {
+    "num": 64,
+    "name": "Jhin de l'Alliance brisée"
    }
   ]
  },
@@ -4617,6 +4909,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 62,
     "name": "T1 Jinx"
+   },
+   {
+    "num": 65,
+    "name": "Jinx du Chant de l'océan"
    }
   ]
  },
@@ -4670,6 +4966,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 8,
     "name": "HEARTSTEEL K'Santé"
+   },
+   {
+    "num": 18,
+    "name": "HEARTSTEEL Live My Life K'Santé"
    }
   ]
  },
@@ -4763,6 +5063,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 69,
     "name": "Kai'Sa du pulsar sombre"
+   },
+   {
+    "num": 70,
+    "name": "Kai'Sa légende transcendée"
+   },
+   {
+    "num": 71,
+    "name": "Kai'Sa légende immortalisée"
+   },
+   {
+    "num": 83,
+    "name": "K/DA FIRESTARTER Kai'Sa"
    }
   ]
  },
@@ -4824,6 +5136,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 14,
     "name": "Kalista de la cour féérique"
+   },
+   {
+    "num": 24,
+    "name": "Kalista héraut de l'aube"
    }
   ]
  },
@@ -4921,6 +5237,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 61,
     "name": "Karma infernale"
+   },
+   {
+    "num": 70,
+    "name": "Karma fleur spirituelle"
    }
   ]
  },
@@ -4998,6 +5318,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 26,
     "name": "Karthus sylvestre"
+   },
+   {
+    "num": 35,
+    "name": "Karthus des arcanes"
    }
   ]
  },
@@ -5184,6 +5508,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 59,
     "name": "Katarina de la Chasse éternelle"
+   },
+   {
+    "num": 60,
+    "name": "Katarina bal masqué de la Rose noire prestige"
+   },
+   {
+    "num": 70,
+    "name": "Katarina pétales de printemps"
    }
   ]
  },
@@ -5289,6 +5621,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 67,
     "name": "Kayle empyréenne prestige"
+   },
+   {
+    "num": 78,
+    "name": "Kayle fleur spirituelle"
+   },
+   {
+    "num": 88,
+    "name": "Kayle fondatrice d'argent Classic"
    }
   ]
  },
@@ -5354,6 +5694,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 20,
     "name": "HEARTSTEEL Kayn"
+   },
+   {
+    "num": 26,
+    "name": "Kayn de l'Académie du combat"
+   },
+   {
+    "num": 32,
+    "name": "HEARTSTEEL Live My Life Kayn"
    }
   ]
  },
@@ -5463,7 +5811,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Bond",
-    "description": "Kha'Zix bondit sur une zone, infligeant des dégâts physiques aux ennemis autour de son point de chute. S'il choisit l'évolution Ailes, la portée de Bond augmente de 200 et le délai de récupération est annulé quand il tue un champion ou réussit une assistance.",
+    "description": "Kha'Zix bondit sur une zone, infligeant des dégâts physiques aux ennemis autour de son point de chute. S'il choisit les Ailes évolutives, la portée de Bond augmente et le délai de récupération est annulé quand il tue un champion ou réussit une assistance.",
     "image": "KhazixE.png"
    },
    {
@@ -5581,6 +5929,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 34,
     "name": "Kindred de la Chasse éternelle"
+   },
+   {
+    "num": 45,
+    "name": "Kindred du Pandémonium"
    }
   ]
  },
@@ -5661,7 +6013,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Barrage bio-arcanique",
-    "description": "Kog'Maw dispose d'une portée d'attaque augmentée et ses attaques infligent des dégâts magiques équivalents à un pourcentage des PV max de la cible.",
+    "description": "Kog'Maw dispose d'une portée d'attaque augmentée et ses attaques infligent des dégâts magiques %i:OnHit% à l'impact équivalents à un pourcentage des PV max de la cible.",
     "image": "KogMawBioArcaneBarrage.png"
    },
    {
@@ -5739,6 +6091,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 55,
     "name": "Kog'Maw héros de guerre"
+   },
+   {
+    "num": 65,
+    "name": "Kog'Maw baron Classic prestige"
    }
   ]
  },
@@ -5752,7 +6108,7 @@ export const DDRAGON: DDChampion[] = [
   "passive": {
    "name": "Image miroir",
    "description": "Quand LeBlanc tombe à moins de 40% de ses PV max, elle devient invisible pendant 1 sec et crée une Image miroir qui n'inflige aucun dégât et dure jusqu'à 8 sec.",
-   "image": "LeBlancP.png"
+   "image": "LeblancP.png"
   },
   "spells": [
    {
@@ -5772,7 +6128,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Imitation",
-    "description": "LeBlanc imite l'un de ses sorts de base.",
+    "description": "LeBlanc imite l'une de ses compétences de base.",
     "image": "LeblancR.png"
    }
   ],
@@ -5832,6 +6188,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 55,
     "name": "LeBlanc légende transcendée"
+   },
+   {
+    "num": 59,
+    "name": "LeBlanc des rivages impies prestige"
    }
   ]
  },
@@ -5855,7 +6215,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Rempart/Force d'âme",
-    "description": "Rempart : Lee Sin fonce vers un allié, se protégeant contre les dégâts. Si l'allié est un champion, il est également protégé. Après avoir lancé Rempart, Lee Sin peut lancer Force d'âme. Force d'âme : l'entraînement intense de Lee Sin lui permet de décupler ses forces pendant le combat. Lee Sin obtient du vol de vie et du sort vampirique.",
+    "description": "Rempart : Lee Sin fonce vers un allié, se protégeant contre les dégâts. Si l'allié est un champion, il est également protégé. Après avoir lancé Rempart, Lee Sin peut lancer Force d'âme. Force d'âme : l'entraînement intense de Lee Sin lui permet de décupler ses forces pendant un combat. Lee Sin gagne de l'omnivampirisme.",
     "image": "LeeSinWOne.png"
    },
    {
@@ -5945,6 +6305,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 68,
     "name": "T1 Lee Sin"
+   },
+   {
+    "num": 72,
+    "name": "Lee Sin guerrier d'encre"
    }
   ]
  },
@@ -6054,6 +6418,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 53,
     "name": "Leona lion de combat prestige"
+   },
+   {
+    "num": 64,
+    "name": "Leona manifestation éternelle"
    }
   ]
  },
@@ -6111,6 +6479,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 28,
     "name": "Lillia de la cour féérique"
+   },
+   {
+    "num": 37,
+    "name": "Lillia joueuse de bowling"
+   },
+   {
+    "num": 46,
+    "name": "Lillia pétales de printemps"
    }
   ]
  },
@@ -6184,6 +6560,55 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 34,
     "name": "Lissandra astro-groove"
+   },
+   {
+    "num": 43,
+    "name": "Lissandra flora fatalis"
+   }
+  ]
+ },
+ {
+  "id": "Locke",
+  "name": "Locke",
+  "title": "Exorciste cendré",
+  "partype": "Mana",
+  "range": 125,
+  "blurb": "Exorciste maniant les clous et versé dans les rites interdits, Corvin Locke est le descendant d'occultistes demaciens. Né dans le mensonge et l'hypocrisie, il a compris très tôt que les démons ne sont pas la cause de la noirceur de l'humanité, mais sa...",
+  "passive": {
+   "name": "Pieu argenté",
+   "description": "Les attaques de Locke infligent des dégâts magiques bonus à l'impact, augmentés en fonction des PV manquants de l'ennemi.",
+   "image": "Locke_Passive.png"
+  },
+  "spells": [
+   {
+    "name": "Clous rituels",
+    "description": "Locke lance des clous spirituels vers l'avant, infligeant des dégâts et marquant les ennemis touchés. Locke peut consommer ces marques pour infliger des dégâts bonus avec ses attaques.",
+    "image": "LockeQ.png"
+   },
+   {
+    "name": "Brûlure d'âme",
+    "description": "Locke embrase son âme. Il gagne en vitesse d'attaque et en vitesse de déplacement, mais s'inflige des dégâts. À la fin de la durée, Locke se soigne d'une portion des dégâts subis pendant l'effet.",
+    "image": "LockeW.png"
+   },
+   {
+    "name": "Traque cendrée",
+    "description": "Locke se téléporte à un emplacement avant d'effectuer une ruée pour attaquer sa prochaine cible, infligeant des dégâts aux ennemis traversés.",
+    "image": "LockeE.png"
+   },
+   {
+    "name": "Purgatoire",
+    "description": "Locke lance un artefact qui inflige des dégâts et peut exécuter les ennemis touchés. Locke gagne de la puissance supplémentaire en scellant des champions ennemis.",
+    "image": "LockeR.png"
+   }
+  ],
+  "skins": [
+   {
+    "num": 0,
+    "name": "Classique"
+   },
+   {
+    "num": 1,
+    "name": "Locke de l'Ouest"
    }
   ]
  },
@@ -6273,6 +6698,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 52,
     "name": "Lucian élu de l'hiver"
+   },
+   {
+    "num": 62,
+    "name": "Lucian justice masquée"
+   },
+   {
+    "num": 72,
+    "name": "Lucian des ombres englouties"
    }
   ]
  },
@@ -6362,6 +6795,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 46,
     "name": "Lulu Café Chouchous"
+   },
+   {
+    "num": 55,
+    "name": "Lulu des arcanes"
+   },
+   {
+    "num": 56,
+    "name": "Lulu de la cour féérique"
    }
   ]
  },
@@ -6483,6 +6924,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 61,
     "name": "Lux de la cour féérique"
+   },
+   {
+    "num": 70,
+    "name": "Lux fleur spirituelle prestige"
+   },
+   {
+    "num": 72,
+    "name": "Lux panda"
    }
   ]
  },
@@ -6576,6 +7025,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 37,
     "name": "Malphite gardien lunaire"
+   },
+   {
+    "num": 48,
+    "name": "Malplouf"
    }
   ]
  },
@@ -6665,6 +7118,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 39,
     "name": "Malzahar empyréen"
+   },
+   {
+    "num": 49,
+    "name": "Malzahar briseur de destins"
    }
   ]
  },
@@ -6746,6 +7203,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 33,
     "name": "DRX Maokai"
+   },
+   {
+    "num": 35,
+    "name": "Maokai de pétricite corrompu"
    }
   ]
  },
@@ -6851,6 +7312,67 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 96,
     "name": "Maître Yi écailles célestes"
+   },
+   {
+    "num": 106,
+    "name": "Maître Yi héros de guerre"
+   },
+   {
+    "num": 116,
+    "name": "PROJET : Yi ligne de commande"
+   }
+  ]
+ },
+ {
+  "id": "Mel",
+  "name": "Mel",
+  "title": "Reflet de l'âme",
+  "partype": "Mana",
+  "range": 550,
+  "blurb": "Mel Medarda est l'héritière présumée de la famille Medarda, autrefois l'une des plus puissantes familles de Noxus. Aristocrate gracieuse en apparence, elle est en réalité une politicienne chevronnée, soucieuse de connaître les moindres détails de tous...",
+  "passive": {
+   "name": "Luminescence incandescente",
+   "description": "Chaque fois que Mel utilise une compétence, elle gagne trois projectiles bonus (neuf max) pour sa prochaine attaque. Lorsque Mel inflige des dégâts grâce à une compétence ou une attaque, elle applique Accablement (cumulable à l'infini). S'il y a suffisamment d'effets cumulés sur un ennemi quand Mel le touche, les effets sont consommés pour exécuter la cible.",
+   "image": "Mel_Passive.png"
+  },
+  "spells": [
+   {
+    "name": "Barrage lumineux",
+    "description": "Mel déclenche une salve de projectiles qui infligent des dégâts magiques. Toucher un champion ennemi réduit le délai de récupération de cette compétence.",
+    "image": "MelQ.png"
+   },
+   {
+    "name": "Réfutation",
+    "description": "Mel déclenche une nova de réfraction qui détruit les projectiles ennemis avec lesquels elle entre en collision, puis riposte avec des projectiles magiques. La nova confère également un bouclier et augmente la vitesse de déplacement de Mel et de ses alliés.",
+    "image": "MelW.png"
+   },
+   {
+    "name": "Piège solaire",
+    "description": "Mel lance un orbe brillant qui immobilise les ennemis touchés par le centre du projectile et qui ralentit ceux qui se trouvent en périphérie tout en leur infligeant des dégâts sur la durée.",
+    "image": "MelE.png"
+   },
+   {
+    "name": "Éclipse dorée",
+    "description": "Mel frappe tous les ennemis marqués par Accablement sans tenir compte de la distance qui les sépare d'elle. Cela leur inflige des dégâts bonus pour chaque effet d'Accablement cumulé. Plus la compétence Éclipse dorée a un niveau élevé, plus les dégâts d'Accablement sont importants.",
+    "image": "MelR.png"
+   }
+  ],
+  "skins": [
+   {
+    "num": 0,
+    "name": "Classique"
+   },
+   {
+    "num": 1,
+    "name": "Mel conseillère d'Arcane"
+   },
+   {
+    "num": 10,
+    "name": "Mel élue de l'hiver prestige"
+   },
+   {
+    "num": 12,
+    "name": "Mel de l'assemblée"
    }
   ]
  },
@@ -6900,6 +7422,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 11,
     "name": "Milio berger de la pluie"
+   },
+   {
+    "num": 20,
+    "name": "Milio merveille hivernale"
    }
   ]
  },
@@ -7029,6 +7555,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 60,
     "name": "Miss Fortune reine du combat"
+   },
+   {
+    "num": 69,
+    "name": "MVP T1 Miss Fortune"
    }
   ]
  },
@@ -7102,6 +7632,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 16,
     "name": "Wukong sylvestre"
+   },
+   {
+    "num": 26,
+    "name": "Wukong du royaume des mechas"
    }
   ]
  },
@@ -7187,6 +7721,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 44,
     "name": "Mordekaiser dieu ancien"
+   },
+   {
+    "num": 54,
+    "name": "Mordekaiser Sahn-Uzal"
+   },
+   {
+    "num": 55,
+    "name": "Mordekaiser démon d'affaires prestige"
    }
   ]
  },
@@ -7288,6 +7830,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 70,
     "name": "Morgana de porcelaine"
+   },
+   {
+    "num": 80,
+    "name": "Morgana fleur spirituelle"
+   },
+   {
+    "num": 81,
+    "name": "Morgana dame voilée prestige"
    }
   ]
  },
@@ -7306,13 +7856,13 @@ export const DDRAGON: DDChampion[] = [
   "spells": [
    {
     "name": "Dagues des Darkin",
-    "description": "Naafiri lance jusqu'à deux dagues qui appliquent chacune un saignement, ou qui infligent des dégâts supplémentaires si la cible saigne déjà. Les membres de meute bondissent pour attaquer les champions touchés par cette compétence.",
+    "description": "Naafiri lance jusqu'à deux dagues qui appliquent chacune un saignement, ou qui infligent des dégâts supplémentaires si la cible saigne déjà. Les membres de meute bondissent pour attaquer le premier champion ou monstre touché par cette compétence.",
     "image": "NaafiriQ.png"
    },
    {
-    "name": "Hallali",
-    "description": "Naafiri et ses membres de meute se ruent sur un ennemi, s'arrêtant au premier champion ennemi touché et lui infligeant des dégâts.",
-    "image": "NaafiriW.png"
+    "name": "Appel de la meute",
+    "description": "Naafiri devient impossible à cibler et renforce sa meute, invoquant des membres de meute supplémentaires et gagnant de la vitesse de déplacement et des dégâts d'attaque.",
+    "image": "NaafiriR.png"
    },
    {
     "name": "Éviscération",
@@ -7320,9 +7870,9 @@ export const DDRAGON: DDChampion[] = [
     "image": "NaafiriE.png"
    },
    {
-    "name": "Appel de la meute",
-    "description": "Naafiri renforce sa meute et fait apparaître de nouveaux membres, ce qui augmente instantanément sa vitesse de déplacement ainsi que la portée de sa vision, et lui octroie un bouclier lorsqu'elle frappe un autre champion pour la première fois. Après avoir éliminé un autre champion pour la première fois, tous les effets sont réinitialisés.",
-    "image": "NaafiriR.png"
+    "name": "Hallali",
+    "description": "Naafiri et ses membres de meute se ruent sur un champion, lui infligeant des dégâts. Naafiri révèle les ennemis proches et peut relancer sa compétence une fois si elle réalise une élimination. La deuxième activation de la compétence n'octroie pas de bouclier.",
+    "image": "NaafiriW.png"
    }
   ],
   "skins": [
@@ -7337,6 +7887,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 11,
     "name": "PROJET : Naafiri"
+   },
+   {
+    "num": 20,
+    "name": "Naafiri hot-dog"
+   },
+   {
+    "num": 29,
+    "name": "Naafiri limier de guerre"
    }
   ]
  },
@@ -7426,6 +7984,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 51,
     "name": "Nami de l'assemblée"
+   },
+   {
+    "num": 58,
+    "name": "Nami mythificatrice"
+   },
+   {
+    "num": 68,
+    "name": "Nami des ombres englouties"
+   },
+   {
+    "num": 69,
+    "name": "Nami merveille hivernale"
    }
   ]
  },
@@ -7515,6 +8085,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 45,
     "name": "Nasus héraut de la nuit"
+   },
+   {
+    "num": 54,
+    "name": "Nasus forgeur de destins"
    }
   ]
  },
@@ -7596,6 +8170,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 36,
     "name": "Nautilus Crystalis Indomitus"
+   },
+   {
+    "num": 39,
+    "name": "Nautilus de pétricite"
    }
   ]
  },
@@ -7608,7 +8186,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Originaire d'une tribu disparue de Vastayas, Neeko est capable de se fondre dans n'importe quelle foule en empruntant l'apparence des autres, allant même jusqu'à absorber un soupçon de leur état émotionnel pour différencier un instant les amis des...",
   "passive": {
    "name": "Mirage inné",
-   "description": "Neeko peut prendre l'apparence d'un champion allié. Se faire blesser par un champion ennemi ou lancer un sort infligeant des dégâts met fin au déguisement.",
+   "description": "Neeko peut prendre l'apparence d'un champion allié ou d'autres unités sur la carte. Votre déguisement prend fin si vous subissez une immobilisation, lancez des compétences offensives, infligez des dégâts aux tourelles ennemies (uniquement si vous avez pris la forme d'un non-champion) ou si vous subissez des dégâts équivalents aux PV de votre déguisement.",
    "image": "Neeko_P.png"
   },
   "spells": [
@@ -7619,7 +8197,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Métaclonage",
-    "description": "Passivement, Neeko inflige des dégâts magiques supplémentaires toutes les 3 attaques. Elle peut activer la compétence pour envoyer un clone dans une direction.",
+    "description": "Passivement, Neeko inflige des dégâts magiques supplémentaires toutes les 3 attaques, augmentant brièvement sa vitesse de déplacement. Elle peut activer la compétence pour envoyer un clone dans une direction et la réactiver pour modifier la direction du clone.",
     "image": "NeekoW.png"
    },
    {
@@ -7629,7 +8207,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Floraison renversante",
-    "description": "Après une courte préparation, Neeko bondit dans les airs. Quand elle atterrit, les ennemis proches sont blessés et projetés dans les airs. La préparation ne se voit pas si Neeko est déguisée.",
+    "description": "Après une courte préparation, Neeko bondit dans les airs, projetant en l'air tous les ennemis proches. Quand elle atterrit, les ennemis proches sont blessés et étourdis. La préparation ne se voit pas si Neeko est déguisée.",
     "image": "NeekoR.png"
    }
   ],
@@ -7669,6 +8247,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 40,
     "name": "Neeko cosplayeuse"
+   },
+   {
+    "num": 49,
+    "name": "Neeko abeille"
+   },
+   {
+    "num": 50,
+    "name": "Neeko Café Chouchous"
    }
   ]
  },
@@ -7770,6 +8356,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 48,
     "name": "Nidalee La Ilusión"
+   },
+   {
+    "num": 58,
+    "name": "Nidalee fleur spirituelle"
    }
   ]
  },
@@ -7819,6 +8409,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 11,
     "name": "Nilah de l'assemblée"
+   },
+   {
+    "num": 21,
+    "name": "Nilah guerrière d'encre"
    }
   ]
  },
@@ -8163,6 +8757,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 38,
     "name": "T1 Orianna"
+   },
+   {
+    "num": 40,
+    "name": "Orianna légende transcendée"
    }
   ]
  },
@@ -8220,6 +8818,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 20,
     "name": "Ornn tchou-tchou"
+   },
+   {
+    "num": 29,
+    "name": "Ornn Aegis Frame"
    }
   ]
  },
@@ -8402,6 +9004,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 33,
     "name": "Poppy Café Chouchous"
+   },
+   {
+    "num": 42,
+    "name": "Poppy pyrotechnicienne"
    }
   ]
  },
@@ -8483,6 +9089,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 64,
     "name": "Pyke Nuit d'effroi"
+   },
+   {
+    "num": 74,
+    "name": "Pyke guerrier d'encre"
+   },
+   {
+    "num": 75,
+    "name": "T1 Pyke"
    }
   ]
  },
@@ -8556,6 +9170,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 40,
     "name": "Qiyana La Ilusión"
+   },
+   {
+    "num": 50,
+    "name": "Qiyana de l'Académie du combat prestige"
+   },
+   {
+    "num": 51,
+    "name": "True Damage Know My Name Qiyana"
    }
   ]
  },
@@ -8568,7 +9190,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Quinn est un chevalier-éclaireur d'élite de Demacia qui se spécialise dans les missions d'infiltration en territoire ennemi. Avec son aigle de légende, Valor, elle forme un duo inséparable dont les proies rendent souvent l'âme avant même de comprendre...",
   "passive": {
    "name": "Busard",
-   "description": "Valor, l'aigle demacien de Quinn, marque périodiquement des ennemis, les rendant vulnérables. La première attaque de base de Quinn contre une cible vulnérable inflige des dégâts physiques supplémentaires.",
+   "description": "Valor, l'aigle demacien de Quinn, marque périodiquement des ennemis avec Busard. La première attaque de base de Quinn contre une cible marquée par le Busard inflige des dégâts physiques bonus.",
    "image": "Quinn_Passive.png"
   },
   "spells": [
@@ -8579,7 +9201,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Œil d'aigle",
-    "description": "Confère passivement de plus grandes vitesses d'attaque et de déplacement à Quinn lorsqu'elle a attaqué un ennemi vulnérable. Activer pour que Valor révèle une large zone proche.",
+    "description": "Confère passivement à Quinn de la vitesse d'attaque et de la vitesse de déplacement après qu'elle a attaqué une cible marquée par Busard. Activez pour que Valor révèle une grande zone à proximité.",
     "image": "QuinnW.png"
    },
    {
@@ -8589,7 +9211,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "En territoire ennemi",
-    "description": "Quinn et Valor s'unissent pour voler à grande vitesse. Mettre fin à la compétence lance Volée fatale, qui inflige des dégâts aux ennemis proches et rend les champions vulnérables.",
+    "description": "Quinn et Valor s'unissent pour voler à grande vitesse. Mettre fin à la compétence lance Volée fatale, qui inflige des dégâts aux ennemis proches et marque les champions avec Busard.",
     "image": "QuinnR.png"
    }
   ],
@@ -8621,6 +9243,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 14,
     "name": "Quinn gardienne des étoiles"
+   },
+   {
+    "num": 24,
+    "name": "PROJET : Quinn"
    }
   ]
  },
@@ -8706,6 +9332,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 38,
     "name": "Rakan dracomancien prestige"
+   },
+   {
+    "num": 47,
+    "name": "Rakan de l'Académie du combat"
    }
   ]
  },
@@ -8718,7 +9348,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Beaucoup l'idolâtrent, certains le méprisent, mais tous restent perplexes devant l'énigmatique Rammus. Protégé par une carapace cloutée, il inspire des théories de plus en plus variées sur ses origines : demi-dieu, oracle, simple bête transformée par la...",
   "passive": {
    "name": "Carapace cloutée",
-   "description": "Les attaques de base de Rammus infligent des dégâts magiques supplémentaires qui augmentent avec son armure.",
+   "description": "Rammus gagne des dégâts d'attaque bonus en fonction de son armure et de sa résistance magique.",
    "image": "Armordillo_ScavengeArmor.png"
   },
   "spells": [
@@ -8729,12 +9359,12 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Boule défensive",
-    "description": "Rammus prend une posture défensive. Son armure et sa résistance magique sont grandement augmentées, les dégâts de Carapace cloutée sont augmentés et Rammus renvoie des dégâts aux ennemis qui lui lancent des attaques de base.",
+    "description": "Rammus prend une posture défensive. Son armure et sa résistance magique sont grandement augmentées et il renvoie des dégâts aux ennemis qui l'attaquent.",
     "image": "DefensiveBallCurl.png"
    },
    {
     "name": "Provocation frénétique",
-    "description": "Rammus provoque un champion ennemi ou un monstre, l'obligeant à s'acharner contre sa carapace. Il augmente aussi sa vitesse d'attaque pendant un court instant, mais ce bonus est prolongé quand n'importe quel autre de ses sorts est actif.",
+    "description": "Rammus provoque un champion ennemi ou un monstre, l'obligeant à s'acharner contre lui.",
     "image": "PuncturingTaunt.png"
    },
    {
@@ -8791,6 +9421,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 26,
     "name": "Rammus durian"
+   },
+   {
+    "num": 35,
+    "name": "Baron Rammus"
    }
   ]
  },
@@ -8819,12 +9453,12 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Morsure féroce/Tunnel",
-    "description": "Rek'Sai mord sa cible, infligeant des dégâts bonus si sa jauge de Fureur est pleine. Enfouie, Rek'Sai crée un tunnel durable et réutilisable. Les ennemis peuvent le détruire en se tenant sur l'une des entrées.",
+    "description": "Rek'Sai mord sa cible, infligeant des dégâts physiques, ou des dégâts bruts bonus si sa jauge de Fureur est pleine. Enfouie, Rek'Sai crée un tunnel durable et réutilisable. Les ennemis peuvent le détruire en se tenant sur l'une des entrées.",
     "image": "RekSaiE.png"
    },
    {
     "name": "Rush du Néant",
-    "description": "Rek'Sai marque passivement ses cibles en leur infligeant des dégâts. Elle peut activer cette compétence pour devenir brièvement impossible à cibler et bondir sur une cible marquée, infligeant d'importants dégâts selon les PV manquants de cette cible.",
+    "description": "Rek'Sai marque passivement ses cibles en leur infligeant des dégâts. Elle peut activer cette compétence pour devenir brièvement impossible à cibler et bondir sur une cible marquée, infligeant d'importants dégâts selon les PV max de cette cible.",
     "image": "RekSaiR.png"
    }
   ],
@@ -8858,7 +9492,7 @@ export const DDRAGON: DDChampion[] = [
  {
   "id": "Rell",
   "name": "Rell",
-  "title": "Vierge de fer",
+  "title": "Cavalière de fer",
   "partype": "Mana",
   "range": 175,
   "blurb": "Changée en arme vivante par les expériences brutales de l'académie de la Rose noire, Rell est aujourd'hui déterminée à détruire Noxus. Son enfance a été particulièrement horrible ; on lui a fait subir des choses atroces afin de perfectionner ses...",
@@ -8905,6 +9539,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 20,
     "name": "Rell de l'Ouest"
+   },
+   {
+    "num": 30,
+    "name": "Rell arénaire"
    }
   ]
  },
@@ -8962,6 +9600,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 21,
     "name": "Renata Glasc La Ilusión prestige"
+   },
+   {
+    "num": 31,
+    "name": "Renata Glasc bal masqué de la Rose noire"
    }
   ]
  },
@@ -9059,6 +9701,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 42,
     "name": "Renekton des Worlds 2023"
+   },
+   {
+    "num": 48,
+    "name": "Renekton guerrier d'encre"
    }
   ]
  },
@@ -9132,6 +9778,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 40,
     "name": "Rengar ville démoniaque"
+   },
+   {
+    "num": 49,
+    "name": "Rengar héros de guerre"
    }
   ]
  },
@@ -9241,6 +9891,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 63,
     "name": "Riven embuscade férale"
+   },
+   {
+    "num": 73,
+    "name": "Riven héroïne de guerre"
    }
   ]
  },
@@ -9253,7 +9907,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Rumble est un jeune inventeur soupe au lait. Ne disposant que de ses deux mains et d'une pile de ferraille, le yordle au tempérament de feu se fabriqua une colossale armure mécanique, dotée d'un arsenal de harpons électrifiés et de roquettes...",
   "passive": {
    "name": "Titan de bric-à-brac",
-   "description": "Chaque sort lancé par Rumble augmente sa Vapeur. Quand Rumble atteint 50% de Vapeur, il entre dans la Zone rouge, ce qui confère des effets bonus à ses compétences de base. Quand il atteint 100% de Vapeur, il entre en Surchauffe, ce qui lui octroie de la vitesse d'attaque bonus et lui permet d'infliger des dégâts supplémentaires avec ses attaques de base, mais l'empêche d'utiliser ses compétences pendant quelques secondes.",
+   "description": "Chaque compétence lancée par Rumble augmente sa Vapeur. Quand Rumble atteint 50% de Vapeur, il entre dans la Zone rouge, ce qui confère des effets bonus à ses compétences de base. Quand il atteint 100% de Vapeur, il entre en Surchauffe, ce qui lui octroie de la vitesse d'attaque bonus et lui permet d'infliger des dégâts supplémentaires avec ses attaques de base, mais l'empêche d'utiliser ses compétences pendant quelques secondes.",
    "image": "Rumble_JunkyardTitan1.png"
   },
   "spells": [
@@ -9318,13 +9972,13 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Largement considéré comme l'un des plus puissants sorciers de Runeterra, Ryze est un archimage endurci par les ans qui porte un fardeau incommensurable sur ses épaules. Armé d'une constitution à toute épreuve et d'un vaste arsenal de connaissances...",
   "passive": {
    "name": "Maîtrise des arcanes",
-   "description": "Les sorts de Ryze infligent des dégâts supplémentaires en fonction de son mana supplémentaire, et son mana max est augmenté d'un pourcentage en fonction de sa puissance.",
+   "description": "Les compétences de Ryze infligent des dégâts supplémentaires en fonction de son mana supplémentaire, et son mana max est augmenté d'un pourcentage en fonction de sa puissance.",
    "image": "Ryze_P.png"
   },
   "spells": [
    {
     "name": "Court-circuit",
-    "description": "Passivement, les autres sorts de base de Ryze réinitialisent le délai de récupération de Court-circuit et chargent une rune. Lorsque Ryze lance Court-circuit avec deux runes chargées, il gagne un bref bonus en vitesse de déplacement. À l'activation, Ryze tire une décharge de pure énergie en ligne droite, infligeant des dégâts au premier ennemi touché. Si la cible est marquée par Flux, Court-circuit inflige des dégâts supplémentaires et rebondit vers les ennemis proches marqués par Flux.",
+    "description": "Passivement, les autres compétences de base de Ryze réinitialisent le délai de récupération de Court-circuit et chargent une rune. Lorsque Ryze lance Court-circuit avec deux runes chargées, il gagne un bref bonus en vitesse de déplacement. À l'activation, Ryze tire une décharge de pure énergie en ligne droite, infligeant des dégâts au premier ennemi touché. Si la cible est marquée par Flux, Court-circuit inflige des dégâts supplémentaires et rebondit vers les ennemis proches marqués par Flux.",
     "image": "RyzeQWrapper.png"
    },
    {
@@ -9334,7 +9988,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Flux envoûtant",
-    "description": "Ryze projette un orbe de pure énergie magique qui blesse une cible et marque les ennemis proches de sa cible. Les sorts de Ryze ont des effets supplémentaires sur les ennemis marqués.",
+    "description": "Ryze projette un orbe de pure énergie magique qui blesse une cible et marque les ennemis proches de sa cible. Les compétences de Ryze ont des effets supplémentaires sur les ennemis marqués.",
     "image": "RyzeE.png"
    },
    {
@@ -9399,6 +10053,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 20,
     "name": "Ryze des arcanes"
+   },
+   {
+    "num": 29,
+    "name": "Ryze lune de sang"
    }
   ]
  },
@@ -9456,6 +10114,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 30,
     "name": "Samira combattante spirituelle"
+   },
+   {
+    "num": 33,
+    "name": "Samira bal masqué de la Rose noire"
+   },
+   {
+    "num": 35,
+    "name": "Professeure Samira de l'Académie"
    }
   ]
  },
@@ -9545,6 +10211,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 36,
     "name": "Sejuani héroïne de guerre"
+   },
+   {
+    "num": 48,
+    "name": "Sejuani dresseuse de chien"
    }
   ]
  },
@@ -9622,6 +10292,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 56,
     "name": "Senna élue de l'hiver"
+   },
+   {
+    "num": 63,
+    "name": "Senna justice masquée"
+   },
+   {
+    "num": 72,
+    "name": "Senna limier de guerre"
+   },
+   {
+    "num": 81,
+    "name": "True Damage Know My Name Senna"
    }
   ]
  },
@@ -9699,6 +10381,22 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 43,
     "name": "Séraphine colombe de combat"
+   },
+   {
+    "num": 50,
+    "name": "Séraphine ravioles adorées"
+   },
+   {
+    "num": 59,
+    "name": "Séraphine pyrotechnicienne"
+   },
+   {
+    "num": 68,
+    "name": "T1 Séraphine"
+   },
+   {
+    "num": 69,
+    "name": "Séraphine mélodie du cœur"
    }
   ]
  },
@@ -9772,6 +10470,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 56,
     "name": "HEARTSTEEL Sett"
+   },
+   {
+    "num": 66,
+    "name": "Sett serpent radieux"
+   },
+   {
+    "num": 67,
+    "name": "Sett fleur spirituelle onsen"
+   },
+   {
+    "num": 76,
+    "name": "HEARTSTEEL Live My Life Sett prestige"
    }
   ]
  },
@@ -9869,6 +10579,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 54,
     "name": "Shaco Nuit d'effroi"
+   },
+   {
+    "num": 64,
+    "name": "Chatco"
+   },
+   {
+    "num": 71,
+    "name": "Shaco du Pandémonium prestige"
    }
   ]
  },
@@ -9954,6 +10672,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 49,
     "name": "Shen gardien de cendres"
+   },
+   {
+    "num": 51,
+    "name": "Shen des Trois Honneurs"
+   },
+   {
+    "num": 54,
+    "name": "Shen de l'Alliance brisée"
    }
   ]
  },
@@ -9962,33 +10688,33 @@ export const DDRAGON: DDChampion[] = [
   "name": "Shyvana",
   "title": "Demi-dragon",
   "partype": "Fureur",
-  "range": 125,
-  "blurb": "Shyvana est une créature dont le cœur palpite au rythme brûlant d'un éclat de rune magique. Bien qu'elle paraisse souvent humanoïde, elle peut se transformer à volonté en un terrifiant dragon, crachant des flammes sur ses ennemis. Après avoir sauvé la...",
+  "range": 150,
+  "blurb": "Shyvana est une redoutable guerrière demi-dragon. Bien qu'elle prenne souvent une apparence humanoïde, elle règne également sur les cieux en tant que dragon, réduisant ses ennemis en cendres grâce à son souffle ardent. Depuis qu'elle a sauvé la vie du...",
   "passive": {
-   "name": "Fureur d'enfant de dragon",
-   "description": "Shyvana inflige des dégâts supplémentaires aux dragons et augmente son armure et sa résistance magique. Plus Shyvana et ses alliés tuent de dragons, plus elle augmente son armure et sa résistance magique.",
-   "image": "ShyvanaReinforcedScales.png"
+   "name": "Armure d'écailles",
+   "description": "Les éliminations de champions ennemis, de grands sbires et de grands monstres confèrent à Shyvana des effets Armure d'écailles, améliorant ses résistances.",
+   "image": "Shyvana_Passive.png"
   },
   "spells": [
    {
-    "name": "Morsure double",
-    "description": "Shyvana frappe deux fois à sa prochaine attaque et gagne un bonus en vitesse d'attaque pour ses prochaines attaques. Les attaques de base réduisent le délai de récupération de Morsure double de 0.5 sec. Forme de dragon : Morsure double blesse toutes les unités devant Shyvana.",
-    "image": "ShyvanaDoubleAttack.png"
+    "name": "Frappe enflammée",
+    "description": "La prochaine attaque de Shyvana frappe à la fois la cible et la zone environnante. Cette compétence peut être réactivée. Lorsque Shyvana est en forme de dragon, la compétence bénéficie d'une réactivation supplémentaire, infligeant d'énormes dégâts à une cible unique.",
+    "image": "ShyvanaQ.png"
    },
    {
-    "name": "Combustion",
-    "description": "Shyvana s'enveloppe de feu, infligeant des dégâts magiques chaque seconde aux ennemis proches et se déplaçant plus vite pendant 3 sec. Tant que dure Combustion, les attaques de base de Shyvana infligent de nouveau une partie de ces dégâts. Le bonus de vitesse de déplacement diminue progressivement. Les attaques de base prolongent la durée de Combustion. Forme de dragon : la taille de Combustion augmente.",
-    "image": "ShyvanaImmolationAura.png"
+    "name": "Égide de feu",
+    "description": "Shyvana gagne un bouclier, de la vitesse de déplacement et, après un court délai, la zone autour d'elle explose. Lorsqu'elle est en forme de dragon, l'explosion lui octroie des soins si elle touche un champion ennemi.",
+    "image": "ShyvanaW.png"
    },
    {
-    "name": "Souffle de flammes",
-    "description": "Shyvana lance une boule de feu qui blesse tous les ennemis touchés et laisse des cendres sur les cibles, les marquant pendant 5 sec. À l'impact, les attaques de base de Shyvana contre une cible marquée infligent des dégâts équivalents à un pourcentage des PV max de la cible. Forme de dragon : Souffle de flammes explose à l'impact ou à l'endroit ciblé, infligeant des dégâts supplémentaires et brûlant le sol pendant un court instant.",
-    "image": "ShyvanaFireball.png"
+    "name": "Éruption",
+    "description": "Shyvana lance une boule de feu qui explose en touchant un grand ennemi et le ralentit. En forme de dragon, la boule de feu traverse et explose au contact des grands ennemis, laissant derrière elle une traînée de feu.",
+    "image": "ShyvanaE.png"
    },
    {
     "name": "Vol du dragon",
-    "description": "Shyvana se transforme en dragon et s'envole vers l'endroit ciblé. Les ennemis sur sa route subissent des dégâts et sont repoussés vers la zone cible. Shyvana gagne passivement de la Fureur chaque seconde, plus 2 pts de Fureur par attaque de base.",
-    "image": "ShyvanaTransformCast.png"
+    "description": "Shyvana se transforme en dragon et bondit en avant, faisant fuir les ennemis sur son passage. Sous forme de dragon, elle devient plus grande et ses compétences de base sont renforcées.",
+    "image": "ShyvanaR.png"
    }
   ],
   "skins": [
@@ -10139,7 +10865,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Feu intérieur",
-    "description": "Sion s'entoure d'un bouclier et peut réactiver le sort au bout de 3 sec pour infliger des dégâts magiques aux ennemis proches. Quand Sion tue des ennemis, ses PV max sont passivement augmentés.",
+    "description": "Sion s'entoure d'un bouclier et peut réactiver la compétence au bout de 3 sec pour infliger des dégâts magiques aux ennemis proches. Quand Sion tue des ennemis, ses PV max sont passivement augmentés.",
     "image": "SionW.png"
    },
    {
@@ -10193,13 +10919,21 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 40,
     "name": "Sion paladin cosmique"
+   },
+   {
+    "num": 49,
+    "name": "Sion arénaire"
+   },
+   {
+    "num": 50,
+    "name": "Sion pizzaiolo"
    }
   ]
  },
  {
   "id": "Sivir",
   "name": "Sivir",
-  "title": "Vierge martiale",
+  "title": "Mercenaire du désert",
   "partype": "Mana",
   "range": 500,
   "blurb": "Sivir est une célèbre chasseuse de trésors et capitaine de mercenaires œuvrant dans le désert de Shurima. Armée de sa légendaire lame en croix, elle a triomphé d'innombrables batailles pour les clients prêts à honorer ses tarifs exorbitants. Connue pour...",
@@ -10306,6 +11040,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 70,
     "name": "Anni-Sivir-saire"
+   },
+   {
+    "num": 72,
+    "name": "PROJET : Sivir"
    }
   ]
  },
@@ -10367,6 +11105,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 5,
     "name": "Skarner dard cosmique"
+   },
+   {
+    "num": 14,
+    "name": "Skarner du royaume des mechas"
    }
   ]
  },
@@ -10412,6 +11154,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 1,
     "name": "Smolder écailles célestes"
+   },
+   {
+    "num": 11,
+    "name": "Smolder le renne"
    }
   ]
  },
@@ -10445,7 +11191,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Crescendo",
-    "description": "Sona joue son accord ultime, étourdissant les champions ennemis, les forçant à danser et leur infligeant des dégâts magiques. Chaque rang réduit le délai de récupération de base des compétences de base de Sona.",
+    "description": "Sona joue son accord ultime, étourdissant les champions ennemis, les forçant à danser et leur infligeant des dégâts magiques.",
     "image": "SonaR.png"
    }
   ],
@@ -10509,6 +11255,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 56,
     "name": "Sona héroïne de guerre"
+   },
+   {
+    "num": 66,
+    "name": "Sona fleur spirituelle onsen"
+   },
+   {
+    "num": 75,
+    "name": "Sona requiem prestige"
+   },
+   {
+    "num": 77,
+    "name": "DJ Sona remix ultime"
    }
   ]
  },
@@ -10614,6 +11372,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 44,
     "name": "Soraka de la cour féérique"
+   },
+   {
+    "num": 53,
+    "name": "Soraka flora fatalis"
+   },
+   {
+    "num": 63,
+    "name": "Soraka du Chant de l'océan"
    }
   ]
  },
@@ -10691,6 +11457,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 33,
     "name": "Swain de la Chasse éternelle prestige"
+   },
+   {
+    "num": 42,
+    "name": "Swain roi du poulet frit"
    }
   ]
  },
@@ -10764,6 +11534,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 46,
     "name": "Sylas du pulsar sombre"
+   },
+   {
+    "num": 53,
+    "name": "T1 Sylas prestige"
    }
   ]
  },
@@ -10853,6 +11627,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 54,
     "name": "Syndra de l'assemblée"
+   },
+   {
+    "num": 65,
+    "name": "Syndra ravioles adorées"
    }
   ]
  },
@@ -10918,6 +11696,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 30,
     "name": "Tahm Kench des rouleaux de Shan Hai"
+   },
+   {
+    "num": 39,
+    "name": "Tahm Crocc"
    }
   ]
  },
@@ -10979,6 +11761,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 21,
     "name": "Taliyah Crystalis"
+   },
+   {
+    "num": 24,
+    "name": "Taliyah héritage de Durand"
    }
   ]
  },
@@ -11064,6 +11850,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 49,
     "name": "Talon embuscade férale"
+   },
+   {
+    "num": 59,
+    "name": "Talon arénaire"
    }
   ]
  },
@@ -11076,7 +11866,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Taric est la Manifestation du Protecteur, doté d'un incroyable pouvoir en tant que gardien de la vie, de l'amour et de la beauté sur Runeterra. Couvert d'opprobre pour avoir abandonné son devoir et exilé de sa terre natale de Demacia, Taric a entrepris...",
   "passive": {
    "name": "Plastronneur",
-   "description": "Lancer des sorts renforce les 2 prochaines attaques de base de Taric, leur permettant d'infliger des dégâts magiques supplémentaires, de réduire les délais de récupération de ses sorts et de s'enchaîner rapidement.",
+   "description": "Lancer des compétences renforce les 2 prochaines attaques de base de Taric, leur permettant d'infliger des dégâts magiques supplémentaires, de réduire les délais de récupération de ses compétences et de s'enchaîner rapidement.",
    "image": "Taric_Passive.png"
   },
   "spells": [
@@ -11087,7 +11877,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Bastion",
-    "description": "Augmente passivement l'armure de Taric et de tout champion allié affecté par Bastion. À l'activation, offre un bouclier à un allié et ce dernier bénéficie de l'effet Bastion aussi longtemps qu'il reste près de Taric. Les sorts de Taric se lancent également depuis l'allié affecté par Bastion.",
+    "description": "Augmente passivement l'armure de Taric et de tout champion allié affecté par Bastion. À l'activation, offre un bouclier à un allié et ce dernier bénéficie de l'effet Bastion aussi longtemps qu'il reste près de Taric. Les compétences de Taric se lancent également depuis l'allié affecté par Bastion.",
     "image": "TaricW.png"
    },
    {
@@ -11129,6 +11919,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 18,
     "name": "Taric astro-groove"
+   },
+   {
+    "num": 27,
+    "name": "Taric briseur de destins"
    }
   ]
  },
@@ -11142,7 +11936,7 @@ export const DDRAGON: DDChampion[] = [
   "passive": {
    "name": "Guérilla",
    "description": "Si Teemo reste immobile et sans agir pendant un court instant, il devient invisible indéfiniment. Dans les herbes hautes, Teemo peut activer et maintenir son invisibilité tout en se déplaçant. Quand il quitte son invisibilité, Teemo profite de l'Effet de surprise, augmentant sa vitesse d'attaque pendant quelques secondes.",
-   "image": "TeemoPassive.ASU_Teemo.png"
+   "image": "TeemoPassive.png"
   },
   "spells": [
    {
@@ -11157,7 +11951,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Tir toxique",
-    "description": "Toutes les attaques de Teemo empoisonnent la cible, infligeant des dégâts à l'impact puis chaque seconde pendant 4 sec.",
+    "description": "Toutes les attaques de Teemo empoisonnent la cible, infligeant des dégâts %i:OnHit% à l'impact puis chaque seconde pendant 4 sec.",
     "image": "TeemoE.png"
    },
    {
@@ -11226,6 +12020,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 47,
     "name": "Teemo astro-groove"
+   },
+   {
+    "num": 54,
+    "name": "Teemo fleur spirituelle onsen"
    }
   ]
  },
@@ -11432,6 +12230,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 61,
     "name": "Tristana de la cour féérique"
+   },
+   {
+    "num": 70,
+    "name": "Tristana bergère de la pluie"
+   },
+   {
+    "num": 79,
+    "name": "Tristana légende transcendée"
+   },
+   {
+    "num": 80,
+    "name": "Tristana légende immortalisée"
    }
   ]
  },
@@ -11594,6 +12404,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 27,
     "name": "Tryndamere héros de guerre"
+   },
+   {
+    "num": 37,
+    "name": "Tryndamere Darkin"
    }
   ]
  },
@@ -11606,7 +12420,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Twisted Fate est un virtuose des cartes à la réputation ambiguë qui a parcouru le monde entier pour l'éblouir de son charme et de ses talents, s'attirant l'admiration et la haine des riches comme des pigeons. Il prend rarement les choses au sérieux...",
   "passive": {
    "name": "Dé pipé",
-   "description": "Quand il tue une unité, Twisted Fate lance son dé ''porte-bonheur'' et reçoit entre 1 et 6 PO supplémentaires.",
+   "description": "Quand il tue une unité, Twisted Fate lance son dé « porte-bonheur » et reçoit entre 1 et 6 PO supplémentaires.",
    "image": "Cardmaster_SealFate.png"
   },
   "spells": [
@@ -11695,6 +12509,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 36,
     "name": "Twisted Fate astro-groove"
+   },
+   {
+    "num": 45,
+    "name": "Twisted Fate héros de guerre"
    }
   ]
  },
@@ -11707,7 +12525,7 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Rat de Zaun, pesteux de naissance, connaisseur en saleté par passion, Twitch n'a pas peur de se salir les pattes. Armé d'une arbalète chimique qu'il pointe droit sur le cœur de Piltover, Twitch s'est juré de montrer aux gens de la surface à quel point...",
   "passive": {
    "name": "Venin mortel",
-   "description": "Les attaques de base de Twitch contaminent sa cible, lui infligeant des dégâts bruts chaque seconde.",
+   "description": "Les attaques de base de Twitch contaminent sa cible %i:OnHit% à l'impact, lui infligeant des dégâts bruts chaque seconde.",
    "image": "Twitch_Passive.png"
   },
   "spells": [
@@ -11788,6 +12606,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 55,
     "name": "Twitch au fromage"
+   },
+   {
+    "num": 64,
+    "name": "Twitch arbalète à eau"
    }
   ]
  },
@@ -11918,6 +12740,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 23,
     "name": "Urgot Nuit d'effroi"
+   },
+   {
+    "num": 32,
+    "name": "Urgot plombier de l'extrême"
+   },
+   {
+    "num": 41,
+    "name": "Urgot dieu ancien"
    }
   ]
  },
@@ -12011,6 +12841,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 53,
     "name": "Varus empyréen"
+   },
+   {
+    "num": 60,
+    "name": "Varus fleur spirituelle"
+   },
+   {
+    "num": 69,
+    "name": "T1 Varus"
    }
   ]
  },
@@ -12120,6 +12958,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 55,
     "name": "Vayne dracomancienne"
+   },
+   {
+    "num": 64,
+    "name": "Vayne légende transcendée"
+   },
+   {
+    "num": 67,
+    "name": "Vayne malédiction démoniaque"
    }
   ]
  },
@@ -12132,13 +12978,13 @@ export const DDRAGON: DDChampion[] = [
   "blurb": "Maître enthousiaste de la magie noire, Veigar s'est approprié des pouvoirs que peu de mortels osent approcher. Habitant de Bandle à l'esprit libre, il veut repousser les limites de la magie yordle et se tourner vers les textes arcaniques qui sont restés...",
   "passive": {
    "name": "Pouvoir maléfique phénoménal",
-   "description": "Veigar est le plus grand mal qui ait jamais frappé Runeterra, et son pouvoir est encore en pleine croissance ! Frapper un champion ennemi avec un sort, tuer un champion ou effectuer une assistance octroie à Veigar un bonus permanent en puissance.",
+   "description": "Veigar est le plus grand mal qui ait jamais frappé Runeterra, et son pouvoir est encore en pleine croissance ! Frapper un champion ennemi avec une compétence, tuer un champion ou effectuer une assistance octroie à Veigar un bonus permanent en puissance.",
    "image": "VeigarEntropy.png"
   },
   "spells": [
    {
     "name": "Coup malin",
-    "description": "Veigar lance une boule d'énergie des ténèbres, infligeant des dégâts magiques aux deux premiers ennemis touchés. Les unités tuées par ce sort confèrent à Veigar un gain de puissance permanent.",
+    "description": "Veigar lance une boule d'énergie des ténèbres, infligeant des dégâts magiques aux deux premiers ennemis touchés. Les unités tuées par cette compétence confèrent à Veigar un gain de puissance permanent.",
     "image": "VeigarBalefulStrike.png"
    },
    {
@@ -12221,6 +13067,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 60,
     "name": "Veigar Nuit d'effroi"
+   },
+   {
+    "num": 67,
+    "name": "Veigar chambre magmatique prestige"
    }
   ]
  },
@@ -12239,7 +13089,7 @@ export const DDRAGON: DDChampion[] = [
   "spells": [
    {
     "name": "Fission du plasma",
-    "description": "Vel'Koz tire un projectile de plasma qui se divise en deux quand il touche un ennemi ou quand le sort est réactivé. Le projectile ralentit et blesse à l'impact.",
+    "description": "Vel'Koz tire un projectile de plasma qui se divise en deux quand il touche un ennemi ou quand la compétence est réactivée. Le projectile ralentit et blesse à l'impact.",
     "image": "VelkozQ.png"
    },
    {
@@ -12286,6 +13136,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 20,
     "name": "Vel'Koz abeille"
+   },
+   {
+    "num": 29,
+    "name": "Vel'Koz spaghetti"
    }
   ]
  },
@@ -12335,13 +13189,21 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 10,
     "name": "Vex empyréenne"
+   },
+   {
+    "num": 20,
+    "name": "Vex visionnaire"
+   },
+   {
+    "num": 29,
+    "name": "Vex clown triste"
    }
   ]
  },
  {
   "id": "Vi",
   "name": "Vi",
-  "title": "Cogne de Piltover",
+  "title": "Pacifieuse de Piltover",
   "partype": "Mana",
   "range": 125,
   "blurb": "Élevée dans les quartiers louches de Zaun, Vi est une femme sans peur, mais pas sans reproche, au tempérament bouillant, impulsif, qui n'a qu'un respect mesuré pour l'autorité. Elle a toujours été une survivante astucieuse, que ce soit lorsqu'elle...",
@@ -12424,6 +13286,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 48,
     "name": "Vi bagarreuse d'Arcane"
+   },
+   {
+    "num": 49,
+    "name": "T1 Vi"
    }
   ]
  },
@@ -12489,6 +13355,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 37,
     "name": "Viego des Worlds 2024"
+   },
+   {
+    "num": 43,
+    "name": "Viego roi revenant"
    }
   ]
  },
@@ -12502,7 +13372,7 @@ export const DDRAGON: DDChampion[] = [
   "passive": {
    "name": "Glorieuse évolution",
    "description": "Viktor gagne des fragments Hextech chaque fois qu'il tue un ennemi. Tous les 100 fragments Hextech, Viktor améliore définitivement une de ses compétences actives. Après avoir amélioré toutes ses compétences de base, il peut récupérer 100 fragments Hextech pour améliorer sa compétence ultime.",
-   "image": "Viktor_Passive.ViktorVGU.png"
+   "image": "Viktor_Passive.png"
   },
   "spells": [
    {
@@ -12558,6 +13428,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 24,
     "name": "Viktor sauveur d'Arcane"
+   },
+   {
+    "num": 25,
+    "name": "Viktor héraut des machines"
    }
   ]
  },
@@ -12591,7 +13465,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Peste sanguine",
-    "description": "Vladimir contamine une zone avec une peste virulente. Les ennemis infectés subissent plus de dégâts pendant la durée du sort. Après quelques secondes, Peste sanguine inflige des dégâts magiques aux ennemis infectés et rend des PV à Vladimir pour chaque champion ennemi touché.",
+    "description": "Vladimir contamine une zone avec une peste virulente. Les ennemis infectés subissent plus de dégâts pendant la durée de la compétence. Après quelques secondes, Peste sanguine inflige des dégâts magiques aux ennemis infectés et rend des PV à Vladimir pour chaque champion ennemi touché.",
     "image": "VladimirHemoplague.png"
    }
   ],
@@ -12647,6 +13521,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 39,
     "name": "Vladimir de l'Alliance brisée"
+   },
+   {
+    "num": 48,
+    "name": "Vladimir bal masqué de la Rose noire"
+   },
+   {
+    "num": 49,
+    "name": "Vladimir psychoguerrier"
    }
   ]
  },
@@ -12724,6 +13606,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 19,
     "name": "Volibear esprit d'encre"
+   },
+   {
+    "num": 29,
+    "name": "Volibear fleur spirituelle onsen"
+   },
+   {
+    "num": 38,
+    "name": "Volibear des neiges"
    }
   ]
  },
@@ -12747,7 +13637,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Traque sanguinaire",
-    "description": "Warwick repère les ennemis qui ont moins de 50% de leurs PV et obtient contre eux des bonus en vitesse de déplacement et en vitesse d'attaque. Contre les ennemis qui ont moins de 20% de leurs PV, ces bonus sont triplés.",
+    "description": "Warwick repère les ennemis qui ont moins de 50% de leurs PV et obtient contre eux des bonus en vitesse de déplacement et en vitesse d'attaque. Contre les ennemis qui ont moins de 25% de leurs PV, ces bonus sont triplés.",
     "image": "WarwickW.png"
    },
    {
@@ -12825,6 +13715,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 56,
     "name": "Warwick Vander d'Arcane"
+   },
+   {
+    "num": 58,
+    "name": "Warwick limier de guerre"
    }
   ]
  },
@@ -12910,6 +13804,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 47,
     "name": "Xayah chauve-souris de combat"
+   },
+   {
+    "num": 57,
+    "name": "Xayah de l'Académie du combat"
    }
   ]
  },
@@ -12983,6 +13881,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 30,
     "name": "Xerath Crystalis Indomitus"
+   },
+   {
+    "num": 32,
+    "name": "Xerath de pétricite corrompu"
    }
   ]
  },
@@ -12996,7 +13898,7 @@ export const DDRAGON: DDChampion[] = [
   "passive": {
    "name": "Détermination",
    "description": "Toutes les 3 attaques, Xin Zhao inflige des dégâts supplémentaires et récupère des PV.",
-   "image": "XinZhaoP.png"
+   "image": "XinZhaoReworkP.png"
   },
   "spells": [
    {
@@ -13011,12 +13913,12 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Charge audacieuse",
-    "description": "Xin Zhao charge un ennemi, augmentant sa vitesse d'attaque, infligeant des dégâts à tous les ennemis dans la zone et les ralentissant brièvement. La portée de Charge audacieuse est augmentée contre les ennemis défiés.",
+    "description": "Xin Zhao charge un ennemi, augmentant sa vitesse d'attaque, infligeant des dégâts à tous les ennemis dans la zone et les ralentissant brièvement. La portée de cette compétence est augmentée contre les ennemis défiés.",
     "image": "XinZhaoE.png"
    },
    {
     "name": "Garde circulaire",
-    "description": "Xin Zhao défie un ennemi qu'il a récemment blessé. Xin Zhao inflige des dégâts aux ennemis proches en fonction de leurs PV actuels et repousse les cibles non défiées. Il est ensuite immunisé contre les dégâts infligés par les champions hors du cercle créé.",
+    "description": "Xin Zhao défie passivement un ennemi qu'il a récemment blessé. Lorsque la compétence est activée, Xin Zhao inflige des dégâts aux ennemis proches en fonction de leurs PV actuels et repousse les cibles non défiées. Il est ensuite immunisé contre les dégâts infligés par les champions hors du cercle créé.",
     "image": "XinZhaoR.png"
    }
   ],
@@ -13064,6 +13966,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 36,
     "name": "Xin Zhao pyrotechnicien"
+   },
+   {
+    "num": 47,
+    "name": "Xin Zhao des Épreuves du crépuscule"
+   },
+   {
+    "num": 53,
+    "name": "T1 Xin Zhao"
    }
   ]
  },
@@ -13173,6 +14083,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 87,
     "name": "Yasuo héraut de la nuit genèse"
+   },
+   {
+    "num": 88,
+    "name": "Yasuo pétales de printemps"
+   },
+   {
+    "num": 97,
+    "name": "True Damage Know My Name Yasuo"
    }
   ]
  },
@@ -13191,7 +14109,7 @@ export const DDRAGON: DDChampion[] = [
   "spells": [
    {
     "name": "Acier mortel",
-    "description": "Donne un coup d'estoc, blessant tous les ennemis sur une ligne. À l'impact, octroie un effet Tempête menaçante pendant quelques secondes. À 2 effets cumulés, Acier mortel permet à Yone de se ruer vers l'avant dans une rafale de vent qui projette les ennemis dans les airs. Acier mortel est considéré comme une attaque de base et est donc renforcé par les mêmes choses.",
+    "description": "Yone donne un coup d'estoc devant lui, blessant tous les ennemis sur une ligne. À l'impact, cela lui octroie un effet Tempête menaçante pendant quelques secondes. À 2 effets cumulés, Acier mortel permet à Yone de se ruer vers l'avant dans une rafale de vent qui projette les ennemis dans les airs.",
     "image": "YoneQ.png"
    },
    {
@@ -13250,6 +14168,18 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 58,
     "name": "Yone de l'Ouest pacificateur"
+   },
+   {
+    "num": 65,
+    "name": "Yone justice masquée"
+   },
+   {
+    "num": 74,
+    "name": "T1 Yone"
+   },
+   {
+    "num": 77,
+    "name": "HEARTSTEEL Live My Life Yone"
    }
   ]
  },
@@ -13268,7 +14198,7 @@ export const DDRAGON: DDChampion[] = [
   "spells": [
    {
     "name": "Derniers sacrements",
-    "description": "La prochaine attaque de Yorick infligera des dégâts supplémentaires et le soignera. Si la cible meurt, cela crée une tombe.",
+    "description": "La prochaine attaque de Yorick infligera des dégâts supplémentaires et le soignera. Si la cible est un champion, un grand monstre ou si elle meurt, cela crée une tombe.",
     "image": "YorickQ.png"
    },
    {
@@ -13278,7 +14208,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Brume endeuillée",
-    "description": "Yorick lance un globe de Brume noire qui blesse, ralentit et marque les ennemis.",
+    "description": "Yorick lance un globe de Brume noire qui réduit l'armure, blesse, ralentit et marque les ennemis. Les unités invoquées gagnent de la vitesse de déplacement lorsqu'elles avancent vers les cibles marquées.",
     "image": "YorickE.png"
    },
    {
@@ -13323,6 +14253,63 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 40,
     "name": "Yorick du pulsar sombre"
+   },
+   {
+    "num": 50,
+    "name": "Yorick de l'Ouest"
+   },
+   {
+    "num": 59,
+    "name": "Père Yorick"
+   }
+  ]
+ },
+ {
+  "id": "Yunara",
+  "name": "Yunara",
+  "title": "Foi inébranlable",
+  "partype": "Mana",
+  "range": 575,
+  "blurb": "Par son dévouement inébranlable envers Ionia, Yunara a passé des siècles retirée dans le royaume spirituel pour perfectionner sa maîtrise des Aion Er'na, une relique légendaire du Kinkou. Malgré tous les sacrifices qu'elle a accomplis, Yunara a su...",
+  "passive": {
+   "name": "Serment aux Terres premières",
+   "description": "Les coups critiques de Yunara infligent des dégâts magiques bonus.",
+   "image": "Yunara_Passive.png"
+  },
+  "spells": [
+   {
+    "name": "Déchaînement spirituel",
+    "description": "Yunara gagne de la vitesse d'attaque, des dégâts bonus à l'impact et ses attaques rebondissent sur les ennemis proches.",
+    "image": "YunaraQ.png"
+   },
+   {
+    "name": "Arc du jugement | Arc de la ruine",
+    "description": "Yunara lance un grain de chapelet virevoltant qui inflige des dégâts et ralentit les ennemis. En transe, elle tire à la place un rayon qui inflige des dégâts et ralentit les ennemis.",
+    "image": "YunaraW.png"
+   },
+   {
+    "name": "Célérité des kanmei | Ombres ineffables",
+    "description": "Yunara gagne de la vitesse de déplacement et devient fantomatique. Si elle est en état de transe, elle fait une ruée à la place.",
+    "image": "YunaraE.png"
+   },
+   {
+    "name": "Transe",
+    "description": "Yunara entre dans une transe qui améliore ses compétences de base.",
+    "image": "YunaraR.png"
+   }
+  ],
+  "skins": [
+   {
+    "num": 0,
+    "name": "Classique"
+   },
+   {
+    "num": 1,
+    "name": "Yunara fleur spirituelle onsen"
+   },
+   {
+    "num": 10,
+    "name": "T1 Yunara"
    }
   ]
  },
@@ -13336,7 +14323,7 @@ export const DDRAGON: DDChampion[] = [
   "passive": {
    "name": "Chat-maraderie",
    "description": "Périodiquement, quand Yuumi frappe un champion avec une attaque ou une compétence, elle récupère des PV et soigne le prochain allié auquel elle s'attache. Lorsque Yuumi est attachée à un allié, elle génère un lien spécial avec lui. L'allié avec lequel son lien est le plus fort renforce les compétences de Yuumi quand elle est attachée à lui.",
-   "image": "YuumiP.png"
+   "image": "YuumiP2.png"
   },
   "spells": [
    {
@@ -13396,6 +14383,59 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 50,
     "name": "Yuumi cyber-chat prestige"
+   },
+   {
+    "num": 61,
+    "name": "Yuumi héraut de la nuit"
+   },
+   {
+    "num": 70,
+    "name": "Yuumi pyrotechnicienne"
+   }
+  ]
+ },
+ {
+  "id": "Zaahen",
+  "name": "Zaahen",
+  "title": "Incorruptible",
+  "partype": "Mana",
+  "range": 175,
+  "blurb": "Dieu déchu maniant à la fois le divin et l'impie, Zaahen traque ses frères et sœurs Darkin tout en résistant à la corruption qui menace de le consumer. Autrefois scellé volontairement dans son glaive pour ne pas succomber à la folie, il est désormais...",
+  "passive": {
+   "name": "Guerrier immortel",
+   "description": "Les attaques et compétences de Zaahen qui touchent un champion ennemi lui octroient des effets de Détermination. Chaque effet lui octroie des dégâts d'attaque bonus. Au maximum d'effets cumulés, Zaahen gagne des dégâts d'attaque et peut revenir à la vie.",
+   "image": "ZaahenP.png"
+  },
+  "spells": [
+   {
+    "name": "Glaive des Darkin",
+    "description": "Lors de sa prochaine attaque, Zaahen taillade deux fois sa cible, infligeant des dégâts bonus et récupérant des PV. Zaahen peut relancer cette compétence pour que sa prochaine attaque inflige des dégâts bonus et projette sa cible dans les airs.",
+    "image": "ZaahenQ.png"
+   },
+   {
+    "name": "Retour redoutable",
+    "description": "Zaahen donne un coup d'estoc dans une direction, infligeant des dégâts aux ennemis touchés et les attirant vers lui.",
+    "image": "ZaahenW.png"
+   },
+   {
+    "name": "Incursion dorée",
+    "description": "Zaahen se rue dans une direction et lance une taillade autour de lui.",
+    "image": "ZaahenE.png"
+   },
+   {
+    "name": "Libération inexorable",
+    "description": "Zaahen s'élève dans les airs, puis redescend en piqué, infligeant des dégâts aux ennemis et se soignant d'une partie des dégâts infligés.",
+    "image": "ZaahenR.png"
+   }
+  ],
+  "skins": [
+   {
+    "num": 0,
+    "name": "Classique"
+   },
+   {
+    "num": 1,
+    "name": "Zaahen du Voyage immortel"
    }
   ]
  },
@@ -13461,6 +14501,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 24,
     "name": "Zac nachos"
+   },
+   {
+    "num": 33,
+    "name": "Zac astro-groove"
    }
   ]
  },
@@ -13550,6 +14594,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 58,
     "name": "Zed lune de sang"
+   },
+   {
+    "num": 68,
+    "name": "Zed fléau galactique quantique"
+   },
+   {
+    "num": 69,
+    "name": "Zed fleur spirituelle prestige"
    }
   ]
  },
@@ -13558,7 +14610,7 @@ export const DDRAGON: DDChampion[] = [
   "name": "Zeri",
   "title": "Étincelle de Zaun",
   "partype": "Mana",
-  "range": 500,
+  "range": 550,
   "blurb": "Zeri est une jeune femme vive et téméraire originaire des quartiers défavorisés de Zaun. Elle canalise son électricité intérieure afin de la charger dans un fusil conçu spécialement pour elle. Son pouvoir magique est le reflet de ses émotions, et ses...",
   "passive": {
    "name": "Batterie vivante",
@@ -13578,7 +14630,7 @@ export const DDRAGON: DDChampion[] = [
    },
    {
     "name": "Charge ionique",
-    "description": "Zeri effectue une courte ruée et renforce ses 3 prochaines Rafales, qui deviennent perforantes. Elle bondit par-dessus tous les obstacles qu'elle touche.",
+    "description": "Zeri effectue une courte ruée et renforce Rafale, qui devient perforante. Elle bondit par-dessus tous les obstacles qu'elle touche.",
     "image": "ZeriE.png"
    },
    {
@@ -13611,6 +14663,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 29,
     "name": "Zeri Nuit d'effroi prestige"
+   },
+   {
+    "num": 40,
+    "name": "Zeri merveille hivernale"
    }
   ]
  },
@@ -13696,6 +14752,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 33,
     "name": "Ziggs La Ilusión"
+   },
+   {
+    "num": 43,
+    "name": "Ziggs pyrotechnicien"
    }
   ]
  },
@@ -13765,6 +14825,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 14,
     "name": "Zilean élu de l'hiver"
+   },
+   {
+    "num": 24,
+    "name": "Zilean des arcanes"
    }
   ]
  },
@@ -13838,6 +14902,14 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 33,
     "name": "Zoé du pulsar sombre"
+   },
+   {
+    "num": 43,
+    "name": "Zoé manifestation éternelle prestige"
+   },
+   {
+    "num": 45,
+    "name": "Zoé Café Chouchous"
    }
   ]
  },
@@ -13923,6 +14995,10 @@ export const DDRAGON: DDChampion[] = [
    {
     "num": 55,
     "name": "Zyra lune de sang"
+   },
+   {
+    "num": 64,
+    "name": "Zyra fleur spirituelle"
    }
   ]
  }

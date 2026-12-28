@@ -6,7 +6,7 @@ import { sfx } from '../lib/audio';
 import { L } from '../lib/i18n';
 import { dailyRng, formatDateFr, playKey } from '../lib/random';
 import { copyText } from '../lib/share';
-import { loadDaily, recordResult, saveDaily, type ModeKey } from '../lib/storage';
+import { loadRun, recordResult, saveDaily, type ModeKey } from '../lib/storage';
 import { Confetti } from './Confetti';
 import { Corners } from './Deco';
 import { ModeShell } from './ModeShell';
@@ -22,6 +22,8 @@ export interface QuizOption {
 }
 
 export interface QuizRound {
+  /** question propre à cette manche, sinon celle du mode */
+  question?: string;
   prompt: ReactNode;
   options: QuizOption[];
   /** explication affichée après la réponse */
@@ -50,7 +52,7 @@ export function RoundQuiz({ meta, build, question, layout = 'grid' }: Props) {
   const [daily, setDailyState] = useState(true);
   const [tick, setTick] = useState(0);
   const rounds = useMemo(() => build(daily ? dailyRng(mode) : Math.random), [daily, tick, build, mode]);
-  const saved = useMemo(() => (daily ? loadDaily<Saved>(mode) : null), [daily, mode]);
+  const saved = useMemo(() => (daily ? loadRun<Saved>(mode) : null), [daily, mode]);
   const [answers, setAnswers] = useState<number[]>(saved?.answers ?? []);
   const [points, setPoints] = useState(saved?.points ?? 0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -63,8 +65,9 @@ export function RoundQuiz({ meta, build, question, layout = 'grid' }: Props) {
   const correct = answers.filter((a, i) => rounds[i]?.options[a]?.correct).length;
 
   useEffect(() => {
-    if (daily) saveDaily<Saved>(mode, { answers, points, done });
-  }, [daily, mode, answers, points, done]);
+    // La réponse en cours est gardée avec ses points : recharger la page ne permet pas de la rejouer.
+    if (daily) saveDaily<Saved>(mode, { answers: picked === null ? answers : [...answers, picked], points, done });
+  }, [daily, mode, answers, points, done, picked]);
 
   useEffect(() => {
     started.current = Date.now();
@@ -83,7 +86,7 @@ export function RoundQuiz({ meta, build, question, layout = 'grid' }: Props) {
     if (d === daily) return;
     sfx.click();
     setDailyState(d);
-    const s = d ? loadDaily<Saved>(mode) : null;
+    const s = d ? loadRun<Saved>(mode) : null;
     setAnswers(s?.answers ?? []);
     setPoints(s?.points ?? 0);
     setPicked(null);
@@ -153,10 +156,10 @@ export function RoundQuiz({ meta, build, question, layout = 'grid' }: Props) {
 
         {!done ? (
           <AnimatePresence mode="wait">
-            <motion.div key={`${tick}-${index}`} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="hx-panel relative p-4 sm:p-6" data-testid="quiz-round">
+            <motion.div key={`${tick}-${index}`} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30, pointerEvents: 'none' }} transition={{ duration: 0.3 }} className="hx-panel relative p-4 sm:p-6" data-testid="quiz-round">
               <Corners size={20} />
               <p className="mb-3 text-center font-mono text-[12px] uppercase tracking-[0.3em] text-gold-3">
-                {L('Manche', 'Round')} {index + 1}/{rounds.length} · {question}
+                {L('Manche', 'Round')} {index + 1}/{rounds.length} : {round.question ?? question}
               </p>
               {round.prompt}
               <div className={`mt-5 grid gap-2.5 ${layout === 'grid' ? 'sm:grid-cols-2' : ''}`}>

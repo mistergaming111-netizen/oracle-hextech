@@ -22,6 +22,32 @@ export const needFor = (s: number) => NEED[s] ?? 0;
 export const costFor = (s: number) => Math.round((COST[s] ?? 0) * (isFree('Ixtal') ? 0.75 : 1));
 export const canMerge = (id: string) => { const c = cards()[id]; return !!c && c.s < 5 && c.n > needFor(c.s); };
 export const merges = () => Object.keys(cards()).filter(canMerge).length;
+/** Toutes les fusions possibles d'un coup, des moins chères aux plus chères, dans la limite de l'essence disponible. */
+export function mergePlan(essence: number) {
+  const all = { ...cards() };
+  const total = () => Object.keys(all).reduce((n, id) => { let c = all[id]; while (c.s < 5 && c.n > needFor(c.s)) { c = { n: c.n - needFor(c.s), s: c.s + 1 }; n++; } return n; }, 0);
+  const possible = total();
+  const ids: string[] = [];
+  let cost = 0;
+  let steps = 0;
+  for (;;) {
+    const next = Object.keys(all).filter((id) => all[id].s < 5 && all[id].n > needFor(all[id].s)).sort((a, b) => costFor(all[a].s) - costFor(all[b].s))[0];
+    if (!next || cost + costFor(all[next].s) > essence) break;
+    cost += costFor(all[next].s);
+    all[next] = { n: all[next].n - needFor(all[next].s), s: all[next].s + 1 };
+    if (!ids.includes(next)) ids.push(next);
+    steps++;
+  }
+  return { all, ids, cost, steps, possible };
+}
+export function mergeAll(essence: number): string[] {
+  const p = mergePlan(essence);
+  if (!p.steps || !spendEssence(p.cost)) return [];
+  set('cards', p.all);
+  unlock('card_merge');
+  if (p.ids.some((id) => p.all[id].s === 5)) unlock('card_5');
+  return p.ids;
+}
 /** Un exemplaire est toujours gardé : seuls les doubles sont consommés. */
 export function merge(id: string): boolean {
   const all = cards();

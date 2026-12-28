@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { sfx } from '../lib/audio';
-import { loadDaily, recordResult, saveDaily, type ModeKey, type ResultInput } from '../lib/storage';
+import { loadRun, recordResult, saveDaily, type ModeKey, type ResultInput } from '../lib/storage';
 
 /** Partie d'un mode : défi du jour sauvegardé, ou parties libres enchaînées. */
 export function useSession<T extends { done: boolean }>(mode: ModeKey, fresh: T) {
   const [daily, setDailyRaw] = useState(true);
   const [run, setRun] = useState(0);
-  const [saved] = useState(() => loadDaily<T>(mode));
+  const [saved] = useState(() => loadRun<T>(mode));
   const [s, setS] = useState<T>(saved ?? fresh);
   const recorded = useRef(!!saved?.done);
 
@@ -17,7 +17,7 @@ export function useSession<T extends { done: boolean }>(mode: ModeKey, fresh: T)
   const setDaily = (d: boolean) => {
     if (d === daily) return;
     sfx.click();
-    const old = d ? loadDaily<T>(mode) : null;
+    const old = d ? loadRun<T>(mode) : null;
     recorded.current = !!old?.done;
     setDailyRaw(d);
     setS(old ?? fresh);

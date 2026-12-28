@@ -8,7 +8,7 @@ import type { ModeMeta } from '../data/modes';
 import { sfx } from '../lib/audio';
 import { finish, ghost, LAPS, PENALTY, posAt } from '../lib/ghost';
 import { L, locale } from '../lib/i18n';
-import { quick } from '../lib/quick';
+import { freshQuick } from '../lib/quick';
 import { formatDateFr } from '../lib/random';
 import { useProfile } from '../lib/profile';
 import { Avatar } from '../components/Avatar';
@@ -25,8 +25,8 @@ export function GhostPage({ meta }: { meta: ModeMeta }) {
   const t0 = useRef(0);
   const extra = useRef(0);
   const marks = useRef<number[]>([]);
-  const last = useRef('');
-  const q = useMemo(() => { const x = quick(CHAMPIONS, Math.random, last.current); last.current = x.id; return x; }, [asked]);
+  const seen = useRef<string[]>([]);
+  const q = useMemo(() => freshQuick(CHAMPIONS, seen.current), [asked]);
   useEffect(() => {
     if (phase !== 'ready') return;
     sfx.tick();

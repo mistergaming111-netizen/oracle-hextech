@@ -40,9 +40,14 @@ export function formatDateFr(key: string): string {
 
 /* --- Archives : rejouer le défi d'un jour passé --- */
 let playDate: string | null = null;
+/** Jour en cours, figé à l'ouverture d'un mode : une partie commencée avant minuit se termine sur le même défi. */
+let day = todayKey();
+let opened: string | null = null;
 
 /** Définit la date jouée (null = aujourd'hui). Refuse le futur et au-delà de 30 jours. */
-export function setPlayDate(d: string | null) {
+export function setPlayDate(d: string | null, mode: string | null = null) {
+  if (!mode || mode !== opened) day = todayKey();
+  opened = mode;
   playDate = d && isArchiveDate(d) ? d : null;
 }
 
@@ -64,7 +69,7 @@ export function archiveDays(n = 30): string[] {
 
 /** Date du défi en cours : aujourd'hui, ou le jour d'archive rejoué. */
 export function playKey(): string {
-  return playDate ?? todayKey();
+  return playDate ?? day;
 }
 
 export function isArchive(): boolean {

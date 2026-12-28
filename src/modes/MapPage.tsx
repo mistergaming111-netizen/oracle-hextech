@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Flag, Heart, Lock, Shield, Swords, Users } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ChampionImage } from '../components/ChampionImage';
 import { Corners, Ornament } from '../components/Deco';
 import { Modal } from '../components/Modal';
@@ -14,7 +14,7 @@ import { ALL_LANDS, freed, isFree, lands, liberate, LORD, near, passStage, peopl
 import { L } from '../lib/i18n';
 import { tv } from '../lib/labels';
 import { formatDateFr } from '../lib/random';
-import { quick } from '../lib/quick';
+import { freshQuick } from '../lib/quick';
 import { useStore } from '../lib/store';
 import { ChampionSheet } from './Codex';
 
@@ -131,7 +131,8 @@ function Siege({ r, onClose }: { r: Land; onClose: () => void }) {
   const [run, setRun] = useState(0);
   const pool = useMemo(() => people(r), [r]);
   const n = score.ok + score.ko;
-  const q = useMemo(() => quick(pool), [pool, n, run]);
+  const seen = useRef<string[]>([]);
+  const q = useMemo(() => freshQuick(pool, seen.current), [pool, n, run]);
   const answer = (ok: boolean) => {
     const s = { ok: score.ok + Number(ok), ko: score.ko + Number(!ok) };
     setScore(s);

@@ -11,7 +11,7 @@ import { sfx } from '../lib/audio';
 import { getLang, L, locale } from '../lib/i18n';
 import { formatDateFr, hashString, mulberry32, pick, playKey } from '../lib/random';
 import { copyText } from '../lib/share';
-import { loadDaily, pointsForAttempts, recordResult, saveDaily } from '../lib/storage';
+import { loadRun, pointsForAttempts, recordResult, saveDaily } from '../lib/storage';
 import { normalize } from '../lib/text';
 import { Suite } from '../components/Suite';
 
@@ -30,6 +30,8 @@ interface State {
 }
 
 const dailySeed = () => hashString(`hextech-item-${playKey()}`);
+/** Partie du jour enregistrée, si elle porte bien sur l'objet d'aujourd'hui. */
+const todayRun = () => { const s = loadRun<State>('item'); return s?.seed === dailySeed() ? s : fresh(dailySeed()); };
 const fresh = (seed: number): State => ({ seed, guesses: [], won: false, gaveUp: false });
 
 function ItemSearch({ onSelect, exclude, shake }: { onSelect: (i: Item) => void; exclude: string[]; shake: number }) {
@@ -91,7 +93,7 @@ function ItemSearch({ onSelect, exclude, shake }: { onSelect: (i: Item) => void;
 
 export function ItemMode({ meta }: { meta: ModeMeta }) {
   const [daily, setDailyState] = useState(true);
-  const [state, setState] = useState<State>(() => loadDaily<State>('item') ?? fresh(dailySeed()));
+  const [state, setState] = useState<State>(todayRun);
   const [shake, setShake] = useState(0);
   const [copied, setCopied] = useState(false);
   const target = useMemo(() => pick(FINISHED, mulberry32(state.seed)), [state.seed]);
@@ -107,7 +109,7 @@ export function ItemMode({ meta }: { meta: ModeMeta }) {
     if (d === daily) return;
     sfx.click();
     setDailyState(d);
-    setState(d ? (loadDaily<State>('item') ?? fresh(dailySeed())) : fresh(Math.floor(Math.random() * 2 ** 31)));
+    setState(d ? todayRun() : fresh(Math.floor(Math.random() * 2 ** 31)));
   };
 
   const guess = (i: Item) => {

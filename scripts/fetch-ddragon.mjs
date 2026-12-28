@@ -1,10 +1,13 @@
 // Télécharge les données officielles de Data Dragon et génère :
 //   src/data/ddragon.ts     champions en français (chargés au démarrage)
 //   src/data/ddragon_en.ts  champions en anglais (chargés seulement en version anglaise)
+//   src/data/textes_fr.json, textes_en.json   histoire et conseils de jeu, chargés à la demande
 //   src/data/items.ts       objets de la Faille de l'invocateur, en français et en anglais
 import { writeFileSync } from 'node:fs';
 
-const V = '14.24.1';
+const V = '16.24.1';
+/** Anciennes variantes de couleur : Riot les liste, mais n'en publie aucune image. */
+const NO_IMAGE = new Set(['Bard_2', 'Bard_3', 'Bard_4', 'Blitzcrank_8', 'Blitzcrank_9', 'Blitzcrank_10', 'Caitlyn_7', 'Caitlyn_8', 'Caitlyn_9', 'Cassiopeia_5', 'Cassiopeia_6', 'Cassiopeia_7', 'Darius_5', 'Darius_6', 'Darius_7', 'Fizz_5', 'Fizz_6', 'Fizz_7', 'Garen_7', 'Garen_8', 'Garen_9', 'Lucian_3', 'Lucian_4', 'Lucian_5', 'Morgana_7', 'Morgana_8', 'Morgana_9', 'Zac_3', 'Zac_4', 'Zac_5']);
 const cdn = (lang) => `https://ddragon.leagueoflegends.com/cdn/${V}/data/${lang}`;
 const strip = (s) =>
   s
@@ -14,7 +17,19 @@ const strip = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** Phrases complètes d'un texte, regroupées quand elles sont trop courtes pour servir d'indice. */
+function phrases(text) {
+  const parts = strip(text).match(/[^.!?…]+[.!?…]+[»”"]?/g) ?? [];
+  const out = [];
+  for (const p of parts.map((x) => x.trim())) {
+    if (out.length && out[out.length - 1].length < 70) out[out.length - 1] += ` ${p}`;
+    else out.push(p);
+  }
+  return out.filter((p) => p.length >= 45 && p.length <= 420);
+}
+
 async function champions(lang, defaultSkin) {
+  const textes = {};
   const base = cdn(lang);
   const list = await fetch(`${base}/champion.json`).then((r) => r.json());
   const ids = Object.keys(list.data).sort();
@@ -23,6 +38,7 @@ async function champions(lang, defaultSkin) {
     const chunk = await Promise.all(
       ids.slice(i, i + 12).map(async (id) => {
         const c = (await fetch(`${base}/champion/${id}.json`).then((r) => r.json())).data[id];
+        textes[id] = { lore: phrases(c.lore), tips: [...c.allytips, ...c.enemytips].map(strip).filter((t) => t.length >= 45 && t.length <= 320) };
         return {
           id,
           name: c.name,
@@ -32,12 +48,14 @@ async function champions(lang, defaultSkin) {
           blurb: strip(c.blurb),
           passive: { name: c.passive.name, description: strip(c.passive.description), image: c.passive.image.full },
           spells: c.spells.map((s) => ({ name: s.name, description: strip(s.description), image: s.image.full })),
-          skins: c.skins.map((s) => ({ num: s.num, name: s.name === 'default' ? defaultSkin : s.name })),
+          skins: c.skins.filter((s) => !s.parentSkin && !NO_IMAGE.has(`${c.id}_${s.num}`)).map((s) => ({ num: s.num, name: s.name === 'default' ? defaultSkin : s.name })),
         };
       }),
     );
     out.push(...chunk);
   }
+  const ordre = Object.fromEntries(ids.map((id) => [id, textes[id]]));
+  writeFileSync(new URL(`../src/data/textes_${lang.slice(0, 2)}.json`, import.meta.url), JSON.stringify(ordre));
   return out;
 }
 

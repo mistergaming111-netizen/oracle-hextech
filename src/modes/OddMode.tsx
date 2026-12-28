@@ -3,6 +3,7 @@ import { RoundQuiz, type QuizRound } from '../components/RoundQuiz';
 import { CHAMPIONS } from '../data/champions';
 import type { ModeMeta } from '../data/modes';
 import type { Champion } from '../data/types';
+import { LINES } from '../lib/gammes';
 import { L } from '../lib/i18n';
 import { tv } from '../lib/labels';
 import { pick, shuffle } from '../lib/random';
@@ -37,9 +38,26 @@ function clear(four: Champion[]): boolean {
   return odd.size === 1;
 }
 
+/** Trois skins d'une même gamme, et un quatrième venu d'ailleurs. */
+function lineRound(rng: () => number, used: Set<string>): QuizRound | null {
+  const [a, b] = shuffle(LINES.filter((l) => new Set(l.skins.map((s) => s.c.id)).size >= 5), rng);
+  const free = <T extends { c: Champion }>(list: T[]) => { const seen = new Set(used); return shuffle(list, rng).filter((s) => !seen.has(s.c.id) && seen.add(s.c.id)); };
+  const trio = free(a.skins).slice(0, 3);
+  const odd = free(b.skins).find((s) => !a.champs.has(s.c.id));
+  if (trio.length < 3 || !odd) return null;
+  [...trio, odd].forEach((s) => used.add(s.c.id));
+  return {
+    question: L('Trois skins viennent de la même gamme. Et l’autre ?', 'Three skins come from the same line. Which does not?'),
+    prompt: null,
+    options: shuffle([...trio, odd], rng).map((s) => ({ label: s.c.name, correct: s === odd, detail: s.name, image: <ChampionImage id={s.c.id} skin={s.num} variant="splash" eager className="mb-2 h-28 w-full border border-gold-4/50 sm:h-36" imgClassName="object-[50%_20%]" /> })),
+    reveal: L(`Gamme des trois autres : ${a.name}.`, `The other three are from: ${a.name}.`),
+  };
+}
+
 function build(rng: () => number): QuizRound[] {
   const rounds: QuizRound[] = [];
   const used = new Set<string>();
+  for (let i = 0; i < 20 && rounds.length < 2; i++) { const r = lineRound(rng, used); if (r) rounds.push(r); }
   for (let guard = 0; rounds.length < 5 && guard < 3000; guard++) {
     const t = pick(FAMILIES[(rounds.length + guard) % FAMILIES.length], rng);
     const trio = shuffle(BY[t].filter((c) => !used.has(c.id)), rng).slice(0, 3);
@@ -57,7 +75,7 @@ function build(rng: () => number): QuizRound[] {
       reveal: TEXT[family](value),
     });
   }
-  return rounds;
+  return shuffle(rounds, rng);
 }
 
 export function OddMode({ meta }: { meta: ModeMeta }) {

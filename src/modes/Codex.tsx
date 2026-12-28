@@ -30,7 +30,7 @@ export function Codex() {
           (!region || c.regions.includes(region)) &&
           (!role || c.positions.includes(role)) &&
           (!q || normalize(c.name).includes(normalize(q)) || normalize(c.title).includes(normalize(q))),
-      ),
+      ).sort((a, b) => a.name.localeCompare(b.name)),
     [q, region, role],
   );
 
@@ -167,7 +167,7 @@ export function ChampionSheet({ c }: { c: Champion }) {
       </div>
       <div className="relative space-y-6 p-6">
         <Corners />
-        <blockquote className="border-l-2 border-gold-3 pl-4 font-display text-lg italic text-gold-1">« {c.quote} »</blockquote>
+        {c.quote !== '...' && <blockquote className="border-l-2 border-gold-3 pl-4 font-display text-lg italic text-gold-1">« {c.quote} »</blockquote>}
         <p className="text-sm leading-relaxed text-gold-1/80">{c.loreSnippet}</p>
         <div className="flex flex-wrap items-center gap-3 text-xs text-gold-2/70">
           <span className="text-2xl tracking-widest">{c.emojis.join(' ')}</span>

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChampionSearch } from '../components/ChampionSearch';
 import { Corners } from '../components/Deco';
 import { ModeShell } from '../components/ModeShell';
+import { VariantBar } from '../components/VariantBar';
 import { VictoryPanel } from '../components/VictoryPanel';
 import { GuessTrail, Masked } from '../components/WrongGuesses';
 import type { ModeMeta } from '../data/modes';
@@ -15,10 +16,17 @@ import { formatDateFr, pick, playKey } from '../lib/random';
 import { compactTrail } from '../lib/trail';
 import { addBonusPoints, pointsForAttempts } from '../lib/storage';
 import { unlock } from '../lib/achievements';
+import { variantFor, type Variant } from '../lib/variants';
 
 const KEYS: AbilityKey[] = ['P', 'Q', 'W', 'E', 'R'];
 const BONUS = 50;
 const BLUR_STEPS = [10, 7, 4, 2, 0];
+type Kind = 'texte' | 'nom' | 'icone';
+const KINDS: Variant<Kind>[] = [
+  { key: 'texte', name: L('Description', 'Description'), hint: L('Ce que fait le sort, sans son nom.', 'What the spell does, without its name.') },
+  { key: 'nom', name: L('Nom du sort', 'Spell name'), hint: L('Rien que le nom. L’icône puis l’effet arrivent si tu te trompes.', 'Just the name. The icon, then the effect, arrive if you miss.') },
+  { key: 'icone', name: L('Icône', 'Icon'), hint: L('Rien que l’image du sort, d’abord sans couleurs.', 'Just the spell icon, without colours at first.') },
+];
 
 export function AbilityMode({ meta }: { meta: ModeMeta }) {
   const g = useGuessGame('ability');
@@ -58,12 +66,17 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
 
   const revealed = g.done && (!!bonus || !g.won);
   const wrong = g.guesses.filter((c) => c.id !== g.target.id).length;
-  const blur = g.done ? 0 : BLUR_STEPS[Math.min(wrong, BLUR_STEPS.length - 1)];
+  const kind = variantFor('ability', KINDS, g.daily, g.seed);
+  const blur = g.done || kind === 'icone' ? 0 : kind === 'nom' ? (wrong < 2 ? 14 : BLUR_STEPS[Math.min(wrong - 2, BLUR_STEPS.length - 1)]) : BLUR_STEPS[Math.min(wrong, BLUR_STEPS.length - 1)];
+  const named = revealed || kind === 'nom' || (kind === 'icone' && wrong >= 2);
+  const told = g.done || kind === 'texte' || wrong >= (kind === 'nom' ? 3 : 4);
+  const grey = kind === 'icone' && !g.done && wrong < 1;
   const [iconOk, setIconOk] = useState(true);
   useEffect(() => setIconOk(true), [ability.icon]);
 
   return (
     <ModeShell meta={meta} daily={g.daily} onDailyChange={g.setDaily} yesterday={g.yesterday}>
+      <VariantBar mode="ability" list={KINDS} daily={g.daily} now={kind} onChange={g.next} />
       <motion.div
         key={g.seed}
         initial={{ opacity: 0, scale: 0.96 }}
@@ -85,11 +98,11 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
                     draggable={false}
                     onError={() => setIconOk(false)}
                     className="h-16 w-16 select-none object-cover transition-[filter,transform] duration-700"
-                    style={{ filter: `blur(${blur}px) saturate(${g.done ? 1 : 0.6})`, transform: `scale(${1 + blur / 40})` }}
+                    style={{ filter: `blur(${blur}px) saturate(${grey ? 0 : g.done || kind === 'icone' ? 1 : 0.6})`, transform: `scale(${1 + blur / 40})` }}
                     data-testid="ability-icon"
                   />
                 )}
-                <span className={`absolute font-display text-4xl font-black text-magic text-shadow-magic ${revealed ? '' : 'opacity-50'}`}>{revealed ? key : g.done ? '' : '?'}</span>
+                <span className={`absolute font-display text-4xl font-black text-magic text-shadow-magic ${revealed ? '' : 'opacity-50'}`}>{revealed ? key : g.done || kind === 'icone' ? '' : '?'}</span>
               </div>
             </div>
             <div className="hx-hex hx-pulse-ring absolute inset-0 border border-magic/60" />
@@ -97,8 +110,8 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
           <div className="text-center sm:text-left">
             <p className="font-mono text-[12px] uppercase tracking-[0.3em] text-gold-3">{L('Compétence scellée', 'Sealed ability')}</p>
             <h2 className="mt-1 font-display text-2xl font-bold tracking-wider text-gold-1">
-              {revealed ? (
-                ability.name
+              {named ? (
+                revealed ? ability.name : <Masked text={ability.name} champion={g.target} />
               ) : (
                 <span className="inline-flex flex-wrap items-end justify-center gap-1 sm:justify-start" aria-label={L('Nom du sort masqué', 'Hidden spell name')} data-testid="sealed-name">
                   {[...ability.name].map((ch, i) =>
@@ -113,7 +126,7 @@ export function AbilityMode({ meta }: { meta: ModeMeta }) {
                 </span>
               )}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-gold-1/85 sm:text-lg"><Masked text={ability.description} champion={g.target} /></p>
+            <p className="mt-4 text-base leading-relaxed text-gold-1/85 sm:text-lg" data-testid="ability-text">{told ? <Masked text={ability.description} champion={g.target} /> : L(`L’effet se dévoile dans ${(kind === 'nom' ? 3 : 4) - wrong} ${(kind === 'nom' ? 3 : 4) - wrong > 1 ? 'erreurs' : 'erreur'}.`, `The effect shows after ${(kind === 'nom' ? 3 : 4) - wrong} more ${(kind === 'nom' ? 3 : 4) - wrong > 1 ? 'misses' : 'miss'}.`)}</p>
           </div>
         </div>
       </motion.div>

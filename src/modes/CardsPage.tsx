@@ -7,7 +7,7 @@ import { CHAMPIONS, CHAMPION_BY_ID } from '../data/champions';
 import type { Route } from '../data/modes';
 import { sfx } from '../lib/audio';
 import { bonds, powerOf, roleOf } from '../lib/arena';
-import { canMerge, cards, costFor, freePack, legendRate, merge, merges, needFor, openPack, packPrice, packsReady, pityLeft, RARITY, rarityOf, spare, type Pull } from '../lib/cards';
+import { canMerge, cards, costFor, freePack, legendRate, merge, mergeAll, mergePlan, merges, needFor, openPack, packPrice, packsReady, pityLeft, RARITY, rarityOf, spare, type Pull } from '../lib/cards';
 import { L, locale } from '../lib/i18n';
 import { tv } from '../lib/labels';
 import { useProfile } from '../lib/profile';
@@ -38,6 +38,9 @@ export function CardsPage({ go }: { go: (r: Route) => void }) {
   const [f, setF] = useState<Filter>('all');
   const [open, setOpen] = useState<string | null>(null);
   const [pulls, setPulls] = useState<Pull[] | null>(null);
+  const [fused, setFused] = useState<string[] | null>(null);
+  const plan = mergePlan(essence);
+  const fuse = () => { const ids = mergeAll(essence); if (ids.length) (sfx.victory(), setFused(ids)); };
   const ready = packsReady();
   const list = CHAMPIONS.filter((c) => (f === 'all' ? true : f === 'mine' ? own[c.id] : f === 'merge' ? canMerge(c.id) : rarityOf(c.id) === f)).sort((a, b) => Number(!!own[b.id]) - Number(!!own[a.id]) || rarityOf(b.id) - rarityOf(a.id) || a.name.localeCompare(b.name));
   const buy = () => { const p = openPack(); if (p) (sfx.vent(), setPulls(p)); };
@@ -59,10 +62,17 @@ export function CardsPage({ go }: { go: (r: Route) => void }) {
         <button className="hx-panel p-5 text-left transition hover:border-gold-2" onClick={() => (sfx.click(), go('arene'))}><h2 className="font-display text-2xl font-bold text-gold-1">{L('Vers l’arène', 'To the arena')}</h2><p className="mt-2 text-base text-gold-1/80">{L('Aligne cinq cartes et regarde-les se battre.', 'Line up five cards and watch them fight.')}</p><div className="mt-4 h-3 border border-gold-4 bg-void"><div className="h-full bg-gradient-to-r from-gold-3 to-magic" style={{ width: `${(n / CHAMPIONS.length) * 100}%` }} /></div><p className="mt-2 text-base text-gold-2">{L(`${n} ${n > 1 ? 'cartes' : 'carte'} sur ${CHAMPIONS.length}`, `${n} of ${CHAMPIONS.length} cards`)}</p></button>
       </div>
       <div className="mt-8 flex flex-wrap gap-2">{filters.map(([k, t]) => <button key={String(k)} aria-pressed={f === k} onClick={() => (sfx.click(), setF(k))} className={`border px-4 py-2 text-base font-semibold ${f === k ? 'border-magic bg-magic-deep/30 text-gold-1' : 'border-gold-4 text-gold-2 hover:text-gold-1'}`}>{t}</button>)}</div>
+      {plan.possible > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button className="hx-btn hx-btn-magic" disabled={!plan.steps} onClick={fuse} data-testid="merge-all"><Layers2 className="h-4 w-4" /> {plan.steps && plan.steps < plan.possible ? L(`Fusionner ${plan.steps} sur ${plan.possible}`, `Merge ${plan.steps} of ${plan.possible}`) : L('Tout fusionner', 'Merge all')} {plan.steps > 0 && <><Gem className="h-4 w-4" /> {plan.cost.toLocaleString(locale())}</>}</button>
+          <p className="text-base text-gold-1/80">{!plan.steps ? L('Il te manque de l’essence pour la moins chère.', 'You need more essence for the cheapest one.') : plan.steps < plan.possible ? L('Ton essence ne suffit pas pour tout : les moins chères passent d’abord.', 'Not enough essence for all of them: the cheapest go first.') : L(`${plan.steps} ${plan.steps > 1 ? 'fusions' : 'fusion'} en un clic.`, `${plan.steps} ${plan.steps > 1 ? 'merges' : 'merge'} in one click.`)}</p>
+        </div>
+      )}
       {list.length ? <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7 xl:grid-cols-8" data-testid="card-grid">
         {list.map((c) => { const k = own[c.id]; return <button key={c.id} disabled={!k} onClick={() => (sfx.flip(), setOpen(c.id))} className="relative text-left transition enabled:hover:-translate-y-1" data-testid="card" data-id={c.id}><CardFace id={c.id} star={k?.s ?? 1} small dim={!k} />{k && k.n > 1 && <span className={`absolute -right-1 -top-1 px-1.5 py-0.5 text-sm font-bold ${canMerge(c.id) ? 'bg-magic text-void' : 'bg-gold-4 text-gold-1'}`}>×{k.n}</span>}</button>; })}
       </div> : <p className="mt-8 text-center text-base text-gold-1/75">{f === 'merge' ? L('Rien à fusionner pour l’instant. Il te faut des doubles.', 'Nothing to merge yet. You need duplicates.') : L('Ouvre ton premier paquet pour commencer.', 'Open your first pack to begin.')}</p>}
       <Modal open={!!open} onClose={() => setOpen(null)} title={open ? CHAMPION_BY_ID[open].name : ''}>{open && own[open] && <Detail id={open} />}</Modal>
+      <Modal open={!!fused} onClose={() => setFused(null)} title={L('Cartes fusionnées', 'Merged cards')} wide>{fused && <div className="p-5" data-testid="fused"><div className="flex flex-wrap justify-center gap-3">{fused.map((id, i) => <motion.span key={id} className="block w-28 sm:w-32" initial={{ opacity: 0, scale: 1.25 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: Math.min(i, 12) * 0.07 }}><CardFace id={id} star={own[id]?.s ?? 1} small /></motion.span>)}</div><div className="mt-6 flex justify-center"><button className="hx-btn" onClick={() => setFused(null)}>{L('Ranger', 'Put away')}</button></div></div>}</Modal>
       <Modal open={!!pulls} onClose={() => setPulls(null)} title={L('Paquet de cartes', 'Card pack')} wide>{pulls && <Reveal key={pulls.map((p) => p.id).join()} pulls={pulls} onClose={() => setPulls(null)} again={packsReady() > 0 || essence >= packPrice() ? buy : undefined} />}</Modal>
     </section>
   );

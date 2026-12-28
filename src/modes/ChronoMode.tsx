@@ -12,7 +12,7 @@ import { sfx } from '../lib/audio';
 import { L } from '../lib/i18n';
 import { dailyRng, formatDateFr, playKey, shuffle } from '../lib/random';
 import { copyText } from '../lib/share';
-import { loadDaily, recordResult, saveDaily } from '../lib/storage';
+import { loadRun, recordResult, saveDaily } from '../lib/storage';
 import { Suite } from '../components/Suite';
 
 const COUNT = 5;
@@ -44,7 +44,7 @@ export function ChronoMode({ meta }: { meta: ModeMeta }) {
   const champs = useMemo(() => pickChampions(daily ? dailyRng('chrono') : Math.random), [daily, tick]);
   const solution = useMemo(() => [...champs].sort((a, b) => a.releaseYear - b.releaseYear).map((c) => c.id), [champs]);
   const initial = useMemo(() => {
-    const s = daily ? loadDaily<Saved>('chrono') : null;
+    const s = daily ? loadRun<Saved>('chrono') : null;
     return s ?? { order: champs.map((c) => c.id), tries: [], done: false };
   }, [daily, champs]);
   const [order, setOrder] = useState<string[]>(initial.order);

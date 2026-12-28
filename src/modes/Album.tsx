@@ -27,7 +27,7 @@ export function Album() {
   const [onlyMissing, setOnlyMissing] = useState(false);
   const [sel, setSel] = useState<Champion | null>(null);
   const [shown, setShown] = useState<Champion | null>(null);
-  const list = CHAMPIONS.filter((c) => (!region || c.regions.includes(region)) && (!onlyMissing || !found.has(c.id)));
+  const list = CHAMPIONS.filter((c) => (!region || c.regions.includes(region)) && (!onlyMissing || !found.has(c.id))).sort((a, b) => a.name.localeCompare(b.name));
   const total = CHAMPIONS.length;
   const pct = Math.round((found.size / total) * 100);
   const regions = ALL_REGIONS.filter((r) => CHAMPIONS.some((c) => c.regions.includes(r)));

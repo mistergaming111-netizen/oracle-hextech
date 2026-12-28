@@ -16,7 +16,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'streak_7', name: 'Inarrêtable', description: 'Atteindre une série de 7 victoires.', icon: '☄️' },
   { id: 'hardcore', name: 'Sans filet', description: 'Gagner une partie Classique en Hardcore.', icon: '💀' },
   { id: 'splash_bw', name: 'Vision nocturne', description: 'Trouver un splash art en Noir & Blanc.', icon: '🌑' },
-  { id: 'splash_350', name: 'Œil de lynx', description: 'Trouver un splash art zoomé à 350 %.', icon: '👁️' },
+  { id: 'splash_350', name: 'Œil de lynx', description: 'Trouver un splash art du premier coup.', icon: '👁️' },
   { id: 'ability_key', name: 'Doigts de fée', description: 'Trouver la bonne touche d\'une compétence.', icon: '⌨️' },
   { id: 'quote_clean', name: 'Oreille absolue', description: 'Trouver une citation en 2 essais max sans indice.', icon: '🎶' },
   { id: 'emoji_1', name: 'Hiéroglyphes', description: 'Trouver le mode Émoji avec un seul émoji.', icon: '🏺' },
@@ -33,7 +33,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'music', name: 'Mélomane', description: 'Activer la musique d\'ambiance.', icon: '🎵' },
   { id: 'classic_1', name: 'Prophète', description: 'Réussir le Classique du premier coup.', icon: '🌟' },
   { id: 'quote_1', name: 'Écho du passé', description: 'Trouver une citation du premier coup.', icon: '🗣️' },
-  { id: 'ability_1', name: 'Lecteur de runes', description: 'Trouver une compétence avec l\'icône encore floue.', icon: '🔍' },
+  { id: 'ability_1', name: 'Lecteur de runes', description: 'Trouver une compétence en 2 essais ou moins.', icon: '🔍' },
   { id: 'hardcore_3', name: 'Exécuteur', description: 'Gagner en Hardcore en 3 essais ou moins.', icon: '🗡️' },
   { id: 'streak_15', name: 'Légende vivante', description: 'Atteindre une série de 15 victoires.', icon: '👑' },
   { id: 'played_200', name: 'Gardien des Archives', description: 'Jouer 200 parties.', icon: '🗝️' },
@@ -59,7 +59,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'egg_poro', name: 'Ami des poros', description: 'Appeler un poro.', icon: '🐾', secret: true },
   { id: 'egg_logo', name: 'Surcharge hextech', description: 'Cliquer 7 fois sur le logo.', icon: '💠', secret: true },
   { id: 'grid_9', name: 'Neuf sur neuf', description: 'Remplir toute la Grille.', icon: '🔲' },
-  { id: 'runes_3', name: 'Maître des runes', description: 'Déchiffrer un nom en 3 lignes ou moins.', icon: '🔠' },
+  { id: 'runes_3', name: 'Maître des runes', description: 'Déchiffrer un mot en 3 lignes ou moins.', icon: '🔠' },
   { id: 'recipe_all', name: 'Artisan de légende', description: 'Réussir les 5 recettes d’une partie.', icon: '⚒️' },
   { id: 'price_4', name: 'Œil de marchand', description: 'Tomber juste sur 4 prix d’une partie.', icon: '🪙' },
   { id: 'odd_all', name: 'Détective', description: 'Trouver les 5 intrus d’une partie.', icon: '🕵️' },
@@ -112,7 +112,7 @@ const EN: Record<string, [string, string]> = {
   streak_7: ['Unstoppable', 'Reach a 7-win streak.'],
   hardcore: ['No Safety Net', 'Win a Classic game in Hardcore.'],
   splash_bw: ['Night Vision', 'Find a splash art in Black & White.'],
-  splash_350: ['Eagle Eye', 'Find a splash art zoomed at 350%.'],
+  splash_350: ['Eagle Eye', 'Find a splash art on the first try.'],
   ability_key: ['Nimble Fingers', 'Find the right key of an ability.'],
   quote_clean: ['Perfect Pitch', 'Find a quote in 2 guesses max without a hint.'],
   emoji_1: ['Hieroglyphs', 'Solve Emoji mode with a single emoji.'],
@@ -129,7 +129,7 @@ const EN: Record<string, [string, string]> = {
   music: ['Music Lover', 'Turn on the ambient music.'],
   classic_1: ['Prophet', 'Beat Classic on the first try.'],
   quote_1: ['Echo of the Past', 'Find a quote on the first try.'],
-  ability_1: ['Rune Reader', 'Find an ability while its icon is still blurred.'],
+  ability_1: ['Rune Reader', 'Find an ability in 2 guesses or fewer.'],
   hardcore_3: ['Executioner', 'Win in Hardcore in 3 guesses or fewer.'],
   streak_15: ['Living Legend', 'Reach a 15-win streak.'],
   played_200: ['Keeper of the Archives', 'Play 200 games.'],
@@ -155,7 +155,7 @@ const EN: Record<string, [string, string]> = {
   egg_poro: ['Poro Pal', 'Summon a poro.'],
   egg_logo: ['Hextech Overload', 'Click the logo 7 times.'],
   grid_9: ['Nine Out of Nine', 'Fill the whole Grid.'],
-  runes_3: ['Runemaster', 'Decipher a name in 3 rows or fewer.'],
+  runes_3: ['Runemaster', 'Decipher a word in 3 rows or fewer.'],
   recipe_all: ['Legendary Artisan', 'Get all 5 recipes right in one game.'],
   price_4: ['Merchant’s Eye', 'Nail 4 prices in one game.'],
   odd_all: ['Detective', 'Find all 5 odd ones out in one game.'],
@@ -218,7 +218,7 @@ export function onAchievementsChange(l: () => void) {
   };
 }
 
-const TOTAL_CHAMPIONS = 169;
+const TOTAL_CHAMPIONS = 173;
 
 /* Compteur de fiches consultées dans le Codex */
 export function trackCodexView(id: string) {

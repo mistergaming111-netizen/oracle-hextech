@@ -35,8 +35,13 @@ const MASK = '\u2063';
 
 /** Remplace le nom du champion par un marqueur invisible (rendu ensuite par <Masked />). */
 export function maskName(text: string, champion: Champion): string {
-  const names = [champion.name, champion.name.split(/[ .']/)[0]].filter((n) => n.length > 2);
-  return names.reduce((t, n) => t.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\']/g, '\\$&'), 'gi'), MASK), text);
+  const esc = (n: string) => n.replace(/[.*+?^${}()|[\]\\']/g, '\\$&').replace(/\\?['’]/g, "['’]");
+  // Le nom entier d'abord, puis chacun de ses mots (Willump, Fortune…), majuscule comprise pour épargner les mots courants.
+  const whole = [champion.name, champion.name.split(/[ .]/)[0]].filter((n) => n.length > 2);
+  const words = champion.name.split(/[ .&]+/).filter((n) => n.length > 1 && /^\p{Lu}/u.test(n));
+  // Pas de « lookbehind » : les Safari d'avant 2023 ne le connaissent pas.
+  const hide = (t: string, n: string, flags: string) => t.replace(new RegExp(`(^|[^\\p{L}])${esc(n)}${n.length > 3 ? 's?' : ''}(?!\\p{L})`, flags), (_, before: string) => before + MASK);
+  return words.reduce((t, n) => hide(t, n, 'gu'), whole.reduce((t, n) => hide(t, n, 'giu'), text));
 }
 
 /** Texte dont le nom du champion est remplacé par une étiquette « Champion » stylée. */

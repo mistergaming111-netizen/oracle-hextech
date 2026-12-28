@@ -58,7 +58,7 @@ const SplashMode = page(() => import('./modes/SplashMode'), 'SplashMode');
 function Page({ rs, go, onTutorial }: { rs: RouteState; go: (r: RouteState['route'], extra?: string) => void; onTutorial: () => void }) {
   const meta = modeByRoute(rs.route);
   // Archives : la date rejouée est fixée avant le rendu du mode.
-  setPlayDate(meta?.key ? rs.query.get('d') : null);
+  setPlayDate(meta?.key ? rs.query.get('d') : null, meta?.key ? rs.route : null);
   switch (rs.route) {
     case 'classique':
       return <ClassicMode meta={meta!} />;

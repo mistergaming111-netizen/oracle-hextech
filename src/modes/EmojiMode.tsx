@@ -5,20 +5,25 @@ import { useMemo, useState } from 'react';
 import { ChampionSearch } from '../components/ChampionSearch';
 import { Corners } from '../components/Deco';
 import { ModeShell } from '../components/ModeShell';
+import { VariantBar } from '../components/VariantBar';
 import { VictoryPanel } from '../components/VictoryPanel';
 import { GuessTrail } from '../components/WrongGuesses';
 import type { ModeMeta } from '../data/modes';
 import type { Champion } from '../data/types';
 import { useGuessGame } from '../hooks/useGuessGame';
 import { sfx } from '../lib/audio';
+import { EMOJI_KINDS, emojiSet } from '../lib/emojis';
 import { formatDateFr, playKey } from '../lib/random';
 import { pointsForAttempts } from '../lib/storage';
 import { compactTrail } from '../lib/trail';
+import { variantFor } from '../lib/variants';
 
 export function EmojiMode({ meta }: { meta: ModeMeta }) {
   const g = useGuessGame('emoji');
   const [shake, setShake] = useState(0);
-  const emojis = g.target.emojis;
+  const kind = variantFor('emoji', EMOJI_KINDS, g.daily, g.seed);
+  const theme = EMOJI_KINDS.find((k) => k.key === kind)!.name;
+  const emojis = useMemo(() => emojiSet(g.target, kind, g.rngFactory()), [g.target, kind, g.rngFactory]);
   const wrong = g.guesses.filter((c) => c.id !== g.target.id).length;
   const shown = g.done ? emojis.length : Math.min(emojis.length, wrong + 1);
 
@@ -33,14 +38,15 @@ export function EmojiMode({ meta }: { meta: ModeMeta }) {
   const shareText = useMemo(() => {
     const trail = compactTrail([...g.guesses].reverse().map((c) => c.id === g.target.id));
     return [
-      `Oracle Hextech ✦ ${L('Émoji', 'Emoji')} ${g.daily ? formatDateFr(playKey()) : '∞'}`,
+      `Oracle Hextech ✦ ${L('Émoji', 'Emoji')} (${theme}) ${g.daily ? formatDateFr(playKey()) : '∞'}`,
       g.won ? `${L('Trouvé avec', 'Found with')} ${Math.min(emojis.length, g.guesses.length)} ${L('émoji(s)', 'emoji(s)')} : ${emojis.slice(0, Math.min(emojis.length, g.guesses.length)).map(() => '❔').join('')}` : L('Champion révélé', 'Champion revealed'),
       trail,
     ].join('\n');
-  }, [g.guesses, g.target.id, g.daily, g.won, emojis]);
+  }, [g.guesses, g.target.id, g.daily, g.won, emojis, theme]);
 
   return (
     <ModeShell meta={meta} daily={g.daily} onDailyChange={g.setDaily} yesterday={g.yesterday}>
+      <VariantBar mode="emoji" list={EMOJI_KINDS} daily={g.daily} now={kind} onChange={g.next} />
       <div className="hx-panel relative mx-auto max-w-2xl px-4 py-10 sm:px-10" data-testid="emoji-board">
         <Corners size={22} />
         <p className="mb-6 text-center font-mono text-[12px] uppercase tracking-[0.3em] text-gold-3">

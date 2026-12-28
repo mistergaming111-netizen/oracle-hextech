@@ -1,5 +1,8 @@
 import { CHAMPIONS } from '../data/champions';
 import type { Champion, Region } from '../data/types';
+import { soloSkins } from './solo';
+import { EMOJI_KINDS, emojiSet } from './emojis';
+import { LINES } from './gammes';
 import { L } from './i18n';
 import { tv } from './labels';
 import { pick, shuffle } from './random';
@@ -11,15 +14,27 @@ export interface Quick {
   /** ce qui est montré : portrait, icône de sort, grand texte */
   face?: string;
   icon?: string;
+  /** silhouette ou skin : champion, numéro de skin */
+  shape?: { id: string; r: number };
+  art?: { id: string; skin: number };
   big?: string;
   options: { id: string; name?: string; face?: string }[];
   answer: string;
 }
-type Kind = 'face' | 'name' | 'title' | 'spell' | 'spellName' | 'region' | 'oldest' | 'quote' | 'emoji';
-const KINDS: Kind[] = ['face', 'name', 'title', 'spell', 'spellName', 'region', 'oldest', 'quote', 'emoji'];
+type Kind = 'face' | 'name' | 'title' | 'spell' | 'spellName' | 'region' | 'oldest' | 'quote' | 'emoji' | 'shape' | 'skin' | 'line' | 'role';
+const KINDS: Kind[] = ['face', 'name', 'title', 'spell', 'spellName', 'region', 'oldest', 'quote', 'emoji', 'shape', 'skin', 'line', 'role'];
 const LANDS = [...new Set(CHAMPIONS.flatMap((c) => c.regions))].filter((r) => r !== 'Runeterra') as Region[];
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
 const spoils = (t: string, c: Champion) => norm(c.name).length > 2 && norm(t).includes(norm(c.name).slice(0, 5));
+
+/** Comme `quick`, mais sans revenir sur un champion vu récemment dans la même partie. */
+export function freshQuick(pool: Champion[], seen: string[]): Quick {
+  const recent = seen.slice(-Math.floor(pool.length * 0.6));
+  const left = pool.filter((c) => !recent.includes(c.id));
+  const q = quick(left.length ? left : pool);
+  seen.push(q.id);
+  return q;
+}
 
 export function quick(pool: Champion[], rng: () => number = Math.random, avoid?: string): Quick {
   for (let guard = 0; guard < 40; guard++) {
@@ -53,7 +68,25 @@ export function quick(pool: Champion[], rng: () => number = Math.random, avoid?:
       if (c.quote.length < 12 || spoils(c.quote, c)) continue;
       return { id: c.id, text: L('Qui dit cela ?', 'Who says this?'), big: `« ${c.quote} »`, options: both(), answer: c.id };
     }
-    if (kind === 'emoji') return { id: c.id, text: L('Qui se cache derrière ces symboles ?', 'Who hides behind these symbols?'), big: c.emojis.join(' '), options: both(), answer: c.id };
+    if (kind === 'emoji') return { id: c.id, text: L('Qui se cache derrière ces symboles ?', 'Who hides behind these symbols?'), big: emojiSet(c, pick(EMOJI_KINDS, rng).key, rng).join(' '), options: both(), answer: c.id };
+    if (kind === 'shape') return { id: c.id, text: L('À qui est cette ombre ?', 'Whose shadow is this?'), shape: { id: c.id, r: rng() }, options: four().map((x) => ({ id: x.id, name: x.name })), answer: c.id };
+    if (kind === 'skin') {
+      const s = pick(soloSkins(c), rng);
+      if (!s.num) continue;
+      return { id: c.id, text: L('Quel est ce skin ?', 'Which skin is this?'), art: { id: c.id, skin: s.num }, options: shuffle([{ id: c.id, name: s.name }, ...others.filter((x) => x.skins.length > 1).slice(0, 3).map((x) => ({ id: x.id, name: pick(x.skins.slice(1), rng).name }))], rng), answer: c.id };
+    }
+    if (kind === 'line') {
+      const l = LINES.filter((x) => x.champs.has(c.id));
+      if (!l.length) continue;
+      const line = pick(l, rng);
+      const no = others.filter((x) => !line.champs.has(x.id)).slice(0, 3);
+      return { id: c.id, text: L('Qui a un skin dans cette gamme ?', 'Who has a skin in this line?'), big: line.name, options: both(no), answer: c.id };
+    }
+    if (kind === 'role') {
+      if (c.positions.length !== 1) continue;
+      const no = others.filter((x) => !x.positions.includes(c.positions[0])).slice(0, 3);
+      return { id: c.id, text: L('Qui se joue à ce poste ?', 'Who plays this position?'), big: c.positions[0], options: both(no), answer: c.id };
+    }
   }
   const c = pool[0];
   return { id: c.id, text: L('Qui est-ce ?', 'Who is this?'), face: c.id, options: shuffle([c, ...CHAMPIONS.filter((x) => x.id !== c.id).slice(0, 3)], rng).map((x) => ({ id: x.id, name: x.name })), answer: c.id };

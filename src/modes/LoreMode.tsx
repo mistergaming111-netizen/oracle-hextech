@@ -1,17 +1,20 @@
 import { tv } from '../lib/labels';
-import { L } from '../lib/i18n';
+import { getLang, L } from '../lib/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronRight, Clock, Coffee, Copy, RotateCcw, Trophy, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Corners } from '../components/Deco';
 import { ModeShell } from '../components/ModeShell';
 import { LORE_QUESTIONS, type LoreQuestion } from '../data/lore';
+import PLUS from '../data/lore_plus.json';
 import type { ModeMeta } from '../data/modes';
 import { useCountdown } from '../hooks/useCountdown';
+import { useTextes, type Textes } from '../hooks/useTextes';
 import { sfx } from '../lib/audio';
+import { autoLore } from '../lib/loreAuto';
 import { dailyRng, formatDateFr, shuffle, playKey } from '../lib/random';
 import { copyText } from '../lib/share';
-import { loadDaily, recordResult, saveDaily } from '../lib/storage';
+import { loadRun, recordResult, saveDaily } from '../lib/storage';
 
 const COUNT = 10;
 const TIME = 20;
@@ -28,17 +31,26 @@ interface Saved {
   done: boolean;
 }
 
-function buildRounds(rng: () => number): Round[] {
-  return shuffle(LORE_QUESTIONS, rng)
-    .slice(0, COUNT)
+type Both = { theme: LoreQuestion['theme']; answer: number; fr: Omit<LoreQuestion, 'id' | 'theme' | 'answer'>; en: Omit<LoreQuestion, 'id' | 'theme' | 'answer'> };
+const WRITTEN: LoreQuestion[] = [...LORE_QUESTIONS, ...(PLUS as unknown as Both[]).map((q, i) => ({ id: `p${i}`, theme: q.theme, answer: q.answer, ...(getLang() === 'en' ? q.en : q.fr) }))];
+/** Questions posées récemment en Infini : elles attendent leur tour. */
+const asked: string[] = [];
+
+/** Sept questions écrites, trois tirées des fiches officielles. */
+function buildRounds(rng: () => number, textes: Textes, daily: boolean): Round[] {
+  const pool = daily ? WRITTEN : WRITTEN.filter((q) => !asked.includes(q.id));
+  const mine = shuffle(pool.length >= 7 ? pool : WRITTEN, rng).slice(0, 7);
+  if (!daily) { asked.push(...mine.map((q) => q.id)); asked.splice(0, Math.max(0, asked.length - Math.floor(WRITTEN.length * 0.75))); }
+  return shuffle([...mine, ...autoLore(COUNT - mine.length, textes, rng)], rng)
     .map((q) => ({ q, order: shuffle([0, 1, 2, 3], rng) }));
 }
 
 export function LoreMode({ meta }: { meta: ModeMeta }) {
   const [daily, setDaily] = useState(true);
   const [seedTick, setSeedTick] = useState(0);
-  const rounds = useMemo(() => buildRounds(daily ? dailyRng('lore') : Math.random), [daily, seedTick]);
-  const savedDaily = useMemo(() => (daily ? loadDaily<Saved>('lore') : null), [daily]);
+  const textes = useTextes();
+  const rounds = useMemo(() => buildRounds(daily ? dailyRng('lore') : Math.random, textes ?? {}, daily), [daily, seedTick, textes]);
+  const savedDaily = useMemo(() => (daily ? loadRun<Saved>('lore') : null), [daily]);
 
   const [phase, setPhase] = useState<'intro' | 'play' | 'done'>(savedDaily?.done ? 'done' : 'intro');
   const [timed, setTimed] = useState(savedDaily?.timed ?? true);
@@ -53,7 +65,7 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
   const answered = selected !== undefined;
 
   const reset = useCallback((d: boolean) => {
-    const s = d ? loadDaily<Saved>('lore') : null;
+    const s = d ? loadRun<Saved>('lore') : null;
     setPhase(s?.done ? 'done' : 'intro');
     setAnswers(s?.answers ?? []);
     setPoints(s?.points ?? 0);
@@ -141,12 +153,12 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
               {L(`${COUNT} questions sur l'histoire, les rivalités légendaires, les factions et les grands événements. Une explication détaillée suit chaque réponse.`, `${COUNT} questions about history, legendary rivalries, factions and major events. A detailed explanation follows each answer.`)}
             </p>
             <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <button className="hx-btn hx-btn-magic flex-col !py-5" onClick={() => start(true)} data-testid="lore-timed">
+              <button className="hx-btn hx-btn-magic flex-col !py-5" disabled={!textes} onClick={() => start(true)} data-testid="lore-timed">
                 <Clock className="h-6 w-6" />
                 Chrono
                 <span className="font-sans text-[12px] font-medium normal-case tracking-normal text-gold-1/60">{TIME} s {L('par question · bonus de vitesse', 'per question · speed bonus')}</span>
               </button>
-              <button className="hx-btn flex-col !py-5" onClick={() => start(false)} data-testid="lore-relax">
+              <button className="hx-btn flex-col !py-5" disabled={!textes} onClick={() => start(false)} data-testid="lore-relax">
                 <Coffee className="h-6 w-6" />
                 {L('Détente', 'Relaxed')}
                 <span className="font-sans text-[12px] font-medium normal-case tracking-normal text-gold-1/60">{L('Prends ton temps, lis le lore', 'Take your time, read the lore')}</span>
@@ -156,7 +168,7 @@ export function LoreMode({ meta }: { meta: ModeMeta }) {
         )}
 
         {phase === 'play' && round && (
-          <motion.div key={`q-${idx}`} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.35 }} className="mx-auto max-w-3xl">
+          <motion.div key={`q-${idx}`} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40, pointerEvents: 'none' }} transition={{ duration: 0.35 }} className="mx-auto max-w-3xl">
             <div className="mb-4 flex items-center justify-between gap-4">
               <div className="flex gap-1">
                 {rounds.map((r, i) => (

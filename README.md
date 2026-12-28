@@ -11,15 +11,15 @@ Suite de 25 mini-jeux autour de *League of Legends*, en français et en anglais,
 | Mode | Principe |
 | --- | --- |
 | **Classique** | Devine le champion grâce à ses attributs (genre, postes, espèce, ressource, portée, régions, année). Tuiles vert / orange / rouge. Option **Hardcore** : 6 essais, sans indice, points ×2. |
-| **Citation** | Retrouve le champion à partir d'une réplique. Indice région ou rôle après 3 échecs. |
-| **Splash Art** | Zoom à 350 % sur un splash (tous les skins possibles), qui se dézoome à chaque erreur. Option Noir & Blanc. |
-| **Compétence** | Description d'un sort au nom scellé, icône floutée qui se précise. Bonus : trouver la touche. |
-| **Émoji** | Cinq émojis révélés un à un. |
-| **Silhouette** | Une ombre qui s'éclaire à chaque erreur. |
-| **Pixel** | Une illustration très pixelisée qui gagne en netteté. |
+| **Citation** | Une réplique, un extrait de son histoire ou un conseil de jeu : retrouve le champion. Indice région ou rôle après 3 échecs. |
+| **Splash Art** | Huit défis qui tournent : zoom, tuiles mélangées, lampe torche, éclats, tourbillon, persiennes, négatif, deux skins. Option Noir & Blanc. |
+| **Compétence** | L'effet d'un sort, son nom ou son icône : retrouve son lanceur. Bonus : trouver la touche. |
+| **Émoji** | Cinq émojis révélés un à un, sur un thème : portrait, pouvoirs, histoire, style ou mélange. |
+| **Silhouette** | Le champion en ombre chinoise, qui s'éclaire à chaque erreur. |
+| **Pixel** | Une illustration en pixels, pointillés, ruche ou vitrail, qui gagne en netteté. |
 | **Objets** | Retrouve un objet de la boutique à partir de son prix et de ses statistiques. |
 | **La Grille** | Neuf cases au croisement de deux critères : un champion différent pour chacune. |
-| **Runes** | Déchiffre un nom de champion lettre par lettre, en six lignes. |
+| **Runes** | Déchiffre un nom de champion ou un mot du jeu lettre par lettre, en six lignes. |
 | **Recette** | Retrouve les composants d'un objet parmi huit. |
 
 **Quiz**
@@ -27,18 +27,18 @@ Suite de 25 mini-jeux autour de *League of Legends*, en français et en anglais,
 | Mode | Principe |
 | --- | --- |
 | **Lore & Régions** | 10 questions sur l'histoire de Runeterra, en mode chrono ou détente. |
-| **Skin** | À quel champion appartient ce skin ? Attention aux leurres. |
+| **Skin** | Nommer un skin, retrouver son image, deviner sa gamme. Attention aux leurres. |
 | **Qui ment ?** | Trois affirmations sur un champion : trouve la fausse. |
 | **Chrono-tri** | Range cinq champions par année de sortie, par glisser-déposer. |
-| **L'intrus** | Trois champions partagent un point commun : trouve le quatrième. |
+| **L'intrus** | Trois champions, ou trois skins, partagent un point commun : trouve le quatrième. |
 | **Juste prix** | Estime le prix d'un objet au curseur. |
-| **Mémoire** | Associe chaque portrait à l'icône de son ultime. |
+| **Mémoire** | Associe chaque portrait à son ultime, son passif, son titre ou l'un de ses skins. |
 
 **Arcade**
 
 | Mode | Principe |
 | --- | --- |
-| **Survie** | 60 secondes pour enchaîner les champions, combo jusqu'à ×4. |
+| **Survie** | 60 secondes, un indice différent à chaque champion, combo jusqu'à ×4. |
 | **Châtiment** | Frappe le dragon sous les 900 PV, avant le jungler adverse. |
 | **Dernier coup** | 45 secondes pour achever la vague au bon moment. |
 | **Arène** | Cinq cartes de champions contre cinq, combat automatique et adversaires de plus en plus forts. |
@@ -59,7 +59,7 @@ Les modes de devinette et de quiz ont un **Mode Jour** (même défi pour tous, r
 - **Coffres Hextech** : un coffre gratuit par jour, d'autres en bonus (essence bleue ou cosmétiques).
 - **Boutique** : coffres, surcharge, cristaux, 10 thèmes visuels, éclats de victoire, traînées, bordures, bannières et titres, achetés avec l'essence gagnée en jouant. Aucun paiement réel.
 - **Défi de la semaine** : une région à l'honneur chaque semaine.
-- **Album** de collection, **Codex** des 169 champions et **Carte de Runeterra** interactive.
+- **Album** de collection, **Codex** des 173 champions et **Carte de Runeterra** interactive.
 - **Statistiques** avec graphiques, 92 succès (dont quelques secrets), historique, tutoriel interactif.
 - Pupitre de sons : effets, quatre morceaux originaux et une ambiance de machinerie, entièrement synthétisés en Web Audio.
 - **Sauvegarde** dans un fichier, à recharger sur un autre appareil.

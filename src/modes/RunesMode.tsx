@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
-import { CornerDownLeft, Delete, MapPin } from 'lucide-react';
+import { CornerDownLeft, Delete, Lightbulb } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { ModeShell } from '../components/ModeShell';
+import { ResultCard } from '../components/ResultCard';
+import { VariantBar } from '../components/VariantBar';
 import { VictoryPanel } from '../components/VictoryPanel';
 import { CHAMPIONS } from '../data/champions';
 import type { ModeMeta } from '../data/modes';
@@ -11,11 +13,18 @@ import { getLang, L } from '../lib/i18n';
 import { tvList } from '../lib/labels';
 import { dailyRng, formatDateFr, pick, playKey } from '../lib/random';
 import { pointsForAttempts } from '../lib/storage';
+import { TERMS } from '../lib/termes';
+import { chosen, dailyVariant, unseen, type Variant } from '../lib/variants';
 import { normalize } from '../lib/text';
 
 const word = (name: string) => normalize(name).toUpperCase();
 const POOL = CHAMPIONS.filter((c) => /^[A-Z]{4,9}$/.test(word(c.name)));
 const ROWS = 6;
+type Kind = 'nom' | 'terme';
+const KINDS: Variant<Kind>[] = [
+  { key: 'nom', name: 'Champion', hint: L('Le mot est un nom de champion.', 'The word is a champion name.') },
+  { key: 'terme', name: L('Mot du jeu', 'Game word'), hint: L('Un lieu, un monstre, un objet, un personnage… mais pas un champion.', 'A place, a monster, an item, a character… but not a champion.') },
+];
 const KEYS = getLang() === 'en' ? ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'] : ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'];
 type Mark = 'ok' | 'mid' | 'no';
 
@@ -40,12 +49,17 @@ interface State {
   lines: string[];
   hint: boolean;
   done: boolean;
+  /** mot joué : il reste le même si on change la langue en cours de route */
+  word?: string;
 }
 
 export function RunesMode({ meta }: { meta: ModeMeta }) {
   const { daily, setDaily, run, s, setS, next, finish } = useSession<State>('runes', { lines: [], hint: false, done: false });
-  const target = useMemo(() => pick(POOL, daily ? dailyRng('runes') : Math.random), [daily, run]);
-  const answer = word(target.name);
+  const wish = chosen('runes');
+  const kind = useMemo<Kind>(() => (daily ? dailyVariant('runes', KINDS) : (KINDS.find((k) => k.key === wish) ?? pick(KINDS)).key), [daily, run, wish]);
+  const target = useMemo(() => (daily ? pick(POOL, dailyRng('runes')) : unseen('runes', POOL, (c) => c.id)), [daily, run]);
+  const term = useMemo(() => (daily ? pick(TERMS, dailyRng('runes-mot')) : unseen('runes-mot', TERMS, (t) => t.word)), [daily, run]);
+  const answer = s.word ?? (kind === 'nom' ? word(target.name) : term.word);
   const [draft, setDraft] = useState('');
   const [shake, setShake] = useState(0);
   const won = s.lines[s.lines.length - 1] === answer;
@@ -61,7 +75,7 @@ export function RunesMode({ meta }: { meta: ModeMeta }) {
 
   useEffect(() => setDraft(''), [run]);
   useEffect(() => {
-    if (s.done) finish({ won, points, attempts: s.lines.length, championId: target.id });
+    if (s.done) finish({ won, points, attempts: s.lines.length, championId: kind === 'nom' ? target.id : undefined });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.done]);
 
@@ -79,14 +93,17 @@ export function RunesMode({ meta }: { meta: ModeMeta }) {
       const lines = [...s.lines, draft];
       judge(draft, answer).forEach((m, i) => window.setTimeout(() => sfx.tile(m === 'ok' ? 'exact' : m === 'mid' ? 'partial' : 'wrong'), i * 110));
       setDraft('');
-      return setS({ ...s, lines, done: draft === answer || lines.length >= ROWS });
+      return setS({ ...s, word: answer, lines, done: draft === answer || lines.length >= ROWS });
     }
     sfx.tick();
     setDraft((d) => (d.length < answer.length ? d + k : d));
   };
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).tagName === 'INPUT') return;
+      const at = e.target instanceof Element ? e.target : document.body;
+      if (e.ctrlKey || e.metaKey || e.altKey || at.tagName === 'INPUT') return;
+      // Entrée sur un vrai bouton de la page garde son rôle normal.
+      if (e.key === 'Enter' && (s.done || (at.closest('button') && !at.closest('[data-testid=runes-keys]')))) return;
       if (e.key === 'Enter') {
         // Entrée valide le mot même si une touche de l'écran a le focus.
         e.preventDefault();
@@ -100,6 +117,7 @@ export function RunesMode({ meta }: { meta: ModeMeta }) {
 
   return (
     <ModeShell meta={meta} daily={daily} onDailyChange={setDaily} epoch={false}>
+      <VariantBar mode="runes" list={KINDS} daily={daily} now={kind} onChange={next} />
       <div className="mx-auto max-w-xl">
         <div className="mx-auto grid w-fit gap-1.5" data-testid="runes-board">
           {Array.from({ length: s.done ? s.lines.length : ROWS }, (_, y) => {
@@ -127,10 +145,10 @@ export function RunesMode({ meta }: { meta: ModeMeta }) {
           <>
             <div className="mt-5 flex justify-center">
               {s.hint ? (
-                <p className="flex items-center gap-2 text-sm text-gold-1"><MapPin className="h-4 w-4 text-magic" /> {tvList(target.regions)}</p>
+                <p className="flex items-center gap-2 text-sm text-gold-1"><Lightbulb className="h-4 w-4 text-magic" /> {kind === 'nom' ? tvList(target.regions) : term.clue}</p>
               ) : (
                 <button className="hx-btn-ghost disabled:opacity-40" disabled={s.lines.length < 3} onClick={() => (sfx.click(), setS({ ...s, hint: true }))}>
-                  <MapPin className="h-3.5 w-3.5" /> {s.lines.length < 3 ? L(`Région dans ${3 - s.lines.length} ligne(s)`, `Region in ${3 - s.lines.length} row(s)`) : L('Révéler la région', 'Reveal the region')}
+                  <Lightbulb className="h-3.5 w-3.5" /> {s.lines.length < 3 ? L(`Indice dans ${3 - s.lines.length} ${s.lines.length < 2 ? 'lignes' : 'ligne'}`, `Clue in ${3 - s.lines.length} ${s.lines.length < 2 ? 'rows' : 'row'}`) : kind === 'nom' ? L('Révéler la région', 'Reveal the region') : L('Révéler l’indice', 'Reveal the clue')}
                 </button>
               )}
             </div>
@@ -146,7 +164,8 @@ export function RunesMode({ meta }: { meta: ModeMeta }) {
           </>
         )}
       </div>
-      {s.done && (
+      {s.done && kind === 'terme' && <ResultCard meta={meta} daily={daily} won={won} title={answer} points={points} onNext={next} lines={[`${won ? s.lines.length : 'X'}/${ROWS}`, ...marks.map((m) => m.map((x) => ({ ok: '🟩', mid: '🟧', no: '⬛' })[x]).join(''))]}><p className="text-base text-gold-1/85">{term.clue}.</p></ResultCard>}
+      {s.done && kind === 'nom' && (
         <div className="mt-8">
           <VictoryPanel champion={target} won={won} attempts={s.lines.length} daily={daily} points={points} onNext={next}
             shareText={[`Oracle Hextech ✦ Runes ${daily ? formatDateFr(playKey()) : '∞'}`, `${won ? s.lines.length : 'X'}/${ROWS}`, ...marks.map((m) => m.map((x) => ({ ok: '🟩', mid: '🟧', no: '⬛' })[x]).join(''))].join('\n')} />

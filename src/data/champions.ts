@@ -60,11 +60,13 @@ export function portraitUrl(id: string): string {
   return `https://ddragon.leagueoflegends.com/cdn/${DD_VERSION}/img/champion/${id}.png`;
 }
 
+/** Riot range les illustrations de Fiddlesticks sous une autre orthographe : sans elle, ses skins récents restent vides. */
+export const artId = (id: string) => (id === 'Fiddlesticks' ? 'FiddleSticks' : id);
 export function splashUrl(id: string, skin = 0): string {
-  return `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${id}_${skin}.jpg`;
+  return `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${artId(id)}_${skin}.jpg`;
 }
 
 /** Illustration d'écran de chargement (portrait 308×560, champion centré). */
 export function loadingUrl(id: string, skin = 0): string {
-  return `https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${id}_${skin}.jpg`;
+  return `https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${artId(id)}_${skin}.jpg`;
 }

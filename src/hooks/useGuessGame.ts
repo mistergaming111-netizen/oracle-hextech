@@ -4,6 +4,7 @@ import type { Champion } from '../data/types';
 import { sfx } from '../lib/audio';
 import { hashString, mulberry32, pick, playKey, yesterdayKey } from '../lib/random';
 import { loadDaily, pointsForAttempts, recordResult, saveDaily, type ModeKey } from '../lib/storage';
+import { unseen } from '../lib/variants';
 import { usePool } from './useEpoch';
 
 export interface GuessState {
@@ -35,9 +36,14 @@ export function useGuessGame(mode: ModeKey, filter?: (c: Champion) => boolean) {
     const f = basePool.filter(filter);
     return f.length ? f : basePool;
   }, [basePool, filter]);
-  const [state, setState] = useState<GuessState>(() => loadDaily<GuessState>(mode) ?? freshState(dailySeed(mode)));
+  /** Défi du jour enregistré, sauf s'il date d'une liste de champions plus courte : sa réponse ne serait plus la bonne. */
+  const today = useCallback((): GuessState => {
+    const s = loadDaily<GuessState>(mode);
+    const all = filter ? CHAMPIONS.filter(filter) : CHAMPIONS;
+    return s && s.seed === dailySeed(mode) && (!s.won || pick(all.length ? all : CHAMPIONS, mulberry32(s.seed)).id === s.guesses[0]) ? s : freshState(dailySeed(mode));
+  }, [mode, filter]);
+  const [state, setState] = useState<GuessState>(today);
   const infiniteRef = useRef<GuessState | null>(null);
-  const lastTargetRef = useRef<string | null>(null);
 
   const rngFactory = useCallback(() => {
     const rng = mulberry32(state.seed);
@@ -56,13 +62,12 @@ export function useGuessGame(mode: ModeKey, filter?: (c: Champion) => boolean) {
   }, [state, daily, mode, done]);
 
   const newInfinite = useCallback((): GuessState => {
-    let seed = Math.floor(Math.random() * 2 ** 31);
-    for (let i = 0; i < 10 && pick(pool, mulberry32(seed)).id === lastTargetRef.current; i++) {
-      seed = Math.floor(Math.random() * 2 ** 31);
-    }
-    lastTargetRef.current = pick(pool, mulberry32(seed)).id;
+    // On choisit d'abord un champion pas vu récemment, puis une graine qui mène à lui.
+    const goal = unseen(mode, pool, (c) => c.id).id;
+    let seed = 0;
+    do seed = Math.floor(Math.random() * 2 ** 31); while (pick(pool, mulberry32(seed)).id !== goal);
     return freshState(seed);
-  }, [pool]);
+  }, [mode, pool]);
 
   // Changement de filtre d'époque en Mode Infini : nouvelle partie dans le nouveau pool.
   const poolRef = useRef(pool);
@@ -76,10 +81,10 @@ export function useGuessGame(mode: ModeKey, filter?: (c: Champion) => boolean) {
       if (d === daily) return;
       sfx.click();
       setDailyState(d);
-      if (d) setState(loadDaily<GuessState>(mode) ?? freshState(dailySeed(mode)));
+      if (d) setState(today());
       else setState(infiniteRef.current && !(infiniteRef.current.won || infiniteRef.current.gaveUp) ? infiniteRef.current : newInfinite());
     },
-    [daily, mode, newInfinite],
+    [daily, today, newInfinite],
   );
 
   const guess = useCallback(

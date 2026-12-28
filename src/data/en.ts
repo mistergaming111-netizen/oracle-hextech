@@ -36,7 +36,7 @@ export function applyEnglish() {
     }
     if (QUOTES_EN[c.id]) c.quote = QUOTES_EN[c.id];
   }
-  CHAMPIONS.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  // L'ordre de CHAMPIONS ne change pas : les défis du jour y piochent par position, dans toutes les langues.
   for (const q of LORE_QUESTIONS) {
     const e = LORE_EN[q.id];
     if (e) Object.assign(q, e);

@@ -1,40 +1,50 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronRight, Crown, RotateCcw, SkipForward, Swords, Trophy } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { ChampionImage } from '../components/ChampionImage';
 import { ChampionSearch } from '../components/ChampionSearch';
+import { pickShape, ShadowArt } from '../components/ShadowArt';
+import { SPLASH_KINDS, SplashLab, type SplashKind } from '../components/SplashLab';
+import { PIXEL_KINDS, PixelArt, type PixelKind } from '../components/PixelArt';
 import { Confetti } from '../components/Confetti';
 import { Corners } from '../components/Deco';
 import { ModeShell } from '../components/ModeShell';
 import { Masked } from '../components/WrongGuesses';
-import { CHAMPIONS } from '../data/champions';
+import { CHAMPIONS, loadingUrl } from '../data/champions';
 import type { ModeMeta } from '../data/modes';
 import type { Champion } from '../data/types';
 import { unlock } from '../lib/achievements';
 import { sfx } from '../lib/audio';
+import { EMOJI_KINDS, emojiSet } from '../lib/emojis';
 import { L } from '../lib/i18n';
 import { tv } from '../lib/labels';
-import { pick } from '../lib/random';
+import { mulberry32, pick, shuffle } from '../lib/random';
+import { soloSkins } from '../lib/solo';
+import { unseen } from '../lib/variants';
 
-type Clue = 'splash' | 'emoji' | 'quote' | 'silhouette';
-const CLUES: Clue[] = ['splash', 'emoji', 'quote', 'silhouette'];
+type Clue = 'splash' | 'emoji' | 'quote' | 'silhouette' | 'pixel' | 'spells';
+const CLUES: Clue[] = ['splash', 'emoji', 'quote', 'silhouette', 'splash', 'pixel', 'spells'];
 const MAX_LEVEL = 4;
 const MAX_GUESSES = 8;
-const ZOOM = [3.5, 2.6, 1.9, 1.4, 1];
-const LIGHT = ['grayscale(1) brightness(0.16) contrast(7)', 'grayscale(1) brightness(0.32) contrast(3.6)', 'grayscale(1) brightness(0.55) contrast(2.2)', 'grayscale(0.6) brightness(0.85)', 'none'];
 
 const hasQuote = (c: Champion) => c.quote.length > 8 && !/^(\*|\.\.\.|Ok)/.test(c.quote);
 
 interface Round {
   target: Champion;
   clue: Clue;
-  origin: { x: number; y: number };
+  seed: number;
+  skins: number[];
+  splash: SplashKind;
+  pixel: PixelKind;
+  emojis: string[];
 }
 
 function newRound(): Round {
   const clue = pick(CLUES);
   const pool = clue === 'quote' ? CHAMPIONS.filter(hasQuote) : CHAMPIONS;
-  return { target: pick(pool), clue, origin: { x: 20 + Math.random() * 60, y: 15 + Math.random() * 50 } };
+  const target = unseen('duel', pool, (c) => c.id);
+  const seed = Math.floor(Math.random() * 2 ** 31);
+  const skins = shuffle(soloSkins(target)).map((s) => s.num);
+  return { target, clue, seed, skins, splash: pick(SPLASH_KINDS).key, pixel: pick(PIXEL_KINDS).key, emojis: emojiSet(target, pick(EMOJI_KINDS).key, Math.random) };
 }
 
 const CLUE_NAME: Record<Clue, () => string> = {
@@ -42,34 +52,35 @@ const CLUE_NAME: Record<Clue, () => string> = {
   emoji: () => L('Émojis', 'Emojis'),
   quote: () => L('Citation', 'Quote'),
   silhouette: () => 'Silhouette',
+  pixel: () => 'Pixel',
+  spells: () => L('Compétences', 'Abilities'),
 };
 
 function ClueView({ round, level, revealed }: { round: Round; level: number; revealed: boolean }) {
-  const { target, clue, origin } = round;
+  const { target, clue, seed, skins } = round;
   const lv = revealed ? MAX_LEVEL : level;
   if (clue === 'splash')
     return (
       <div className="relative aspect-[1215/717] overflow-hidden bg-void">
-        <ChampionImage
-          id={target.id}
-          variant="splash"
-          eager
-          className="absolute inset-0"
-          imgClassName="transition-transform duration-700"
-          imgStyle={{ transform: `scale(${ZOOM[lv]})`, transformOrigin: `${origin.x}% ${origin.y}%` }}
-        />
+        <SplashLab id={target.id} skin={skins[0]} twin={skins[1] ?? skins[0]} kind={round.splash} seed={seed} step={lv} done={revealed} bw={false} />
       </div>
     );
   if (clue === 'silhouette')
     return (
-      <div className="relative mx-auto aspect-[308/560] max-h-[420px] overflow-hidden bg-void">
-        <ChampionImage id={target.id} variant="loading" eager className="absolute inset-0" imgClassName="transition-[filter] duration-700" imgStyle={{ filter: LIGHT[lv] }} />
+      <div className="relative aspect-[1215/717] overflow-hidden bg-void"><ShadowArt id={target.id} shape={pickShape(target.id, mulberry32(seed)())} step={lv} done={revealed} seed={seed} /></div>
+    );
+  if (clue === 'pixel')
+    return <div className="relative mx-auto aspect-[308/560] max-h-[420px] overflow-hidden bg-void"><PixelArt key={seed} src={loadingUrl(target.id, skins[0])} block={revealed ? 1 : [44, 30, 20, 12, 7][lv]} kind={round.pixel} /></div>;
+  if (clue === 'spells')
+    return (
+      <div className="flex flex-wrap justify-center gap-3 py-6">
+        {(['W', 'P', 'E', 'Q', 'R'] as const).map((k, i) => <img key={k} src={target.abilities[k].icon} alt="" draggable={false} className={`h-16 w-16 border border-gold-3 bg-void transition ${i <= lv ? '' : 'opacity-0'}`} />)}
       </div>
     );
   if (clue === 'emoji')
     return (
       <div className="flex flex-wrap justify-center gap-3 py-6">
-        {target.emojis.map((e, i) => (
+        {round.emojis.map((e, i) => (
           <span key={i} className={`hx-hex flex h-16 w-[72px] items-center justify-center text-3xl ${i <= lv ? 'bg-gradient-to-br from-void-teal to-void' : 'bg-gold-4/20 text-transparent'}`}>
             {i <= lv ? e : '•'}
           </span>
@@ -140,8 +151,10 @@ export function DuelMode({ meta }: { meta: ModeMeta }) {
 
   const skip = () => {
     sfx.click();
-    setGuessed((g) => [...g, `skip-${g.length}`]);
-    setTurn((t) => 1 - t);
+    const list = [...guessed, `skip-${guessed.length}`];
+    setGuessed(list);
+    if (list.length >= MAX_GUESSES) setRoundWinner('none');
+    else setTurn((t) => 1 - t);
   };
 
   const nextRound = () => {

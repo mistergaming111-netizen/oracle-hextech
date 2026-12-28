@@ -181,7 +181,7 @@ function checkAchievements(r: ResultInput, s: GlobalStats) {
   if (r.mode === 'price' && (r.value ?? 0) >= 4) unlock('price_4');
   if (r.mode === 'odd' && flags.has('perfect')) unlock('odd_all');
   if (r.mode === 'memory' && flags.has('sharp')) unlock('memory_sharp');
-  if (champs >= 169) unlock('champs_all');
+  if (champs >= 173) unlock('champs_all');
   if (r.won && r.mode === 'classic' && r.attempts === 1) unlock('classic_1');
   if (r.won && r.mode === 'quote' && r.attempts === 1) unlock('quote_1');
   if (r.won && r.mode === 'ability' && (r.attempts ?? 99) <= 2) unlock('ability_1');
@@ -253,8 +253,15 @@ export function loadDaily<T>(mode: ModeKey, date = playKey()): T | null {
   }
 }
 
+/** Change quand les listes de champions, d'objets ou de questions changent : une partie du jour plus ancienne posait une autre énigme. */
+const VERSION = 2;
+export function loadRun<T>(mode: ModeKey): T | null {
+  const s = loadDaily<T & { v?: number }>(mode);
+  return s?.v === VERSION ? s : null;
+}
+
 export function saveDaily<T>(mode: ModeKey, state: T) {
-  localStorage.setItem(`hx:daily:${mode}:${playKey()}`, JSON.stringify(state));
+  localStorage.setItem(`hx:daily:${mode}:${playKey()}`, JSON.stringify({ ...state, v: VERSION }));
   listeners.forEach((l) => l());
 }
 

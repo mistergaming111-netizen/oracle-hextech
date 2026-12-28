@@ -6,21 +6,40 @@ import { useMemo, useState } from 'react';
 import { ChampionSearch } from '../components/ChampionSearch';
 import { Corners } from '../components/Deco';
 import { ModeShell } from '../components/ModeShell';
+import { VariantBar } from '../components/VariantBar';
 import { VictoryPanel } from '../components/VictoryPanel';
 import { GuessTrail, Masked } from '../components/WrongGuesses';
 import type { ModeMeta } from '../data/modes';
 import type { Champion } from '../data/types';
 import { useGuessGame } from '../hooks/useGuessGame';
+import { useTextes } from '../hooks/useTextes';
 import { sfx } from '../lib/audio';
-import { formatDateFr, playKey } from '../lib/random';
+import { formatDateFr, pick, playKey } from '../lib/random';
 import { compactTrail } from '../lib/trail';
 import { pointsForAttempts } from '../lib/storage';
+import { variantFor, type Variant } from '../lib/variants';
 
-/** Champions dont la « réplique » n'est qu'un bruit ou un silence : exclus du mode Citation. */
+type Kind = 'replique' | 'histoire' | 'conseil';
+const KINDS: Variant<Kind>[] = [
+  { key: 'replique', name: L('Réplique', 'Line'), hint: L('Une phrase du champion. Qui parle ?', 'A line from the champion. Who is speaking?') },
+  { key: 'histoire', name: L('Extrait d’histoire', 'Story excerpt'), hint: L('Un passage de sa biographie, sans son nom.', 'A passage of their biography, without their name.') },
+  { key: 'conseil', name: L('Conseil de jeu', 'Gameplay tip'), hint: L('Un conseil pour le jouer ou pour l’affronter.', 'A tip for playing them or facing them.') },
+];
+/** Champions dont la « réplique » n'est qu'un bruit ou un silence. */
 const hasRealQuote = (c: Champion) => !/^(\*|\.\.\.|Ok)/.test(c.quote) && c.quote.length > 8;
 
 export function QuoteMode({ meta }: { meta: ModeMeta }) {
-  const g = useGuessGame('quote', hasRealQuote);
+  const g = useGuessGame('quote');
+  const textes = useTextes();
+  const wish = variantFor('quote', KINDS, g.daily, g.seed);
+  // Certains champions n'ont ni réplique ni conseil : leur histoire, elle, existe toujours.
+  const kind: Kind = wish === 'replique' && !hasRealQuote(g.target) ? 'histoire' : wish === 'conseil' && textes && !textes[g.target.id]?.tips.length ? 'histoire' : wish;
+  const text = useMemo(() => {
+    if (kind === 'replique') return g.target.quote;
+    if (!textes) return null;
+    const list = textes[g.target.id]?.[kind === 'histoire' ? 'lore' : 'tips'] ?? [];
+    return list.length ? pick(list, g.rngFactory()) : g.target.loreSnippet;
+  }, [kind, textes, g.target, g.rngFactory]);
   const [shake, setShake] = useState(0);
   const wrong = g.guesses.filter((c) => c.id !== g.target.id).length;
   const hintsUnlocked = wrong >= 3;
@@ -35,12 +54,13 @@ export function QuoteMode({ meta }: { meta: ModeMeta }) {
 
   const shareText = useMemo(() => {
     const trail = compactTrail([...g.guesses].reverse().map((c) => c.id === g.target.id));
-    return [`Oracle Hextech ✦ ${L('Citation', 'Quote')} ${g.daily ? formatDateFr(playKey()) : '∞'}`, g.won ? `${L('Trouvé en', 'Found in')} ${g.guesses.length} ${L('essai(s)', 'guess(es)')}` : L('Champion révélé', 'Champion revealed'), trail, g.extra.hint ? L('💡 indice ', '💡 hint ') + 'utilisé' : ''].filter(Boolean).join('\n');
-  }, [g.guesses, g.target.id, g.daily, g.won, g.extra.hint]);
+    return [`Oracle Hextech ✦ ${L('Citation', 'Quote')} (${KINDS.find((k) => k.key === kind)!.name}) ${g.daily ? formatDateFr(playKey()) : '∞'}`, g.won ? `${L('Trouvé en', 'Found in')} ${g.guesses.length} ${L('essai(s)', 'guess(es)')}` : L('Champion révélé', 'Champion revealed'), trail, g.extra.hint ? L('💡 indice utilisé', '💡 hint used') : ''].filter(Boolean).join('\n');
+  }, [g.guesses, g.target.id, g.daily, g.won, g.extra.hint, kind]);
 
 
   return (
     <ModeShell meta={meta} daily={g.daily} onDailyChange={g.setDaily} yesterday={g.yesterday}>
+      <VariantBar mode="quote" list={KINDS} daily={g.daily} now={kind} onChange={g.next} />
       <motion.figure
         key={g.seed}
         initial={{ opacity: 0, rotateX: -12, y: 20 }}
@@ -63,8 +83,8 @@ export function QuoteMode({ meta }: { meta: ModeMeta }) {
           <Corners className="m-3" size={22} />
           <span className="absolute left-5 top-2 font-display text-8xl leading-none text-gold-3/25 sm:left-10">“</span>
           <span className="absolute bottom-0 right-5 font-display text-8xl leading-none text-gold-3/25 sm:right-10">”</span>
-          <blockquote className="relative font-display text-xl font-semibold italic leading-relaxed text-gold-1 text-shadow-gold sm:text-3xl">
-            <Masked text={g.target.quote} champion={g.target} />
+          <blockquote className={`relative font-display text-xl font-semibold italic leading-relaxed text-gold-1 text-shadow-gold ${(text?.length ?? 0) > 130 ? 'sm:text-2xl' : 'sm:text-3xl'}`} data-kind={kind}>
+            {text ? <Masked text={text} champion={g.target} /> : '…'}
           </blockquote>
           <figcaption className="mt-6 font-mono text-xs uppercase tracking-[0.3em] text-gold-3">
             — {g.done ? g.target.name : '???'}

@@ -45,9 +45,9 @@ export const MODES: ModeMeta[] = [
     key: 'quote', route: 'citation', numeral: 'II', category: 'guess', icon: Quote,
     name: L('Citation', 'Quote'), short: L('Citation', 'Quote'),
     tagline: L('Reconnais une réplique culte', 'Recognise an iconic line'),
-    description: L('Une phrase gravée sur un parchemin Hextech. À qui appartient cette voix ?', 'A line engraved on a Hextech scroll. Whose voice is it?'),
+    description: L('Une réplique, un passage de son histoire ou un conseil de jeu. De qui s’agit-il ?', 'A line, a passage of their story or a gameplay tip. Who is it?'),
     rules: [
-      L('Lis la réplique gravée sur le parchemin et trouve le champion qui la prononce.', 'Read the line on the scroll and find the champion who says it.'),
+      L('Le parchemin change chaque jour : une réplique, un extrait d’histoire ou un conseil de jeu. En Infini, tu choisis.', 'The scroll changes every day: a line, a story excerpt or a gameplay tip. In Endless you choose.'),
       L('Après 3 échecs, tu peux révéler UN indice : sa région ou son rôle.', 'After 3 misses you can reveal ONE clue: their region or their role.'),
       L("Moins tu fais d'essais, plus tu gagnes de points Hextech.", 'The fewer guesses you need, the more Hextech points you earn.'),
     ],
@@ -56,10 +56,10 @@ export const MODES: ModeMeta[] = [
     key: 'splash', route: 'splash', numeral: 'III', category: 'guess', icon: ImageIcon,
     name: 'Splash Art', short: 'Splash',
     tagline: L("Identifie un fragment d'illustration", 'Identify a fragment of artwork'),
-    description: L("Zoom à 350 % sur un splash art. Chaque erreur dévoile un peu plus l'image.", 'A 350% zoom on a splash art. Every miss reveals more of the picture.'),
+    description: L('Huit façons de cacher une illustration : zoom, tuiles, lampe torche, éclats, tourbillon… Chaque erreur en dévoile plus.', 'Eight ways to hide an artwork: zoom, tiles, torch, shards, whirlpool… Every miss reveals more.'),
     rules: [
-      L("L'illustration démarre zoomée à 350 % sur une zone aléatoire, avec un skin au hasard.", 'The artwork starts zoomed to 350% on a random spot, with a random skin.'),
-      L('Chaque erreur dézoome : 350 → 260 → 190 → 140 → 100 %.', 'Every miss zooms out: 350 → 260 → 190 → 140 → 100%.'),
+      L('Un skin au hasard, caché d’une façon différente chaque jour. En Infini, tu choisis le type de défi.', 'A random skin, hidden a different way every day. In Endless you choose the challenge type.'),
+      L('Chaque erreur dévoile un peu plus l’image, en cinq paliers.', 'Every miss reveals a little more of the picture, in five steps.'),
       L('Le bouton Noir & Blanc corse le défi : ta grille de partage le signale.', 'The Black & White toggle makes it harder, and your share grid shows it.'),
     ],
   },
@@ -67,10 +67,10 @@ export const MODES: ModeMeta[] = [
     key: 'ability', route: 'competence', numeral: 'IV', category: 'guess', icon: Sparkles,
     name: L('Compétence', 'Ability'), short: L('Sort', 'Ability'),
     tagline: L('Retrouve le lanceur du sort', 'Find who casts this spell'),
-    description: L('Une description de compétence au nom scellé. Bonus : devine la touche.', 'An ability description with a sealed name. Bonus: guess the key.'),
+    description: L('Une description, un nom ou une simple icône. Bonus : devine la touche.', 'A description, a name or just an icon. Bonus: guess the key.'),
     rules: [
-      L("Lis la description d'une compétence dont le nom est scellé ; son icône floutée se précise à chaque erreur.", 'Read the description of a sealed ability; its blurred icon sharpens with every miss.'),
-      L('Trouve le champion qui la possède.', 'Find the champion who owns it.'),
+      L('Selon le jour, tu pars de l’effet du sort, de son nom ou de son icône. Le reste se dévoile à chaque erreur.', 'Depending on the day you start from the spell’s effect, its name or its icon. The rest shows with every miss.'),
+      L('Trouve le champion qui lance ce sort.', 'Find the champion who owns it.'),
       L('Bonus : devine ensuite la touche (Passif, Q, W, E, R) pour des points supplémentaires.', 'Bonus: then guess the key (Passive, Q, W, E, R) for extra points.'),
     ],
   },
@@ -78,9 +78,9 @@ export const MODES: ModeMeta[] = [
     key: 'emoji', route: 'emoji', numeral: 'V', category: 'guess', icon: Smile,
     name: L('Émoji', 'Emoji'), short: L('Émoji', 'Emoji'),
     tagline: L('Décrypte le champion en émojis', 'Decode the champion in emojis'),
-    description: L('Cinq émojis, révélés un à un. Sauras-tu lire entre les pictogrammes ?', 'Five emojis, revealed one by one. Can you read between the pictograms?'),
+    description: L('Cinq émojis, révélés un à un. Portrait, pouvoirs, histoire ou style : le thème change.', 'Five emojis, revealed one by one. Portrait, powers, story or style: the theme changes.'),
     rules: [
-      L('Le champion mystère est décrit par 5 émojis, du plus vague au plus évident.', 'The mystery champion is described by 5 emojis, from vaguest to most obvious.'),
+      L('Cinq émojis, du plus vague au plus évident, sur un thème : portrait, pouvoirs, histoire, style ou mélange.', 'Five emojis, from vaguest to most obvious, on one theme: portrait, powers, story, style or mixed.'),
       L('Au départ, un seul émoji est visible : chaque erreur en révèle un de plus.', 'Only one emoji is visible at first: every miss reveals another.'),
       L('Trouve-le avec un seul émoji pour décrocher le succès « Hiéroglyphes ».', 'Find it with a single emoji to earn the “Hieroglyphs” achievement.'),
     ],
@@ -91,7 +91,7 @@ export const MODES: ModeMeta[] = [
     tagline: L("Reconnais le champion dans l'ombre", 'Recognise the champion in the shadows'),
     description: L("Le champion n'est qu'une ombre noire. Chaque erreur ramène un peu de lumière.", 'The champion is nothing but a black shadow. Every miss brings back some light.'),
     rules: [
-      L("L'illustration du champion est plongée dans l'ombre : seule sa silhouette se devine.", "The champion's artwork is plunged into darkness: only the silhouette shows."),
+      L('Le champion est découpé de son décor, en ombre chinoise. C’est son apparence classique ou l’un de ses skins.', 'The champion is cut out of the scenery as a shadow. It is their base look or one of their skins.'),
       L('Chaque erreur éclaire un peu plus le portrait, jusqu’aux couleurs complètes.', 'Every miss lights the portrait a little more, up to full colour.'),
       L('Trouve-le dans le noir complet pour un maximum de points.', 'Find it in total darkness for maximum points.'),
     ],
@@ -102,7 +102,7 @@ export const MODES: ModeMeta[] = [
     tagline: L('Devine sous les gros pixels', 'Guess beneath the big pixels'),
     description: L("Un portrait réduit à quelques blocs de couleur, qui s'affine à chaque essai raté.", 'A portrait reduced to a few colour blocks, refined with every miss.'),
     rules: [
-      L("Le portrait du champion est pixelisé à l'extrême.", "The champion's portrait is extremely pixelated."),
+      L('Un skin au hasard, réduit à quelques blocs : pixels, pointillés, ruche ou vitrail.', 'A random skin reduced to a few blocks: pixels, dots, honeycomb or stained glass.'),
       L('Chaque erreur divise la taille des pixels : 48 → 32 → 20 → 12 → 6 → net.', 'Every miss shrinks the pixels: 48 → 32 → 20 → 12 → 6 → sharp.'),
       L('Astuce : plisse les yeux ou recule de ton écran !', 'Tip: squint or lean back from your screen!'),
     ],
@@ -132,12 +132,12 @@ export const MODES: ModeMeta[] = [
   {
     key: 'runes', route: 'runes', numeral: 'X', category: 'guess', icon: Type, isNew: true,
     name: 'Runes', short: 'Runes',
-    tagline: L('Déchiffre le nom, lettre par lettre', 'Decipher the name, letter by letter'),
-    description: L('Un nom de champion à deviner en six lignes. Chaque lettre s’allume si elle est juste.', 'A champion name to guess in six rows. Every letter lights up if it is right.'),
+    tagline: L('Déchiffre le mot, lettre par lettre', 'Decipher the word, letter by letter'),
+    description: L('Un nom de champion ou un mot du jeu, en six lignes. Chaque lettre s’allume si elle est juste.', 'A champion name or a game word, in six rows. Every letter lights up if it is right.'),
     rules: [
       L('Tape un mot de la bonne longueur, puis valide. Il n’a pas besoin d’exister.', 'Type a word of the right length, then submit. It does not have to exist.'),
       L('Vert : lettre bien placée. Orange : lettre présente ailleurs. Sombre : lettre absente.', 'Green: right letter, right place. Orange: letter found elsewhere. Dark: letter absent.'),
-      L('Après 3 lignes, tu peux révéler la région du champion.', 'After 3 rows you can reveal the champion’s region.'),
+      L('Après 3 lignes, tu peux révéler un indice : la région du champion, ou une phrase sur le mot.', 'After 3 rows you can reveal a clue: the champion’s region, or a line about the word.'),
     ],
   },
   {
@@ -157,7 +157,7 @@ export const MODES: ModeMeta[] = [
     tagline: L('Prouve ta maîtrise de Runeterra', 'Prove your mastery of Runeterra'),
     description: L("10 questions sur l'histoire, les rivalités et les factions, avec ou sans chrono.", '10 questions on history, rivalries and factions, timed or relaxed.'),
     rules: [
-      L('10 questions tirées des archives : histoire, rivalités, factions, événements.', '10 questions from the archives: history, rivalries, factions, events.'),
+      L('10 questions : sept écrites à la main, trois tirées des fiches officielles et différentes à chaque partie.', '10 questions: seven written by hand, three drawn from the official files and different every game.'),
       L('Chrono : 20 s par question, la vitesse rapporte des points bonus. Détente : sans limite de temps.', 'Timed: 20 s per question, speed earns bonus points. Relaxed: no time limit.'),
       L("Une explication détaillée suit chaque réponse : c'est le moment d'apprendre le lore !", 'A detailed explanation follows each answer: time to learn the lore!'),
     ],
@@ -165,10 +165,10 @@ export const MODES: ModeMeta[] = [
   {
     key: 'skin', route: 'skin', numeral: 'XIII', category: 'quiz', icon: Palette,
     name: 'Skin', short: 'Skin',
-    tagline: L('Retrouve le nom exact du skin', 'Find the exact skin name'),
-    description: L('Un splash de skin, quatre noms possibles. Cinq manches pour prouver ton œil.', 'One skin splash, four possible names. Five rounds to prove your eye.'),
+    tagline: L('Noms, images et gammes de skins', 'Skin names, pictures and lines'),
+    description: L('Un nom à trouver, une image à reconnaître, une gamme à deviner. Cinq manches pour prouver ton œil.', 'A name to find, a picture to spot, a skin line to guess. Five rounds to prove your eye.'),
     rules: [
-      L("Un splash art de skin s'affiche : choisis son nom exact parmi 4 propositions.", 'A skin splash art appears: pick its exact name out of 4 options.'),
+      L('Quatre types de manches : nommer un skin, retrouver son image, dire qui a un skin d’une gamme, ou de quelle gamme il vient.', 'Four kinds of rounds: name a skin, find its picture, tell who has a skin in a line, or which line it is from.'),
       L('Attention aux pièges : plusieurs propositions peuvent appartenir au même champion.', 'Watch out: several options can belong to the same champion.'),
       L('5 manches, la rapidité rapporte des points bonus.', '5 rounds, speed earns bonus points.'),
     ],
@@ -199,9 +199,9 @@ export const MODES: ModeMeta[] = [
     key: 'odd', route: 'intrus', numeral: 'XVI', category: 'quiz', icon: UserX, isNew: true,
     name: L('L’intrus', 'Odd One Out'), short: L('Intrus', 'Odd one'),
     tagline: L('Trois se ressemblent, le quatrième non', 'Three are alike, the fourth is not'),
-    description: L('Trois champions partagent un point commun. Trouve celui qui n’a rien à faire là.', 'Three champions have something in common. Find the one who does not belong.'),
+    description: L('Trois champions, ou trois skins, partagent un point commun. Trouve celui qui n’a rien à faire là.', 'Three champions, or three skins, have something in common. Find the one who does not belong.'),
     rules: [
-      L('Quatre champions : trois partagent une région, un poste, une espèce, une ressource ou une époque.', 'Four champions: three share a region, a position, a species, a resource or an era.'),
+      L('Trois partagent une région, un poste, une espèce, une ressource, une année ou une gamme de skins.', 'Three share a region, a position, a species, a resource, a year or a skin line.'),
       L('Clique sur le quatrième. Le point commun s’affiche après ta réponse.', 'Click the fourth. The shared trait shows after your answer.'),
       L('5 manches, la rapidité rapporte des points bonus.', '5 rounds, speed earns bonus points.'),
     ],
@@ -220,10 +220,10 @@ export const MODES: ModeMeta[] = [
   {
     key: 'memory', route: 'memoire', numeral: 'XVIII', category: 'quiz', icon: Layers2, isNew: true,
     name: L('Mémoire', 'Memory'), short: L('Mémoire', 'Memory'),
-    tagline: L('Rends son ultime à chaque champion', 'Give every champion their ultimate back'),
-    description: L('Des cartes retournées : d’un côté les portraits, de l’autre les icônes d’ultimes.', 'Face-down cards: portraits on one side, ultimate icons on the other.'),
+    tagline: L('Reforme les paires de champions', 'Match the champion pairs'),
+    description: L('Des cartes retournées : un portrait va avec son ultime, son passif, son titre ou l’un de ses skins.', 'Face-down cards: a portrait goes with its ultimate, passive, title or one of its skins.'),
     rules: [
-      L('Retourne deux cartes : un portrait et l’icône de l’ultime du même champion forment une paire.', 'Flip two cards: a portrait and the ultimate icon of the same champion make a pair.'),
+      L('Retourne deux cartes : un portrait et l’autre carte du même champion forment une paire. Le type de carte change chaque jour.', 'Flip two cards: a portrait and the other card of the same champion make a pair. The card type changes every day.'),
       L('Moins tu fais d’erreurs, plus tu gagnes.', 'The fewer misses, the bigger the reward.'),
       L('En Infini, tu peux jouer avec 10 paires.', 'In Endless you can play with 10 pairs.'),
     ],
@@ -232,9 +232,9 @@ export const MODES: ModeMeta[] = [
     key: 'rush', route: 'survie', numeral: 'XIX', category: 'arcade', icon: Timer,
     name: L('Survie', 'Survival'), short: L('Survie', 'Survival'),
     tagline: L('60 secondes, enchaîne les champions', '60 seconds, chain the champions'),
-    description: L('Indices flash : titre, région, rôle. +4 s par bonne réponse et combo croissant.', 'Flash clues: title, region, role. +4 s per correct answer and a growing combo.'),
+    description: L('Un indice flash différent à chaque champion. +4 s par bonne réponse et combo croissant.', 'A different flash clue for every champion. +4 s per correct answer and a growing combo.'),
     rules: [
-      L("Tu as 60 secondes. Des indices flash s'affichent : titre, région et rôle.", 'You have 60 seconds. Flash clues appear: title, region and role.'),
+      L('Tu as 60 secondes. L’indice change à chaque champion : fiche, émojis, ombre, sorts, skin ou réplique.', 'You have 60 seconds. The clue changes with every champion: profile, emojis, shadow, spells, skin or quote.'),
       L('Chaque bonne réponse ajoute +4 s et fait grimper le combo (×1,5 toutes les 3 réponses, jusqu’à ×4).', 'Each correct answer adds +4 s and raises the combo (×1.5 every 3 answers, up to ×4).'),
       L('Une erreur brise le combo ; passer coûte 3 s. En Mode Jour, une seule tentative.', 'A miss breaks the combo; skipping costs 3 s. In Daily mode you get a single attempt.'),
     ],
@@ -308,7 +308,7 @@ export const DAILY_MODES = MODES.filter((m): m is ModeMeta & { key: ModeKey } =>
 
 export const EXTRA_PAGES: { route: Route; name: string; description: string; icon: LucideIcon }[] = [
   { route: 'ligue', name: L('Ligue', 'League'), description: L('Du Fer à Challenger : ton rang, ta série de victoires et la saison en cours.', 'From Iron to Challenger: your rank, win streak and the current season.'), icon: Trophy },
-  { route: 'cartes', name: L('Cartes', 'Cards'), description: L('Collectionne les 169 cartes, fusionne les doubles et prépare ton équipe.', 'Collect all 169 cards, merge duplicates and prepare your team.'), icon: WalletCards },
+  { route: 'cartes', name: L('Cartes', 'Cards'), description: L('Collectionne les 173 cartes, fusionne les doubles et prépare ton équipe.', 'Collect all 173 cards, merge duplicates and prepare your team.'), icon: WalletCards },
   { route: 'fonderie', name: L('Fonderie', 'Foundry'), description: L('Cristaux, missions, contrats et passe du mois : tout ce qui rapporte de l’essence.', 'Crystals, missions, contracts and the monthly pass: everything that earns essence.'), icon: Factory },
   { route: 'codex', name: 'Codex', description: L('Parcours les archives de tous les champions, filtre par région et rôle.', 'Browse every champion, filtered by region and role.'), icon: BookOpenText },
   { route: 'carte', name: L('Carte', 'Map'), description: L('Libère Runeterra région par région et découvre ses champions.', 'Free Runeterra region by region and meet its champions.'), icon: MapIcon },
